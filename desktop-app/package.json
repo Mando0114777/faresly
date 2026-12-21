@@ -1,0 +1,16 @@
+{
+  "author": "Faresly",
+  "description": "فارسلي للكمبيوتر — موارد بشرية وحسابات، نسخة محلية مفتوحة من غير بيانات دخول",
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  },
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "name": "faresly-desktop",
+  "scripts": {
+    "build:win": "electron-packager . Faresly --platform=win32 --arch=x64 --out=dist --overwrite --ignore=dist --ignore=node_modules",
+    "start": "electron ."
+  },
+  "version": "4.0.0"
+}
