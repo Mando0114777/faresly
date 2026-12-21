@@ -1038,6 +1038,8 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{inset-inline-end:auto
 /* 9.5: مربع واتساب الغلاف عدل ومتزن — الأيقونة قريبة من حافتها والكلمة لها مساحتها، وارتفاعه ثابت بمستوى مربعات الذيل */
 body:has(>#loginOverlay:not(.hidden)) .wa-float{box-sizing:border-box;justify-content:center;padding:7px 18px 7px 9px;padding-inline-start:9px;padding-inline-end:18px}
 @media(min-width:861px){body:has(>#loginOverlay:not(.hidden)) .wa-float{height:64px}}
+/* 9.8: مربع واتساب في الإنجليزي متزن من الناحيتين — حشو متساوٍ يمين وشمال فالأيقونة والكلمة على بعد واحد من حافتي المربع، والعربي زي ما هو */
+body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;padding-right:13px;padding-inline-start:13px;padding-inline-end:13px}
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -1143,7 +1145,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك سنوي <b>990–2990 ريال/سنة</b> بخصم شهرين (الشهر 99–299 ريال).<br>
-      الإصدار 9.7 — للمنشآت فقط
+      الإصدار 9.9 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1696,6 +1698,40 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <p class="muted">للحفظ PDF: اضغط «طباعة / PDF» واختار «حفظ كـ PDF» من نافذة الطباعة.</p>
       <p class="muted">فواتير الإيرادات والإيرادات الأخرى والمشتريات والمصروفات منفصلة من غير تكرار، والصافي وضريبة القيمة المضافة للربع في التقرير الشامل.</p>
     </div>
+    <div class="card noprint" id="reportCenterCard"><h2>🧾 مركز التقارير الشاملة — أي تقرير لأي فترة</h2>
+      <p class="muted">اختار نوع التقرير والفترة، أو ربعًا ضريبيًا جاهزًا، أو عميلًا أو موردًا محددًا، وبعدين اعرضه أو اطبعه PDF أو صدّره CSV. الأرقام من الفواتير والمصروفات والسندات المسجلة، من غير تكرار.</p>
+      <div class="form">
+        <label class="muted">نوع التقرير<select id="repType" onchange="renderReportCenter()">
+          <option value="vat">🧾 تقرير ربع ضريبي (ضريبة القيمة المضافة)</option>
+          <option value="income">💵 تقرير الإيرادات لفترة</option>
+          <option value="purchases">🛒 تقرير المشتريات لفترة</option>
+          <option value="expenses">💸 تقرير المصروفات لفترة</option>
+          <option value="customer">👤 تقرير عميل محدد</option>
+          <option value="supplier">🏭 تقرير مورد محدد</option>
+          <option value="summary">📊 تقرير شامل لفترة (إيرادات ومصروفات وصافي وضريبة)</option>
+        </select></label>
+        <label class="muted">السنة (للربع الضريبي)<input type="number" id="repYear" min="2020" max="2100" onchange="setRepQuarter()"></label>
+        <label class="muted">الربع الضريبي<select id="repQuarter" onchange="setRepQuarter()">
+          <option value="0">الربع الأول — يناير إلى مارس</option>
+          <option value="1">الربع الثاني — أبريل إلى يونيو</option>
+          <option value="2">الربع الثالث — يوليو إلى سبتمبر</option>
+          <option value="3">الربع الرابع — أكتوبر إلى ديسمبر</option>
+        </select></label>
+        <label class="muted">من تاريخ<input type="date" id="repFrom" onchange="renderReportCenter()"></label>
+        <label class="muted">إلى تاريخ<input type="date" id="repTo" onchange="renderReportCenter()"></label>
+        <label class="muted">العميل (لتقرير عميل محدد)<select id="repCustomer" onchange="renderReportCenter()"></select></label>
+        <label class="muted">المورد (لتقرير مورد محدد)<select id="repSupplier" onchange="renderReportCenter()"></select></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="button" onclick="renderReportCenter()">🔍 عرض التقرير</button>
+        <button class="btn alt" type="button" onclick="printReportCenter()">🖨️ طباعة / PDF — التقرير المختار</button>
+        <button class="btn alt" type="button" onclick="exportReportCenterCSV()">⬇️ تصدير التقرير المختار CSV</button>
+        <button class="btn alt" type="button" onclick="setRepPreset('month')">هذا الشهر</button>
+        <button class="btn alt" type="button" onclick="setRepPreset('quarter')">هذا الربع</button>
+        <button class="btn alt" type="button" onclick="setRepPreset('year')">هذه السنة</button>
+      </div>
+    </div>
+    <div class="card"><h2 id="repCenterTitle">التقرير المختار</h2><div class="grid" id="repCenterStats"></div><div id="repCenterResult" style="overflow-x:auto"></div></div>
     <div class="grid" id="reportStats"></div>
     <div class="card"><h2>ضريبة القيمة المضافة — ربع الشهر المختار</h2><div id="vatReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💵 تقرير الإيرادات — حسب البند</h2>
@@ -1940,7 +1976,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.7 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.9 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2215,7 +2251,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 9.7</div>
+      <div class="login-foot" style="width:100%">الإصدار 9.9</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3372,6 +3408,7 @@ function printVatReturn(){
     <p>ملخص مبسط مربوط تلقائيًا بفواتير الإيرادات والمشتريات والمصروفات المسجلة في فارسلي، ويتراجع مع المحاسب قبل تقديم الإقرار الرسمي.</p>`);
 }
 function renderReports(){
+  renderReportCenter();
   const m=rMonth.value||iso(today()).slice(0,7),tot=monthTotals(m),q=quarterOf(m);
   const qInv=db.invoices.filter(i=>q.months.some(x=>inMonth(i.date,x)));
   const outVat=qInv.filter(i=>i.type==="sale").reduce((s,i)=>s+invVat(i),0);
@@ -3406,6 +3443,178 @@ function renderReports(){
    <tr><td>وثائق منتهية</td><td>${docs.filter(d=>daysLeft(d.exp)<0).length}</td></tr>
    <tr><td>وثائق تنتهي قريبًا</td><td>${docs.filter(d=>{const x=daysLeft(d.exp);return x>=0&&x<=db.settings.alertDays}).length}</td></tr></table>`;
 }
+
+/* ===== 9.9 مركز التقارير الشاملة: ربع ضريبي وإيرادات ومشتريات لفترة وعميل ومورد محدد ===== */
+function repEl(id){return document.getElementById(id)}
+function repInPeriod(d,from,to){return d&&(!from||d>=from)&&(!to||d<=to)}
+function repPeriod(){
+  const now=today(),y=now.getFullYear(),q=Math.floor(now.getMonth()/3);
+  if(repEl("repYear")&&!repEl("repYear").value)repEl("repYear").value=y;
+  if(repEl("repQuarter")&&repEl("repQuarter").dataset.init!=="1"){repEl("repQuarter").value=String(q);repEl("repQuarter").dataset.init="1"}
+  if(repEl("repFrom")&&!repEl("repFrom").value)repEl("repFrom").value=`${y}-${String(q*3+1).padStart(2,"0")}-01`;
+  if(repEl("repTo")&&!repEl("repTo").value)repEl("repTo").value=iso(now);
+  let from=repEl("repFrom")?.value||"",to=repEl("repTo")?.value||"";
+  if(from&&to&&from>to){const t=from;from=to;to=t}
+  return {from,to,label:(from||"البداية")+" إلى "+(to||"اليوم")};
+}
+function setRepQuarter(){
+  const y=Number(repEl("repYear")?.value)||today().getFullYear(),q=Number(repEl("repQuarter")?.value||0);
+  const last=[31,30,30,31][q];
+  if(repEl("repFrom"))repEl("repFrom").value=`${y}-${String(q*3+1).padStart(2,"0")}-01`;
+  if(repEl("repTo"))repEl("repTo").value=`${y}-${String(q*3+3).padStart(2,"0")}-${last}`;
+  renderReportCenter();
+}
+function setRepPreset(kind){
+  const now=today(),y=now.getFullYear(),q=Math.floor(now.getMonth()/3);
+  if(kind==="month"){repEl("repFrom").value=iso(now).slice(0,8)+"01";repEl("repTo").value=iso(now)}
+  else if(kind==="year"){repEl("repFrom").value=y+"-01-01";repEl("repTo").value=iso(now)}
+  else{repEl("repYear").value=y;repEl("repQuarter").value=String(q);setRepQuarter();return}
+  renderReportCenter();
+}
+function fillRepParties(){
+  const fill=(id,items,empty)=>{
+    const el=repEl(id);if(!el)return;const cur=el.value;
+    el.innerHTML=items.length?items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(""):`<option value="">${empty}</option>`;
+    if(items.some(x=>x.id===cur))el.value=cur;
+  };
+  const custNames=new Map((db.customers||[]).map(c=>[c.name,c]));
+  db.invoices.filter(i=>i.type==="sale"&&i.party).forEach(i=>{if(!custNames.has(i.party))custNames.set(i.party,{id:"party:"+i.party,name:i.party,opening:0})});
+  fill("repCustomer",[...custNames.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"ar")),"مفيش عملاء لسه");
+  const supNames=new Map((db.suppliers||[]).map(c=>[c.name,c]));
+  db.invoices.filter(i=>i.type==="purchase"&&i.party).forEach(i=>{if(!supNames.has(i.party))supNames.set(i.party,{id:"party:"+i.party,name:i.party,opening:0})});
+  fill("repSupplier",[...supNames.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"ar")),"مفيش موردين لسه");
+}
+function repParty(kind){
+  const id=repEl(kind==="customer"?"repCustomer":"repSupplier")?.value||"";
+  const list=kind==="customer"?(db.customers||[]):(db.suppliers||[]);
+  return list.find(x=>x.id===id)||(id.startsWith("party:")?{id,name:id.slice(6),opening:0}:null);
+}
+function repBuild(){
+  const type=repEl("repType")?.value||"vat",per=repPeriod(),{from,to}=per;
+  const inv=db.invoices.filter(i=>repInPeriod(i.date,from,to));
+  const sales=inv.filter(i=>i.type==="sale"),purch=inv.filter(i=>i.type==="purchase");
+  const txIn=db.transactions.filter(t=>t.type==="income"&&repInPeriod(t.date,from,to));
+  const txEx=db.transactions.filter(t=>t.type==="expense"&&repInPeriod(t.date,from,to));
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const stat=(v,l,cls="")=>`<div class="card"><div class="stat ${cls}">${money(v)}</div><div class="label">${l}</div></div>`;
+  const invTable=(rows,partyLabel)=>rows.length?`<table><tr><th>التاريخ</th><th>الرقم</th><th>${partyLabel}</th><th>البند</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th>الحالة</th></tr>
+    ${rows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(i=>`<tr><td>${esc(i.date)}</td><td>${esc(i.number||"—")}</td><td><b>${esc(i.party)}</b></td><td>${esc(i.category||"—")}</td><td>${money(i.amount)}</td><td>${money(invVat(i))}</td><td><b>${money(invTotal(i))}</b></td><td>${i.paid?"مدفوعة":"غير مدفوعة"}</td></tr>`).join("")}
+    <tr><td colspan="4"><b>الإجمالي (${rows.length} فاتورة)</b></td><td><b>${money(sum(rows,i=>Number(i.amount||0)))}</b></td><td><b>${money(sum(rows,invVat))}</b></td><td><b>${money(sum(rows,invTotal))}</b></td><td></td></tr></table>`:`<p class="muted">مفيش فواتير في الفترة دي.</p>`;
+  const invCsv=(rows,partyLabel)=>[[partyLabel,"التاريخ","الرقم","البند","قبل الضريبة","الضريبة","الإجمالي","الحالة"],
+    ...rows.map(i=>[i.party,i.date,i.number||"",i.category||"",Number(i.amount||0).toFixed(2),invVat(i).toFixed(2),invTotal(i).toFixed(2),i.paid?"مدفوعة":"غير مدفوعة"])];
+  let title="",stats="",body="",csv=[];
+  if(type==="vat"){
+    const y=Number(repEl("repYear")?.value)||today().getFullYear(),q=Number(repEl("repQuarter")?.value||0);
+    const qNames=["الربع الأول","الربع الثاني","الربع الثالث","الربع الرابع"];
+    const d={salesTaxable:sum(sales.filter(i=>i.taxable),i=>Number(i.amount||0)),salesVat:sum(sales,invVat),
+      salesNonTaxable:sum(sales.filter(i=>!i.taxable),i=>Number(i.amount||0)),
+      purchasesTaxable:sum(purch.filter(i=>i.taxable),i=>Number(i.amount||0)),purchasesVat:sum(purch,invVat),
+      purchasesNonTaxable:sum(purch.filter(i=>!i.taxable),i=>Number(i.amount||0)),
+      expensesTaxable:sum(txEx.filter(t=>t.taxable),t=>Number(t.amount||0)),expensesVat:sum(txEx,txVat),
+      expensesNonTaxable:sum(txEx.filter(t=>!t.taxable),t=>Number(t.amount||0))};
+    d.inputVat=d.purchasesVat+d.expensesVat;d.netVat=d.salesVat-d.inputVat;
+    title=`🧾 تقرير ${qNames[q]} الضريبي ${y} — ${per.label}`;
+    stats=stat(d.salesVat,"ضريبة المخرجات (إيرادات خاضعة)")+stat(d.inputVat,"ضريبة المدخلات (مشتريات + مصروفات)")
+      +stat(Math.abs(d.netVat),d.netVat>=0?"صافي ضريبة مستحقة للهيئة":"رصيد ضريبة لصالح المنشأة",d.netVat>=0?"red":"green")
+      +stat(d.salesTaxable+d.salesNonTaxable,"إيرادات الفترة قبل الضريبة");
+    const rows=[["الإيرادات الخاضعة (قبل الضريبة)",d.salesTaxable],["ضريبة المخرجات",d.salesVat],
+      ["الإيرادات غير الخاضعة / صفرية",d.salesNonTaxable],["المشتريات الخاضعة (قبل الضريبة)",d.purchasesTaxable],
+      ["ضريبة مدخلات المشتريات",d.purchasesVat],["المشتريات غير الخاضعة",d.purchasesNonTaxable],
+      ["المصروفات الخاضعة (قبل الضريبة)",d.expensesTaxable],["ضريبة مدخلات المصروفات",d.expensesVat],
+      ["المصروفات غير الخاضعة",d.expensesNonTaxable],["إجمالي ضريبة المدخلات",d.inputVat],
+      ["الصافي: مستحق / (رصيد لصالح المنشأة)",d.netVat]];
+    body=`<table><tr><th>البند</th><th>المبلغ</th></tr>${rows.map(([l,v])=>`<tr><td>${l}</td><td><b>${money(v)}</b></td></tr>`).join("")}</table>
+      <p class="muted">ملخص مبسط من فواتير الإيرادات والمشتريات والمصروفات المسجلة في الفترة، يتراجع مع المحاسب قبل تقديم الإقرار الرسمي في زاتكا. المبالغ قبل الضريبة إلا خانات الضريبة.</p>
+      <h3>فواتير إيرادات الفترة</h3>${invTable(sales,"العميل")}<h3>فواتير مشتريات الفترة</h3>${invTable(purch,"المورد")}`;
+    csv=[["البند","المبلغ"],...rows.map(([l,v])=>[l,v.toFixed(2)]),[],...invCsv(sales,"العميل"),[],...invCsv(purch,"المورد")];
+  }else if(type==="income"){
+    const invTotalBefore=sum(sales,i=>Number(i.amount||0)),other=sum(txIn,t=>Number(t.amount||0));
+    title=`💵 تقرير الإيرادات — ${per.label}`;
+    stats=stat(invTotalBefore+other,"إجمالي الإيرادات قبل الضريبة","green")+stat(invTotalBefore,"فواتير إيرادات قبل الضريبة")
+      +stat(other,"إيرادات أخرى")+stat(sum(sales,invVat),"ضريبة مخرجات الفترة");
+    const txTable=txIn.length?`<table><tr><th>التاريخ</th><th>البند</th><th>البيان</th><th>المبلغ</th></tr>
+      ${txIn.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.category||"أخرى")}</td><td>${esc(t.notes||t.description||"—")}</td><td>${money(t.amount)}</td></tr>`).join("")}
+      <tr><td colspan="3"><b>إجمالي الإيرادات الأخرى</b></td><td><b>${money(other)}</b></td></tr></table>`:`<p class="muted">مفيش إيرادات أخرى في الفترة دي.</p>`;
+    body=`<h3>فواتير الإيرادات</h3>${invTable(sales,"العميل")}<h3>إيرادات أخرى</h3>${txTable}`;
+    csv=[...invCsv(sales,"العميل"),[],["إيرادات أخرى","التاريخ","البند","المبلغ"],...txIn.map(t=>["",t.date,t.category||"",Number(t.amount||0).toFixed(2)])];
+  }else if(type==="purchases"){
+    title=`🛒 تقرير المشتريات — ${per.label}`;
+    stats=stat(sum(purch,i=>Number(i.amount||0)),"مشتريات قبل الضريبة","red")+stat(sum(purch,invVat),"ضريبة مدخلات المشتريات")
+      +stat(sum(purch,invTotal),"إجمالي شامل الضريبة")+stat(sum(purch.filter(i=>!i.paid),invTotal),"غير مدفوع منها");
+    body=invTable(purch,"المورد");csv=invCsv(purch,"المورد");
+  }else if(type==="expenses"){
+    const payroll=db.payroll.filter(p=>p.paid&&repInPeriod(p.month+"-01",from,to));
+    const payTotal=sum(payroll,p=>Number(p.net||0)),exTotal=sum(txEx,t=>Number(t.amount||0));
+    title=`💸 تقرير المصروفات — ${per.label}`;
+    stats=stat(exTotal+payTotal,"إجمالي المصروفات والرواتب المدفوعة","red")+stat(exTotal,"مصروفات مسجلة")
+      +stat(payTotal,"رواتب مدفوعة")+stat(sum(txEx,txVat),"ضريبة مدخلات المصروفات");
+    body=txEx.length?`<table><tr><th>التاريخ</th><th>البند</th><th>البيان</th><th>خاضع؟</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th></tr>
+      ${txEx.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.category||"أخرى")}</td><td>${esc(t.notes||t.description||"—")}</td><td>${t.taxable?"خاضع":"غير خاضع"}</td><td>${money(t.amount)}</td><td>${money(txVat(t))}</td><td><b>${money(Number(t.amount||0)+txVat(t))}</b></td></tr>`).join("")}
+      <tr><td colspan="4"><b>الإجمالي</b></td><td><b>${money(exTotal)}</b></td><td><b>${money(sum(txEx,txVat))}</b></td><td><b>${money(exTotal+sum(txEx,txVat))}</b></td></tr></table>`
+      :`<p class="muted">مفيش مصروفات في الفترة دي.</p>`;
+    csv=[["التاريخ","البند","البيان","خاضع","قبل الضريبة","الضريبة","الإجمالي"],
+      ...txEx.map(t=>[t.date,t.category||"",t.notes||t.description||"",t.taxable?"نعم":"لا",Number(t.amount||0).toFixed(2),txVat(t).toFixed(2),(Number(t.amount||0)+txVat(t)).toFixed(2)])];
+  }else if(type==="customer"||type==="supplier"){
+    const isCust=type==="customer",party=repParty(type);
+    if(!party){title=isCust?"👤 تقرير عميل محدد":"🏭 تقرير مورد محدد";
+      body=`<p class="muted">مفيش ${isCust?"عملاء":"موردين"} لسه — سجّل ${isCust?"عميلًا":"موردًا"} أو فاتورة الأول.</p>`;csv=[[title]];}
+    else{
+      const invs=(isCust?customerInvoices(party):supplierInvoices(party)).filter(i=>repInPeriod(i.date,from,to));
+      const vchs=(isCust?customerVouchers(party):supplierVouchers(party)).filter(v=>repInPeriod(v.date,from,to));
+      const bal=isCust?customerBalance(party):supplierBalance(party);
+      const invSum=sum(invs,invTotal),vSum=sum(vchs,v=>Number(v.amount||0));
+      title=`${isCust?"👤 تقرير العميل":"🏭 تقرير المورد"}: ${party.name} — ${per.label}`;
+      stats=stat(invSum,isCust?"فواتير الفترة شامل الضريبة":"مشتريات الفترة شامل الضريبة")
+        +stat(vSum,isCust?"سندات قبض الفترة":"سندات صرف الفترة")
+        +stat(Math.abs(bal.balance),bal.balance>=0?(isCust?"رصيد مستحق لنا (كل الفترات)":"رصيد مستحق علينا (كل الفترات)"):"رصيد لصالحه (كل الفترات)",bal.balance>0?(isCust?"green":"red"):"")
+        +stat(Number(party.opening||0),"الرصيد الافتتاحي");
+      const moves=[...invs.map(i=>({date:i.date,ref:i.number||"فاتورة",desc:(isCust?"فاتورة إيراد":"فاتورة مشتريات")+(i.category?" — "+i.category:""),debit:isCust?invTotal(i):0,credit:isCust?0:invTotal(i)})),
+        ...vchs.map(v=>({date:v.date,ref:v.number||"سند",desc:(isCust?"سند قبض":"سند صرف")+(v.notes?" — "+v.notes:""),debit:isCust?0:Number(v.amount||0),credit:isCust?Number(v.amount||0):0}))]
+        .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+      body=moves.length?`<table><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>مدين</th><th>دائن</th></tr>
+        ${moves.map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.ref)}</td><td>${esc(m.desc)}</td><td>${m.debit?money(m.debit):"—"}</td><td>${m.credit?money(m.credit):"—"}</td></tr>`).join("")}
+        <tr><td colspan="3"><b>إجمالي الفترة</b></td><td><b>${money(sum(moves,m=>m.debit))}</b></td><td><b>${money(sum(moves,m=>m.credit))}</b></td></tr></table>`
+        :`<p class="muted">مفيش حركات لـ${esc(party.name)} في الفترة دي.</p>`;
+      body+=`<p class="muted">الرصيد الحالي الكلي (كل الفترات، شامل الافتتاحي): <b>${money(bal.balance)}</b></p>`;
+      csv=[["التاريخ","المرجع","البيان","مدين","دائن"],...moves.map(m=>[m.date,m.ref,m.desc,m.debit.toFixed(2),m.credit.toFixed(2)]),
+        [],["الرصيد الحالي الكلي",bal.balance.toFixed(2)]];
+    }
+  }else{
+    const income=sum(sales,i=>Number(i.amount||0))+sum(txIn,t=>Number(t.amount||0));
+    const payroll=sum(db.payroll.filter(p=>p.paid&&repInPeriod(p.month+"-01",from,to)),p=>Number(p.net||0));
+    const expense=sum(purch,i=>Number(i.amount||0))+sum(txEx,t=>Number(t.amount||0))+payroll;
+    const vatOut=sum(sales,invVat),vatIn=sum(purch,invVat)+sum(txEx,txVat);
+    title=`📊 التقرير الشامل — ${per.label}`;
+    stats=stat(income,"إيرادات الفترة قبل الضريبة","green")+stat(expense,"مصروفات الفترة (مشتريات + مصروفات + رواتب)","red")
+      +stat(income-expense,"صافي الفترة")+stat(Math.abs(vatOut-vatIn),(vatOut-vatIn)>=0?"ضريبة مستحقة":"رصيد ضريبة لصالح المنشأة",(vatOut-vatIn)>=0?"red":"green");
+    const rows=[["فواتير إيرادات قبل الضريبة",sum(sales,i=>Number(i.amount||0))],["إيرادات أخرى",sum(txIn,t=>Number(t.amount||0))],
+      ["إجمالي الإيرادات",income],["فواتير مشتريات قبل الضريبة",sum(purch,i=>Number(i.amount||0))],
+      ["مصروفات مسجلة",sum(txEx,t=>Number(t.amount||0))],["رواتب مدفوعة",payroll],["إجمالي المصروفات",expense],
+      ["صافي الفترة",income-expense],["ضريبة المخرجات",vatOut],["ضريبة المدخلات",vatIn],["صافي الضريبة",vatOut-vatIn],
+      ["مستحقات لنا غير مدفوعة",sum(sales.filter(i=>!i.paid),invTotal)],["مستحقات علينا غير مدفوعة",sum(purch.filter(i=>!i.paid),invTotal)]];
+    body=`<table><tr><th>البند</th><th>المبلغ</th></tr>${rows.map(([l,v])=>`<tr><td>${l}</td><td><b>${money(v)}</b></td></tr>`).join("")}</table>`;
+    csv=[["البند","المبلغ"],...rows.map(([l,v])=>[l,v.toFixed(2)])];
+  }
+  return {type,title,stats,body,csv,per};
+}
+function renderReportCenter(){
+  if(!repEl("repCenterResult"))return;
+  fillRepParties();
+  const r=repBuild();
+  repEl("repCenterTitle").textContent=r.title;
+  repEl("repCenterStats").innerHTML=r.stats;
+  repEl("repCenterResult").innerHTML=r.body;
+}
+function exportReportCenterCSV(){
+  const r=repBuild();
+  downloadCSV(r.title.replace(/[^\p{L}\p{N}]+/gu,"-")+".csv",[[r.title],[db.settings.company||""],["الفترة",r.per.label],[],...r.csv]);
+}
+function printReportCenter(){
+  renderReportCenter();
+  const r=repBuild();
+  printDocument(r.title,`<div class="grid">${r.stats}</div>${r.body}`);
+}
+
 function exportReportCSV(){
   const m=rMonth.value||iso(today()).slice(0,7),tot=monthTotals(m);
   const rows=[["تقرير فارسلي",db.settings.company],["الشهر",m],["الإيرادات",tot.income],["المصروفات",tot.expense],["صافي الربح",tot.profit],["رواتب مدفوعة",tot.payrollPaid]];
@@ -4188,7 +4397,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 9.7":"Version 9.7",
+"الدولة":"Country","الإصدار 9.9":"Version 9.9",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
