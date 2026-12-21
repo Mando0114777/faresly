@@ -1,0 +1,21 @@
+name: Release Faresly Desktop
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Install dependencies
+        working-directory: desktop-app
+        run: npm install --no-audit --no-fund
+      - name: Build Windows app
+        working-directory: desktop-app
+        run: npm run build
+      - name: Zip Windows app
+        run: Compress-Archive -Path desktop-app/dist/Faresly-win32-x64 -DestinationPath Faresly-Windows.zip -Force
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with: {tag_name: v4.0-desktop, name: "Faresly v4.0 Desktop", draft: false, files: Faresly-Windows.zip}
