@@ -853,6 +853,51 @@ main section .grid .card{border-top-color:#c9a85c}
  }
 }
 
+/* 7.1: مربعات خدمات الذيل أصغر، والتقارير في مربع منظم لوحدها بعيد عن واتساب */
+@media(min-width:861px){
+ .cover-services{padding:12px 22px 13px;padding-inline-end:178px}
+ .cover-services ul{gap:8px;flex-wrap:nowrap}
+ .cover-services li{flex:0 1 178px;max-width:212px;gap:6px;border:1px solid rgba(217,180,91,.45);background:rgba(255,253,248,.07);border-radius:12px;padding:7px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+ .cover-services li+li{border-inline-start:1px solid rgba(217,180,91,.45)}
+ .cover-services .ic{font-size:16px;line-height:1}
+ .cover-services .svc-txt b{font-size:13.5px;line-height:1.3}
+ .cover-services .svc-txt small{font-size:10px;line-height:1.45}
+ .cover-services li.svc-reports{border-color:rgba(243,217,139,.95);background:linear-gradient(180deg,rgba(243,217,139,.22),rgba(255,253,248,.08));box-shadow:0 6px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+ @media(max-height:720px){.cover-services{padding:9px 20px 10px;padding-inline-end:178px}.cover-services li{padding:6px 9px}}
+}
+
+/* 7.2: خانة الاشتراكات والأسعار ظاهرة في صفحة الدخول تحت الشعار */
+.cover-pricing{display:block;width:min(680px,94%);margin:18px auto 0;padding:13px 16px 11px;border:2px solid var(--gold2);border-radius:18px;
+ background:linear-gradient(180deg,rgba(255,253,244,.97),rgba(253,243,216,.94));box-shadow:0 16px 38px rgba(76,29,149,.24);
+ font-family:var(--sans);color:#3b0764;cursor:pointer;text-align:center}
+.cover-pricing:hover{box-shadow:0 18px 44px rgba(76,29,149,.34);transform:translateY(-1px)}
+.cover-pricing:focus-visible{outline:3px solid rgba(124,58,237,.5);outline-offset:3px}
+.cover-pricing .cp-head{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;font-weight:900;color:#4c1d95}
+.cover-pricing .cp-trial{background:linear-gradient(180deg,#7c3aed,#4c1d95);color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:900}
+.cover-pricing .cp-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cover-pricing .cp-plan{background:#fff;border:1.5px solid #e3d7bd;border-radius:13px;padding:8px 6px 7px;display:flex;flex-direction:column;gap:1px}
+.cover-pricing .cp-plan.hot{border-color:#7c3aed;background:linear-gradient(180deg,#f5f0ff,#fff);box-shadow:0 6px 16px rgba(124,58,237,.18)}
+.cover-pricing .cp-plan b{font-size:14.5px;color:#4c1d95}
+.cover-pricing .cp-plan strong{font-size:19px;line-height:1.25;color:#3b0764}
+.cover-pricing .cp-plan small{font-size:12px;font-weight:700;color:#756b86}
+.cover-pricing .cp-foot{display:block;margin-top:9px;font-size:12.5px;font-weight:800;color:#7c3aed}
+@media(min-width:861px){
+ .cover-masthead .cover-emblem.horse-logo{max-height:25vh}
+ .cover-masthead h1{font-size:clamp(62px,9.4vh,108px)}
+ .cover-pricing{margin-top:14px;padding:11px 16px 9px}
+ @media(max-height:720px){
+  .cover-masthead .cover-emblem.horse-logo{max-height:19vh}
+  .cover-masthead h1{font-size:clamp(48px,8vh,64px)}
+  .cover-pricing{margin-top:9px;padding:8px 12px 7px}
+  .cover-pricing .cp-head{font-size:15px}
+  .cover-pricing .cp-plans{margin-top:7px;gap:8px}
+  .cover-pricing .cp-plan{padding:5px 4px}
+  .cover-pricing .cp-plan strong{font-size:16px}
+  .cover-pricing .cp-foot{display:none}
+ }
+}
+@media(max-width:560px){.cover-pricing .cp-plans{grid-template-columns:1fr}.cover-pricing{width:96%}}
+
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 html[data-mode="app"] .shell{display:block}
@@ -891,6 +936,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
 @media print{.app-bottomnav,.app-sheet,.app-scrim{display:none!important}html[data-mode="app"] .content{padding-bottom:0}}
 
 </style>
+
 <meta name="theme-color" content="#3b0764">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -956,7 +1002,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 6.9 — للمنشآت فقط
+      الإصدار 7.4 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1753,7 +1799,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 7.4 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1765,8 +1811,9 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
   </div>
   <nav class="login-links" aria-label="صفحات فارسلي">
     <button type="button" class="active" onclick="closeLoginPage()">الرئيسية</button>
-    <button type="button" onclick="openLoginPage('services')">الخدمات</button>
     <button type="button" onclick="openLoginPage('about')">من نحن</button>
+    <button type="button" onclick="openLoginPage('services')">الخدمات</button>
+    <button type="button" onclick="openLoginPage('pricing')">الباقات</button>
     <button type="button" onclick="openLoginPage('contact')">التواصل</button>
   </nav>
   <div class="login-top-controls">
@@ -1787,7 +1834,15 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="cover-rule" aria-hidden="true"><span>◆</span></div>
     <p class="cover-headline">كل شغل منشأتك… في مكان واحد</p>
     <p class="cover-sub">موارد بشرية وحسابات — عمال ورواتب وفواتير وتقارير في نظام واحد</p>
-    <p class="cover-trial">🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة</p>
+    <button type="button" class="cover-pricing" onclick="openLoginPage('pricing')" aria-label="الاشتراكات والأسعار">
+      <span class="cp-head"><span>💰 الاشتراكات والأسعار</span><span class="cp-trial">🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة</span></span>
+      <span class="cp-plans">
+        <span class="cp-plan"><b>مجانية</b><strong>0 ريال</strong><small>حتى 5 عمال</small></span>
+        <span class="cp-plan hot"><b>الأساسية ⭐</b><strong>99 ريال/شهر</strong><small>حتى 25 عاملًا</small></span>
+        <span class="cp-plan"><b>الشاملة</b><strong>149 ريال/شهر</strong><small>حتى 50 عاملًا</small></span>
+      </span>
+      <span class="cp-foot">اضغط لعرض الباقات والمقارنة كاملة</span>
+    </button>
   </div>
   <div class="login-shell" id="loginShell">
     <div class="login-box">
@@ -1819,7 +1874,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
           <li><span class="ic" aria-hidden="true">👥</span><span class="svc-txt"><b>إدارة الموظفين</b><small>عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور</small></span></li>
           <li><span class="ic" aria-hidden="true">🧮</span><span class="svc-txt"><b>الحسابات</b><small>فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود</small></span></li>
           <li><span class="ic" aria-hidden="true">📄</span><span class="svc-txt"><b>وثائق وتنبيهات</b><small>إقامة وجواز وتأمين طبي وتنبيه قبل الانتهاء</small></span></li>
-          <li><span class="ic" aria-hidden="true">📊</span><span class="svc-txt"><b>تقارير وطباعة</b><small>تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية</small></span></li>
+          <li class="svc-reports"><span class="ic" aria-hidden="true">📊</span><span class="svc-txt"><b>تقارير وطباعة</b><small>تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية</small></span></li>
           <li><span class="ic" aria-hidden="true">💰</span><span class="svc-txt"><b>رواتب</b><small>مسير رواتب وقسائم وبدلات</small></span></li>
           <li><span class="ic" aria-hidden="true">🧾</span><span class="svc-txt"><b>فواتير</b><small>إيرادات ومشتريات ومصروفات وضريبة</small></span></li>
           <li><a href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span>دعم واتساب</span></a></li>
@@ -1969,7 +2024,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       </div>
  <div class="login-page hidden" id="loginPagePricing">
         <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
-        <h2>الباقات</h2>
+        <h2>الاشتراكات والأسعار</h2>
         <p><b>تجربة مجانية 14 يوم</b> بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:</p>
         <div class="price-grid">
           <div class="price-card"><b>مجانية</b><div class="amount">0 ريال</div><span>حتى 5 عمال<br>موارد بشرية وحسابات<br>تقارير وطباعة</span></div>
@@ -1985,7 +2040,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 6.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 7.4</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3832,7 +3887,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 6.9":"Version 6.9",
+"الدولة":"Country","الإصدار 7.4":"Version 7.4",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3861,7 +3916,12 @@ const LOGIN_I18N={
 "🧮 الحسابات":"🧮 Accounting",
 "🏢 إدارة المنشأة ومزايا عامة":"🏢 Company management & general features",
 "🎁 التجربة والباقات":"🎁 Trial & plans",
-"ابدأ التجربة المجانية 14 يوم":"Start the free 14-day trial"
+"ابدأ التجربة المجانية 14 يوم":"Start the free 14-day trial",
+"الاشتراكات والأسعار":"Subscriptions & prices","💰 الاشتراكات والأسعار":"💰 Subscriptions & prices",
+"🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة":"🎁 Free 14-day trial · Pay after the trial",
+"0 ريال":"SAR 0","99 ريال/شهر":"SAR 99/month","149 ريال/شهر":"SAR 149/month",
+"حتى 25 عاملًا":"Up to 25 employees","حتى 50 عاملًا":"Up to 50 employees",
+"الأساسية ⭐":"Basic ⭐","اضغط لعرض الباقات والمقارنة كاملة":"Tap to see all plans and the full comparison"
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
