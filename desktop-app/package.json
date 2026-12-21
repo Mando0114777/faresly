@@ -12,5 +12,5 @@
     "build:win": "electron-packager . Faresly --platform=win32 --arch=x64 --out=dist --overwrite --ignore=dist --ignore=node_modules",
     "start": "electron ."
   },
-  "version": "10.8.0"
+  "version": "10.9.0"
 }
