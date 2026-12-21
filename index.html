@@ -789,6 +789,9 @@ main section .grid .card{border-top-color:#c9a85c}
 .logout-btn{flex:0 0 auto;background:linear-gradient(180deg,#d32f2f,#b71c1c);color:#fff;border:1.5px solid #8e1414;border-radius:11px;padding:9px 20px;font-family:var(--sans);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(183,28,28,.30)}
 .logout-btn:hover{background:linear-gradient(180deg,#c62828,#9e1616)}
 .logout-btn:focus-visible{outline:3px solid rgba(211,47,47,.45);outline-offset:2px}
+.autosave-status{flex:0 0 auto;background:#e9f7ee;color:#176b3a;border:1px solid #bfe3cc;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.autosave-status.saving{background:#fff7e0;color:#8a6100;border-color:#ecd28a}
+@media(max-width:640px){.autosave-status{font-size:11px;padding:5px 8px}}
 @media(max-width:640px){.topbar-actions{gap:8px}.topbar .date{display:none}.logout-btn{padding:8px 16px}}
 /* ===== زر سهم الرجوع في كل الصفحات الداخلية ===== */
 .topbar-title{display:flex;align-items:center;gap:14px;min-width:0}
@@ -1111,13 +1114,13 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك سنوي <b>990–2990 ريال/سنة</b> بخصم شهرين (الشهر 99–299 ريال).<br>
-      الإصدار 9.5 — للمنشآت فقط
+      الإصدار 9.6 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
     <div class="topbar">
       <div class="topbar-title"><button type="button" class="back-btn noprint" id="backBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="back-arrow" aria-hidden="true">→</span>رجوع</button><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
-      <div class="topbar-actions"><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
+      <div class="topbar-actions"><span class="autosave-status noprint" id="autoSaveStatus" role="status" aria-live="polite">✓ الحفظ التلقائي شغال</span><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
     </div>
 <main>
   <!-- الرئيسية -->
@@ -1908,7 +1911,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.5 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.6 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2181,7 +2184,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 9.5</div>
+      <div class="login-foot" style="width:100%">الإصدار 9.6</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2255,6 +2258,11 @@ function onlineScheduleSave(){
     onlineSaving=false;
   },1200);
 }
+function onlineFlushSave(){
+  if(!onlineEnabled()||!onlineSession||!onlineOrgId)return;
+  clearTimeout(onlineSaveTimer);
+  try{fetch(FARESLY_ONLINE.supabaseUrl+"/rest/v1/faresly_state?org_id=eq."+onlineOrgId,{method:"PATCH",keepalive:true,headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json","Authorization":"Bearer "+onlineSession.access_token},body:JSON.stringify({data:db,updated_at:new Date().toISOString()})}).catch(()=>{})}catch(e){}
+}
 function onlineEnter(email,name){
   let u=(db.users||[]).find(x=>String(x.email||x.username).toLowerCase()===email);
   if(!u){u={id:uid(),name:name||db.settings.company||email,username:email,email,pinHash:"online",role:"owner",empId:"",active:true,perms:null};db.users.push(u)}
@@ -2262,6 +2270,7 @@ function onlineEnter(email,name){
   document.getElementById("loginOverlay").classList.add("hidden");
   try{renderAll()}catch(e){}
   const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
+  try{restoreAutoDraft(true)}catch(e){}
 }
 
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -2459,7 +2468,127 @@ async function switchOrganization(id,skipMsg){
   if(!skipMsg)orgMsgSet("بقيت تستخدم منشأة «"+(db.settings.company||target.name)+"» دلوقتي.",true);
 }
 loadOrgRegistry();syncCurrentOrg();
-function save(){try{safeSet(KEY,JSON.stringify(db))}catch(e){}try{syncCurrentOrg()}catch(e){}try{onlineScheduleSave()}catch(e){}try{safeSet(KEY+"_autobackup",JSON.stringify({at:new Date().toISOString(),data:db}))}catch(e){}try{renderAutoBackupInfo()}catch(e){}}
+function save(){try{safeSet(KEY,JSON.stringify(db))}catch(e){}try{syncCurrentOrg()}catch(e){}try{onlineScheduleSave()}catch(e){}try{safeSet(KEY+"_autobackup",JSON.stringify({at:new Date().toISOString(),data:db}))}catch(e){}try{renderAutoBackupInfo()}catch(e){}try{setAutoSaveStatus(false)}catch(e){}try{setTimeout(captureAutoDraft,80)}catch(e){}}
+
+/* ===== الحفظ التلقائي: أي كتابة في خانات الشغل تتحفظ مسودة على الجهاز فورًا
+   وترجع زي ما هي بعد قفل الصفحة أو تحديثها، من غير ما تستنى زرار حفظ.
+   كلمات السر والملفات وخانات البحث والفلاتر ما بتتحفظش في المسودة. ===== */
+const DRAFT_KEY=KEY+"_drafts";
+let autoSaveTimer=null,autoSaveReady=false,autoSaveRestoring=false;
+const DRAFT_SKIP_IDS=new Set(["orgSelect","sCountry","sVatRate","stFrom","stTo","vatYear","vatQuarter"]);
+function draftOrgId(){try{loadOrgRegistry();return orgRegistry.activeId||"default"}catch(e){return "default"}}
+function readDrafts(){try{const d=JSON.parse(safeGet(DRAFT_KEY)||"{}");return d&&typeof d==="object"&&!Array.isArray(d)?d:{}}catch(e){return {}}}
+function draftFields(){
+  return [...document.querySelectorAll("main input[id],main select[id],main textarea[id]")].filter(el=>{
+    if(DRAFT_SKIP_IDS.has(el.id))return false;
+    if(/search/i.test(el.id)||/Month$/.test(el.id))return false;
+    const t=(el.type||"").toLowerCase();
+    return !["password","file","hidden","submit","button","reset","image"].includes(t);
+  });
+}
+function setAutoSaveStatus(saving){
+  const el=document.getElementById("autoSaveStatus");if(!el)return;
+  el.classList.toggle("saving",!!saving);
+  el.textContent=saving?"… جاري الحفظ التلقائي":"✓ اتحفظ تلقائيًا "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function captureAutoDraft(){
+  if(!autoSaveReady||autoSaveRestoring)return;
+  try{
+    const fields={};
+    draftFields().forEach(el=>{fields[el.id]=(el.type==="checkbox"||el.type==="radio")?{c:!!el.checked}:{v:el.value}});
+    const editing={};
+    try{editing.emp=editingEmp||null}catch(e){}
+    try{editing.branch=editingBranch||null}catch(e){}
+    try{editing.bank=editingBank||null}catch(e){}
+    try{editing.supplier=editingSupplier||null}catch(e){}
+    try{editing.customer=editingCustomer||null}catch(e){}
+    try{editing.stock=editingStock||null}catch(e){}
+    try{editing.journal=editingJournal||null}catch(e){}
+    try{editing.user=editingUser||null}catch(e){}
+    const drafts=readDrafts();
+    drafts[draftOrgId()]={at:new Date().toISOString(),page:document.body.dataset.page||"home",fields,editing,
+      userPerms:[...document.querySelectorAll(".u-perm:checked")].map(c=>c.value),
+      journalLines:(typeof readJournalLines==="function")?readJournalLines():[]};
+    safeSet(DRAFT_KEY,JSON.stringify(drafts));
+    setAutoSaveStatus(false);
+  }catch(e){}
+}
+function scheduleAutoDraft(){
+  if(!autoSaveReady||autoSaveRestoring)return;
+  setAutoSaveStatus(true);
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer=setTimeout(captureAutoDraft,400);
+}
+function applyDraftFields(draft,settingsAndSelectsOnly){
+  if(!draft||!draft.fields)return;
+  Object.entries(draft.fields).forEach(([id,val])=>{
+    const el=document.getElementById(id);if(!el||!el.closest("main"))return;
+    if(settingsAndSelectsOnly&&el.tagName!=="SELECT"&&!el.closest("#tab-settings"))return;
+    if(val&&"c" in val)el.checked=!!val.c;
+    else if(val&&"v" in val){
+      if(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===String(val.v)))return;
+      el.value=val.v;
+    }
+    try{el.dispatchEvent(new Event("change",{bubbles:true}))}catch(e){}
+  });
+}
+function restoreAutoDraft(goSavedPage){
+  const draft=readDrafts()[draftOrgId()];
+  if(!draft)return false;
+  autoSaveRestoring=true;
+  try{
+    const ed=draft.editing||{};
+    try{editingEmp=ed.emp||null}catch(e){}
+    try{editingBranch=ed.branch||null}catch(e){}
+    try{editingBank=ed.bank||null}catch(e){}
+    try{editingSupplier=ed.supplier||null}catch(e){}
+    try{editingCustomer=ed.customer||null}catch(e){}
+    try{editingStock=ed.stock||null}catch(e){}
+    try{editingJournal=ed.journal||null}catch(e){}
+    try{editingUser=ed.user||null}catch(e){}
+    applyDraftFields(draft,false);
+    if(Array.isArray(draft.journalLines)&&draft.journalLines.length&&typeof addJournalLine==="function"){
+      const box=document.getElementById("jLines");
+      if(box){box.innerHTML="";draft.journalLines.forEach(l=>addJournalLine(l));if(typeof journalTotals==="function")journalTotals()}
+    }
+    if(Array.isArray(draft.userPerms))document.querySelectorAll(".u-perm").forEach(c=>c.checked=draft.userPerms.includes(c.value));
+    ["updateExpensePreview","updateInvoicePreview"].forEach(fn=>{try{if(typeof window[fn]==="function")window[fn]()}catch(e){}});
+    if(goSavedPage&&draft.page&&typeof currentUser!=="undefined"&&currentUser&&typeof canSee==="function"&&canSee(draft.page))goTab(draft.page);
+    const el=document.getElementById("autoSaveStatus");
+    if(el){el.classList.remove("saving");el.textContent="✓ رجعنا آخر كتابة محفوظة تلقائيًا"}
+    return true;
+  }catch(e){return false}
+  finally{autoSaveRestoring=false}
+}
+function reapplyAutoDraftAfterRender(){
+  if(!autoSaveReady||autoSaveRestoring)return;
+  const draft=readDrafts()[draftOrgId()];
+  if(!draft)return;
+  autoSaveRestoring=true;
+  try{applyDraftFields(draft,true)}catch(e){}
+  autoSaveRestoring=false;
+}
+function flushAutoSave(){
+  clearTimeout(autoSaveTimer);
+  captureAutoDraft();
+  try{safeSet(KEY,JSON.stringify(db));syncCurrentOrg()}catch(e){}
+  try{onlineFlushSave()}catch(e){}
+}
+function initAutoSave(){
+  if(autoSaveReady)return;
+  autoSaveReady=true;
+  document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("main"))scheduleAutoDraft()},true);
+  document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("main"))scheduleAutoDraft()},true);
+  /* بعد أي زرار (حفظ/تعديل/حذف) نلتقط حالة الخانات الجديدة، فالمسودة ما ترجعش بيانات اتحفظت واتفضت */
+  document.addEventListener("click",e=>{
+    if(e.target.closest&&e.target.closest("main button,main label.btn"))setTimeout(captureAutoDraft,60);
+  },true);
+  window.addEventListener("beforeunload",flushAutoSave);
+  window.addEventListener("pagehide",flushAutoSave);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushAutoSave()});
+  setInterval(()=>{try{safeSet(KEY,JSON.stringify(db))}catch(e){}},30000);
+  restoreAutoDraft(true);
+}
 function renderAutoBackupInfo(){const el=document.getElementById("autoBackupInfo");if(!el)return;try{const b=JSON.parse(safeGet(KEY+"_autobackup")||"null");el.textContent=b?("✅ النسخ الاحتياطي التلقائي شغال — آخر نسخة: "+new Date(b.at).toLocaleString("ar-EG")):"النسخ الاحتياطي التلقائي هيبدأ مع أول تعديل."}catch(e){}}
 function restoreAutoBackup(){try{const b=JSON.parse(safeGet(KEY+"_autobackup")||"null");if(!b||!b.data){alert("مفيش نسخة تلقائية لسه");return}if(!confirm("استرجاع آخر نسخة تلقائية بتاريخ "+new Date(b.at).toLocaleString("ar-EG")+"؟ البيانات الحالية هتتستبدل."))return;db=b.data;normalizeDb();save();renderAll();alert("اتسترجعت النسخة التلقائية")}catch(e){alert("النسخة التلقائية مش سليمة")}}
 db.settings={vatRate:15,taxNumber:"",...db.settings};
@@ -4028,7 +4157,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 9.5":"Version 9.5",
+"الدولة":"Country","الإصدار 9.6":"Version 9.6",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -4433,6 +4562,7 @@ function doLogin(){
         document.getElementById("loginOverlay").classList.add("hidden");
         try{renderAll()}catch(e){}
         const first=userPerms(localUser)[0];if(first)try{goTab(first)}catch(e){}
+        try{restoreAutoDraft(true)}catch(e){}
       },250);
       return;
     }
@@ -4466,6 +4596,7 @@ function doLogin(){
         document.getElementById("loginOverlay").classList.add("hidden");
         try{renderAll()}catch(e){}
         const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
+        try{restoreAutoDraft(true)}catch(e){}
       }catch(e){
         loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
       }
@@ -4729,6 +4860,7 @@ function renderTrials(){
 function renderAll(){
   fillEmpSelects();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();renderVatReturn();
   renderProfile();renderLetterRequests();renderUsers();renderTrials();applyPermissions();renderAutoBackupInfo();
+  try{reapplyAutoDraftAfterRender()}catch(e){}
 }
 pMonth.value=iso(today()).slice(0,7);
 incMonth.value=expMonth.value=siMonth.value=piMonth.value=rMonth.value=iso(today()).slice(0,7);
@@ -4736,6 +4868,7 @@ incDate.value=expDate.value=siDate.value=piDate.value=aDate.value=cDate.value=vD
 pMonth.onchange=renderPayroll;
 try{renderAll()}catch(e){}
 try{checkSession()}catch(e){document.getElementById("loginOverlay").classList.remove("hidden")}
+try{initAutoSave()}catch(e){}
 try{applyLoginLang()}catch(e){}
 try{
   document.getElementById("loginBtn")?.addEventListener("click",()=>doLogin());
