@@ -921,6 +921,34 @@ main section .grid .card{border-top-color:#c9a85c}
  .cover-masthead .cover-emblem.horse-logo{transform:translateX(16.5%)}
  .cover-masthead .cover-rule{margin-top:2px}
 }
+/* 8.2: مربع تسجيل الدخول أصغر وأرفع — ما ينزلش على الشريط اللي تحت في أسفل الصفحة */
+@media(min-width:861px){
+ #loginHome{grid-template-columns:minmax(330px,27vw) minmax(0,1fr)}
+ .login-shell{max-width:432px;justify-self:center;margin-top:26px;margin-bottom:34px;border-radius:20px}
+ .login-shell::before{top:-25px;width:50px;height:50px;font-size:23px}
+ .login-box{padding:32px 26px 17px}
+ .login-card-title{font-size:27px;margin:0 0 11px}
+ .login-card-title::after{margin-top:6px}
+ .login-box .field{margin-bottom:10px}
+ .login-box .field label{margin-bottom:4px;font-size:15px}
+ .login-box input{padding:10px 13px;border-radius:11px}
+ .login-row{margin:0 0 11px;font-size:14.5px}
+ #loginBtn{min-height:47px;font-size:18px;border-radius:12px}
+ .login-or{margin:10px 0 8px}
+ #signupOpenBtn{padding:10px;font-size:15.5px;border-radius:12px}
+ @media(max-height:720px){
+  .login-shell{max-width:404px;margin-top:24px;margin-bottom:30px}
+  .login-shell::before{top:-22px;width:44px;height:44px;font-size:20px}
+  .login-box{padding:27px 23px 14px}
+  .login-card-title{font-size:24px;margin-bottom:8px}
+  .login-box .field{margin-bottom:8px}
+  .login-box input{padding:8px 12px}
+  .login-row{margin-bottom:9px}
+  #loginBtn{min-height:43px;font-size:17px}
+  .login-or{margin:8px 0 7px}
+  #signupOpenBtn{padding:9px;font-size:15px}
+ }
+}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -998,7 +1026,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 8.1 — للمنشآت فقط
+      الإصدار 8.2 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1795,7 +1823,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.1 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.2 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2035,7 +2063,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 8.1</div>
+      <div class="login-foot" style="width:100%">الإصدار 8.2</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3882,7 +3910,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 8.1":"Version 8.1",
+"الدولة":"Country","الإصدار 8.2":"Version 8.2",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
