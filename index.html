@@ -377,7 +377,59 @@ body::before,#loginOverlay::before{content:"";position:fixed;inset:0;background-
 .price-table td:first-child,.price-table th:first-child{text-align:start;font-weight:700}
 body[data-page="trials"]{--page:#0b5c4a;--page-soft:#e7f2ec;--page-deep:#083f33}
 
-/* ===== 4.5 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
+/* ===== غلاف المجلة: صفحة الدخول تحفة فنية (أخضر غامق × ذهبي × كريمي) ===== */
+:root{--wmGold:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27190%27%20height%3D%27190%27%20viewBox%3D%270%200%20190%20190%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2795%27%20r%3D%2746%27%20stroke%3D%27%23d9b45b%27%20stroke-width%3D%275%27/%3E%3Cpath%20d%3D%27M78%20128%20V64%27%20stroke%3D%27%23f3ecd9%27%20stroke-width%3D%2712%27/%3E%3Cpath%20d%3D%27M78%2066%20H118%27%20stroke%3D%27%23d9b45b%27%20stroke-width%3D%2712%27/%3E%3Cpath%20d%3D%27M78%2095%20H107%27%20stroke%3D%27%23d9b45b%27%20stroke-width%3D%2712%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27123%27%20cy%3D%2766%27%20r%3D%276%27%20fill%3D%27%23f3ecd9%27/%3E%3C/svg%3E")}
+#loginOverlay{background:radial-gradient(1100px 620px at 50% -8%,#14594a 0%,#083f33 46%,#04231c 100%);padding:0 22px 34px}
+#loginOverlay::before{background-image:var(--wmGold);background-size:176px 176px;opacity:.085}
+#loginOverlay::after{content:"";position:fixed;inset:12px;border:2px solid rgba(217,180,91,.75);outline:1px solid rgba(217,180,91,.35);outline-offset:5px;pointer-events:none;z-index:2}
+.login-topbar{width:calc(100% + 44px);margin:0 -22px;padding:16px 34px 6px;background:transparent;border-bottom:0}
+.login-top-logo{width:46px;height:46px}
+.login-top-brand b{font-size:22px}
+.login-wrap{max-width:1120px;margin:6px auto 0;display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);column-gap:44px;align-items:start}
+.cover-masthead{grid-column:1/-1;text-align:center;color:#f3ecd9;margin:8px 0 26px}
+.cover-kicker{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:2.5px;color:var(--gold2)}
+.cover-kicker i{font-style:normal;font-size:8px;color:#f3d98b}
+.cover-masthead h1{font-family:var(--serif);font-size:clamp(76px,13vw,148px);line-height:1.02;margin:2px 0 0;color:#fffdf8;text-shadow:0 6px 34px rgba(0,0,0,.45),0 2px 0 rgba(217,180,91,.35)}
+.cover-rule{display:flex;align-items:center;gap:14px;max-width:640px;margin:10px auto 14px;color:var(--gold2)}
+.cover-rule span{flex:1;border-top:2px solid rgba(217,180,91,.8);border-bottom:1px solid rgba(217,180,91,.45);height:5px}
+.cover-rule b{font-size:13px}
+.cover-masthead .cover-headline{text-align:center;font-family:var(--serif);font-size:clamp(26px,4.4vw,44px);font-weight:700;line-height:1.35;margin:0;color:#f3d98b}
+.cover-masthead .cover-sub{text-align:center;margin:8px auto 0;font-size:15px;line-height:1.9;color:#d8cfb2;max-width:620px}
+.login-shell{background:linear-gradient(180deg,#fffdf8,#f7f0dd);border:1px solid rgba(217,180,91,.85);border-top:6px double var(--gold2);border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.login-box{padding:26px 28px 20px}
+.login-card-title{font-family:var(--serif);font-size:30px;text-align:center;color:var(--green2);margin:0 0 16px}
+.login-card-title::after{content:"";display:block;width:64px;margin:8px auto 0;border-top:3px double var(--gold)}
+.login-tabs{background:#efe4c8;border:1px solid var(--line)}
+.login-btn{border-radius:6px;background:linear-gradient(180deg,#0e6b55,#083f33)!important;box-shadow:0 10px 24px rgba(8,63,51,.35);letter-spacing:.5px}
+.signup-btn{border-radius:6px}
+.login-promo{margin-top:2px;text-align:start}
+.login-promo .promo-banner{text-align:start;background:transparent;border:0;box-shadow:none;padding:4px 2px 14px;border-bottom:2px solid rgba(217,180,91,.55);border-radius:0}
+.login-promo .promo-banner b{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.4;color:#fffdf8}
+.login-promo .promo-banner span{font-size:14.5px;color:#e3d5a8}
+.login-promo .promo-grid{gap:0;margin-top:6px}
+.login-promo .promo-card{text-align:start;background:transparent;border:0;border-bottom:1px solid rgba(243,236,217,.18);border-radius:0;box-shadow:none;padding:15px 8px}
+.login-promo .promo-card .ic{font-size:24px}
+.login-promo .promo-card b{font-family:var(--serif);font-size:19px;color:#f3d98b}
+.login-promo .promo-card span{font-size:13.5px;color:#d8cfb2}
+.login-promo .promo-foot{color:#d8cfb2;font-size:13.5px;text-align:center}
+.login-promo .promo-foot b{color:#f3d98b}
+.login-info{grid-column:1/-1;max-width:560px;margin:18px auto 0;width:100%}
+.login-page{margin-top:26px}
+@media(max-width:860px){
+ #loginOverlay{padding:0 16px 28px}
+ #loginOverlay::after{inset:8px;outline-offset:3px}
+ .login-topbar{width:calc(100% + 32px);margin:0 -16px;padding:14px 20px 2px}
+ .login-wrap{grid-template-columns:minmax(0,1fr);max-width:460px}
+ .cover-masthead{margin-bottom:20px}
+ .cover-kicker{letter-spacing:1.2px;font-size:11px;gap:9px;flex-wrap:wrap}
+ .login-promo{margin-top:22px}
+ .login-box{padding:22px 20px 16px}
+ .login-top-brand span{display:none}.login-top-logo{width:40px;height:40px}.login-country select{max-width:118px;padding:6px 8px}.lang-switch button{padding:5px 9px;font-size:12px}
+}
+@media print{#loginOverlay::after{display:none!important}}
+
+
+/* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
 html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
 html[data-mode="desktop"] main{max-width:1560px;padding:30px 40px 48px}
@@ -457,7 +509,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 4.5 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 4.6 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -1237,7 +1289,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.5 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.6 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1265,12 +1317,16 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </div>
  </header>
  <div class="login-wrap" id="loginHome">
-  <div class="login-brand" style="margin-bottom:12px">
-    <h1 style="font-size:30px">تسجيل الدخول</h1>
-    <p>فارسلي — موارد بشرية وحسابات</p>
+  <div class="login-brand cover-masthead">
+    <div class="cover-kicker"><span>العدد الأول</span><i>◆</i><span>موارد بشرية وحسابات</span><i>◆</i><span>الخليج ومصر</span></div>
+    <h1>فارسلي</h1>
+    <div class="cover-rule"><span></span><b>◆</b><span></span></div>
+    <p class="cover-headline">كل شغل منشأتك… في مكان واحد</p>
+    <p class="cover-sub">عمال ورواتب وفواتير وحسابات — مجلة شغلك اليومية، من الغلاف للغلاف</p>
   </div>
   <div class="login-shell" id="loginShell">
     <div class="login-box">
+      <h2 class="login-card-title">تسجيل الدخول</h2>
       <div class="login-tabs" role="tablist" aria-label="نوع الدخول">
         <button type="button" id="loginTabOrg" class="active" onclick="setLoginMode('org')">أعمال</button>
         <button type="button" id="loginTabEmp" onclick="setLoginMode('emp')">أفراد</button>
@@ -1298,7 +1354,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </div>
 
       <section class="login-promo" aria-label="عن فارسلي">
-        <div class="promo-banner"><b>كل شغل منشأتك في مكان واحد</b><span>موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة</span></div>
+        <div class="promo-banner"><b>في العدد ده</b><span>موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة</span></div>
         <div class="promo-grid">
           <div class="promo-card"><span class="ic">👥</span><b>إدارة الموظفين</b><span>عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور</span></div>
           <div class="promo-card"><span class="ic">🧮</span><b>الحسابات</b><span>فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود</span></div>
@@ -1394,7 +1450,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 4.5</div>
+      <div class="login-foot" style="width:100%">الإصدار 4.6</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3036,14 +3092,14 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 4.5":"Version 4.5",
+"الدولة":"Country","الإصدار 4.6":"Version 4.6",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
 "الحساب ده حساب موظف، اختار «فارسلي أفراد» فوق":"This is an employee account — choose “Faresly People” above",
 "اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
-"اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","كل شغل منشأتك في مكان واحد":"All your business work in one place","موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة":"HR, accounting and invoices — free 14-day trial, pay after the trial","إدارة الموظفين":"Employee management","عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور":"Employees, documents, expiry alerts, payroll, leave and attendance","بوابة الموظف":"Employee portal","كل موظف يشوف عقده وراتبه ويطلب إجازة وخطاب":"Each employee sees their contract and salary and requests leave and letters","تقارير وطباعة":"Reports and printing","تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية":"Reports, statements, PDF and Excel invoices and backup","فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود":"Sales and purchase invoices, suppliers, customers, inventory and journals","عن فارسلي":"About Faresly","شعار فارسلي":"Faresly logo"
+"اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","كل شغل منشأتك في مكان واحد":"All your business work in one place","موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة":"HR, accounting and invoices — free 14-day trial, pay after the trial","إدارة الموظفين":"Employee management","عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور":"Employees, documents, expiry alerts, payroll, leave and attendance","بوابة الموظف":"Employee portal","كل موظف يشوف عقده وراتبه ويطلب إجازة وخطاب":"Each employee sees their contract and salary and requests leave and letters","تقارير وطباعة":"Reports and printing","تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية":"Reports, statements, PDF and Excel invoices and backup","فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود":"Sales and purchase invoices, suppliers, customers, inventory and journals","عن فارسلي":"About Faresly","في العدد ده":"In this issue","شعار فارسلي":"Faresly logo","العدد الأول":"Issue No. 1","الخليج ومصر":"Gulf & Egypt","كل شغل منشأتك… في مكان واحد":"All your business work… in one place","عمال ورواتب وفواتير وحسابات — مجلة شغلك اليومية، من الغلاف للغلاف":"Employees, payroll, invoices and accounting — your daily business magazine, cover to cover"
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
