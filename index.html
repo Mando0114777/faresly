@@ -561,8 +561,8 @@ footer{color:#6d6480}
  body:has(>#loginOverlay[dir="rtl"]:not(.hidden)>#loginHome:not(.hidden)) .wa-float{display:none!important}
  #loginOverlay[dir="rtl"]:has(>#loginHome:not(.hidden)){
   
-  container-type:size;position:fixed;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(100vw,124.888vh);height:min(100vh,80.072vw);padding:0;overflow:hidden;
+  container-type:size;position:fixed;inset:0;left:0;top:0;transform:none;
+  width:100vw;height:100vh;height:100dvh;padding:0;overflow:hidden;
   background-image:var(--cover-art);background-size:100% 100%;background-position:center;background-repeat:no-repeat;
   box-shadow:0 0 90px rgba(20,4,48,.72);
   &::before,&::after{display:none!important}
@@ -804,7 +804,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 5.9 — للمنشآت فقط
+      الإصدار 6.0 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1594,7 +1594,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 5.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.0 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1832,7 +1832,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 5.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 6.0</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3673,7 +3673,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 5.9":"Version 5.9",
+"الدولة":"Country","الإصدار 6.0":"Version 6.0",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
