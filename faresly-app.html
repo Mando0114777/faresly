@@ -1054,6 +1054,12 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;pad
 #stats.side-stats .stat.orange{color:#fdba74}
 #stats.side-stats .stat.green{color:#86efac}
 #stats.side-stats .label{font-size:12px;line-height:1.55;color:#e9e1cf;text-align:center}
+#stats.side-stats button.card{font-family:inherit;cursor:pointer;width:100%;transition:background .15s,border-color .15s,transform .15s}
+#stats.side-stats button.card:hover{background:rgba(243,217,139,.18);border-color:rgba(243,217,139,.85);transform:translateY(-1px)}
+#stats.side-stats button.card:focus-visible{outline:3px solid #f3d98b;outline-offset:2px}
+#stats.side-stats .open-hint{font-size:10.5px;line-height:1.3;color:#f3d98b;font-weight:700}
+.indicator-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f5eafd;border:1px solid #d8c7f5;border-radius:12px;padding:10px 12px;margin-top:10px}
+.indicator-filter-bar b{color:#4c1d95}
 @media(max-width:860px){.side-stats-wrap{margin-top:12px}#stats.side-stats{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){#stats.side-stats{grid-template-columns:1fr 1fr}}
 
@@ -1083,8 +1089,10 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;pad
  .masthead h1{font-size:25px}
  .company-card{padding:5px 9px;margin-bottom:7px}
  .company-card .avatar{width:32px;height:32px;font-size:16px}
- #stats.side-stats .card{min-height:48px}
+ #stats.side-stats .card{min-height:44px;padding:3px 4px}
  #stats.side-stats .stat{font-size:16px}
+ #stats.side-stats .label{line-height:1.2}
+ #stats.side-stats .open-hint{display:none}
 }
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
@@ -1291,6 +1299,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       </div>
     </div>
     <div class="card">
+      <div id="empFilterBar"></div>
       <div class="row noprint"><input id="eSearch" placeholder="ابحث بالاسم أو المسمى أو رقم الإقامة أو الجواز أو وثيقة التأمين..." oninput="renderEmployees()" style="flex:1"></div>
       <div id="empList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
@@ -1308,7 +1317,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveDoc()">حفظ الوثيقة</button><button class="btn alt" onclick="whatsappDocAlerts()">💬 تنبيهات الانتهاء واتساب</button></div>
       <p class="muted">وثائق المنشأة نفسها (سجل تجاري، رخصة بلدية) اختر لها «المنشأة» من قائمة العمال.</p>
     </div>
-    <div class="card"><h2>📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><div id="docList" style="overflow-x:auto"></div></div>
+    <div class="card"><h2 id="docListTitle">📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><div id="docFilterBar"></div><div id="docList" style="overflow-x:auto;margin-top:10px"></div></div>
   </section>
 
   <!-- الرواتب -->
@@ -2017,7 +2026,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.6 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.7 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2292,7 +2301,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 10.6</div>
+      <div class="login-foot" style="width:100%">الإصدار 10.7</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2729,6 +2738,37 @@ function showTab(t){
 }
 document.querySelectorAll("#tabs button[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function goTab(t){const alias={income:"sales",invoices:"sales"};showTab(alias[t]||t)}
+let empStatusFilter="",docStatusFilter="all";
+function scrollToData(id){setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),80)}
+function clearEmpFilter(){empStatusFilter="";renderEmployees()}
+function clearDocFilter(){docStatusFilter="all";renderDocs()}
+function openIndicator(kind){
+  const month=iso(today()).slice(0,7);
+  if(kind==="active"||kind==="leave"){
+    empStatusFilter=kind==="leave"?"leave":"not-ended";
+    if(canSee("employees")){goTab("employees");scrollToData("empFilterBar")}
+    else if(kind==="leave"&&canSee("leaves")){goTab("leaves");scrollToData("leaveList")}
+    else{docStatusFilter="all";goTab("docs");scrollToData("docList")}
+    return;
+  }
+  if(kind==="expired"||kind==="soon"){docStatusFilter=kind;goTab("docs");scrollToData("docFilterBar");return}
+  if(kind==="payroll"){const el=document.getElementById("pMonth");if(el)el.value=month;goTab("payroll");scrollToData("payList");return}
+  if(kind==="income"&&canSee("sales")){
+    ["siMonth","incMonth"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=month});
+    goTab("sales");scrollToData("siList");return;
+  }
+  if(kind==="expenses"&&canSee("expenses")){
+    const el=document.getElementById("expMonth");if(el)el.value=month;
+    goTab("expenses");scrollToData("expList");return;
+  }
+  if(kind==="income"||kind==="expenses"||kind==="profit"){
+    const rm=document.getElementById("rMonth");if(rm)rm.value=month;
+    goTab("reports");
+    const rt=document.getElementById("repType");if(rt)rt.value=kind==="profit"?"summary":kind;
+    if(typeof setRepPreset==="function")setRepPreset("month");
+    scrollToData("repCenterTitle");return;
+  }
+}
 function openNavGroup(g){
   document.querySelectorAll("[data-submenu]").forEach(m=>m.classList.toggle("open",m.dataset.submenu===g));
   document.querySelectorAll("[data-navgroup]").forEach(h=>{const on=h.dataset.navgroup===g;h.classList.toggle("open",on);h.setAttribute("aria-expanded",on?"true":"false")});
@@ -2794,15 +2834,16 @@ function renderHome(){
   const payrollTotal=active.reduce((s,e)=>s+Number(e.salary||0),0);
   const onLeave=db.employees.filter(e=>e.status==="leave").length;
   const _mt=monthTotals(iso(today()).slice(0,7));
+  const ind=(kind,value,label,cls="")=>`<button type="button" class="card" data-indicator="${kind}" onclick="openIndicator('${kind}')" title="اضغط لعرض بيانات: ${label}" aria-label="اضغط لعرض بيانات: ${label}"><div class="stat ${cls}">${value}</div><div class="label">${label}</div><div class="open-hint">اضغط لعرض البيانات ›</div></button>`;
   document.getElementById("stats").innerHTML=[
-    (canSee("employees")||canSee("docs"))?`<div class="card"><div class="stat">${active.length}</div><div class="label">عامل على رأس العمل</div></div>`:"",
-    canSee("docs")?`<div class="card"><div class="stat red">${expired}</div><div class="label">وثيقة منتهية</div></div>`:"",
-    canSee("docs")?`<div class="card"><div class="stat orange">${soon}</div><div class="label">تنتهي خلال ${db.settings.alertDays} يوم</div></div>`:"",
-    canSee("payroll")?`<div class="card"><div class="stat">${money(payrollTotal)}</div><div class="label">إجمالي الرواتب الأساسية شهريًا</div></div>`:"",
-    (canSee("employees")||canSee("leaves"))?`<div class="card"><div class="stat">${onLeave}</div><div class="label">في إجازة الآن</div></div>`:"",
-    (canSee("sales")||canSee("reports"))?`<div class="card"><div class="stat green">${money(_mt.income)}</div><div class="label">إيرادات الشهر</div></div>`:"",
-    (canSee("expenses")||canSee("reports"))?`<div class="card"><div class="stat red">${money(_mt.expense)}</div><div class="label">مصروفات الشهر</div></div>`:"",
-    canSee("reports")?`<div class="card"><div class="stat">${money(_mt.profit)}</div><div class="label">صافي ربح الشهر</div></div>`:""
+    (canSee("employees")||canSee("docs"))?ind("active",active.length,"عامل على رأس العمل"):"",
+    canSee("docs")?ind("expired",expired,"وثيقة منتهية","red"):"",
+    canSee("docs")?ind("soon",soon,`تنتهي خلال ${db.settings.alertDays} يوم`,"orange"):"",
+    canSee("payroll")?ind("payroll",money(payrollTotal),"إجمالي الرواتب الأساسية شهريًا"):"",
+    (canSee("employees")||canSee("leaves"))?ind("leave",onLeave,"في إجازة الآن"):"",
+    (canSee("sales")||canSee("reports"))?ind("income",money(_mt.income),"إيرادات الشهر","green"):"",
+    (canSee("expenses")||canSee("reports"))?ind("expenses",money(_mt.expense),"مصروفات الشهر","red"):"",
+    canSee("reports")?ind("profit",money(_mt.profit),"صافي ربح الشهر"):""
   ].join("");
   const _sw=document.getElementById("sideStatsWrap");if(_sw)_sw.style.display=document.getElementById("stats").innerHTML.trim()?"":"none";
   const _ac=document.getElementById("homeAlertsCard");if(_ac)_ac.style.display=(canSee("docs")||canSee("employees"))?"":"none";
@@ -2834,7 +2875,9 @@ function fillEmpSelects(){
 }
 function renderEmployees(){
   const q=(document.getElementById("eSearch").value||"").trim();
-  const list=db.employees.filter(e=>!q||[e.name,e.job,e.dept,e.iqama,e.passport,e.insurancePolicy,e.insuranceCompany].join(" ").includes(q));
+  const fb=document.getElementById("empFilterBar");
+  if(fb)fb.innerHTML=empStatusFilter?`<div class="indicator-filter-bar"><b>${empStatusFilter==="leave"?"🌴 العمال في إجازة الآن":"👥 العمال على رأس العمل"}</b><span class="muted">دي البيانات اللي ورا المؤشر اللي ضغطت عليه</span><button type="button" class="btn alt small noprint" onclick="clearEmpFilter()">عرض كل العمال</button></div>`:"";
+  const list=db.employees.filter(e=>(!empStatusFilter||(empStatusFilter==="leave"?e.status==="leave":e.status!=="ended"))&&(!q||[e.name,e.job,e.dept,e.iqama,e.passport,e.insurancePolicy,e.insuranceCompany].join(" ").includes(q)));
   const st={active:'<span class="badge b-green">على رأس العمل</span>',leave:'<span class="badge b-orange">في إجازة</span>',ended:'<span class="badge b-gray">منتهي</span>'};
   document.getElementById("empList").innerHTML=list.length?`<table><tr><th>الاسم</th><th>المسمى / القسم</th><th>الإقامة</th><th>جواز السفر</th><th>التأمين الطبي</th><th>الراتب</th><th>الحالة</th><th class="noprint"></th></tr>
     ${list.map(e=>`<tr><td><b>${esc(e.name)}</b><div class="muted">${esc(e.phone||"")}</div><div class="muted">${e.nationality==="saudi"||e.nationality==="citizen"?"مواطن":"وافد"} • إجازة متبقية: ${leaveBalance(e)} يوم</div></td>
@@ -2845,7 +2888,7 @@ function renderEmployees(){
       <td>${money(e.salary)}</td><td>${st[e.status]||""}</td>
       <td class="noprint"><button class="btn alt small" onclick="editEmployee('${e.id}')">تعديل</button>
       <button class="btn danger small" onclick="deleteEmployee('${e.id}')">حذف</button></td></tr>`).join("")}</table>`
-    :`<p class="muted">مفيش عمال مطابقين.</p>`;
+    :`<p class="muted">${empStatusFilter==="leave"?"مفيش عمال في إجازة الآن.":empStatusFilter?"مفيش عمال على رأس العمل.":"مفيش عمال مطابقين."}</p>`;
 }
 function saveEmployee(){
   const name=document.getElementById("eName").value.trim();
@@ -2874,12 +2917,17 @@ function clearEmployeeForm(){editingEmp=null;["eName","eJob","eDept","ePhone","e
 function deleteEmployee(id){if(confirm("حذف العامل ووثائقه وإجازاته؟")){db.employees=db.employees.filter(e=>e.id!==id);db.docs=db.docs.filter(d=>d.empId!==id);db.leaves=db.leaves.filter(l=>l.empId!==id);db.payroll=db.payroll.filter(p=>p.empId!==id);db.letterRequests=(db.letterRequests||[]).filter(r=>r.empId!==id);save();renderAll()}}
 
 function renderDocs(){
-  const docs=allDocs();
+  const all=allDocs();
+  const docs=all.filter(d=>{const x=daysLeft(d.exp);return docStatusFilter==="expired"?x<0:docStatusFilter==="soon"?(x>=0&&x<=db.settings.alertDays):true});
+  const title=document.getElementById("docListTitle");
+  if(title)title.textContent=docStatusFilter==="expired"?"🔴 الوثائق المنتهية":docStatusFilter==="soon"?`🟠 وثائق تنتهي خلال ${db.settings.alertDays} يوم`:"📄 كل الوثائق مرتبة بالأقرب انتهاءً";
+  const fb=document.getElementById("docFilterBar");
+  if(fb)fb.innerHTML=docStatusFilter!=="all"?`<div class="indicator-filter-bar"><b>${docStatusFilter==="expired"?"الوثائق المنتهية بس":`الوثائق اللي تنتهي خلال ${db.settings.alertDays} يوم بس`}</b><span class="muted">دي البيانات اللي ورا المؤشر اللي ضغطت عليه (${docs.length})</span><button type="button" class="btn alt small noprint" onclick="clearDocFilter()">عرض كل الوثائق</button></div>`:"";
   document.getElementById("docList").innerHTML=docs.length?`<table><tr><th>الوثيقة</th><th>صاحبها</th><th>الرقم</th><th>الانتهاء</th><th>الحالة</th><th class="noprint"></th></tr>
     ${docs.map(d=>`<tr><td><b>${esc(d.type)}</b></td><td>${esc(empName(d.empId))}</td><td>${esc(d.number||"—")}</td>
       <td>${esc(d.exp)}</td><td>${badgeFor(d.exp)}</td>
       <td class="noprint">${d.auto?'<span class="muted">من ملف العامل</span>':`<button class="btn danger small" onclick="deleteDoc('${d.id}')">حذف</button>`}</td></tr>`).join("")}</table>`
-    :`<p class="muted">مفيش وثائق لسه.</p>`;
+    :`<p class="muted">${docStatusFilter==="expired"?"مفيش وثائق منتهية. 🎉":docStatusFilter==="soon"?`مفيش وثائق تنتهي خلال ${db.settings.alertDays} يوم. 🎉`:"مفيش وثائق لسه."}</p>`;
 }
 function saveDoc(){
   if(!dExp.value){alert("اختار تاريخ الانتهاء");return}
@@ -4598,7 +4646,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 10.6":"Version 10.6",
+"الدولة":"Country","الإصدار 10.7":"Version 10.7",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
