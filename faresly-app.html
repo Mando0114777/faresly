@@ -1149,7 +1149,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك سنوي <b>990–2990 ريال/سنة</b> بخصم شهرين (الشهر 99–299 ريال).<br>
-      الإصدار 10.0 — للمنشآت فقط
+      الإصدار 10.2 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1400,6 +1400,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <div class="muted" id="expPreview" style="align-self:center"></div>
         <select id="expMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="expNotes" placeholder="ملاحظات">
+        <input id="expProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('expense')">حفظ المصروف</button></div>
       <p class="muted">خانة المصروفات غير المشتريات: سجّل هنا كل مصروف مالوش فاتورة مشتريات (إيجار، بنزين، رسوم، صيانة...) واختار خاضع للضريبة أو لا. فواتير المشتريات للفواتير الضريبية من الموردين، والمصروفات لباقي المصاريف، والاتنين مع الرواتب المدفوعة بيتحصروا في إجمالي مصروفات الشهر والتقرير من غير تكرار.</p>
@@ -1426,6 +1427,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="siAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('sales')">
         <select id="siTaxable" onchange="updateInvoicePreview('sales')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="siPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">محصلة / مدفوعة</option></select>
+        <input id="siProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('sales')">حفظ الفاتورة</button><span class="muted" id="siVatHint"></span><b id="siPreview"></b></div>
     </div>
@@ -1446,6 +1448,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="incAmount" type="number" min="0" step="0.01" placeholder="المبلغ *">
         <select id="incMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="incNotes" placeholder="ملاحظات">
+        <input id="incProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('income')">حفظ الإيراد الآخر</button></div>
       <p class="muted">الإيرادات اللي ليها فاتورة تتسجل فوق في «فواتير الإيرادات» بس، عشان ما تتكررش. هنا بس الإيراد اللي مالوش فاتورة، زي إيجار أو عمولة، وبيظهر مع فواتير الإيرادات في إجمالي إيرادات الشهر والتقرير.</p>
@@ -1472,6 +1475,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="piAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('purchases')">
         <select id="piTaxable" onchange="updateInvoicePreview('purchases')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="piPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">مدفوعة</option></select>
+        <input id="piProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList"><datalist id="projectList"></datalist>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('purchases')">حفظ الفاتورة</button><span class="muted" id="piVatHint"></span><b id="piPreview"></b></div>
     </div>
@@ -1528,6 +1532,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="vRef" placeholder="رقم التحويل / الشيك / المرجع">
         <select id="vInvoice"></select>
         <input id="vNotes" placeholder="وذلك عن / البيان">
+        <input id="vProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
         <input id="vCategory" placeholder="بند المصروف / الإيراد عند الترحيل (إيجار، بنزين...)">
         <label class="muted">خاضع للضريبة؟ (لسند الصرف المرحّل كمصروف)<select id="vTaxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
         <label class="muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vPost" style="width:auto"> ترحيل للحسابات (إيراد/مصروف) لو السند مش مربوط بفاتورة</label>
@@ -1705,6 +1710,16 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
     <div class="card noprint" id="reportCenterCard"><h2>🧾 مركز التقارير الشاملة — أي تقرير لأي فترة</h2>
       <p class="muted">اختار نوع التقرير والفترة، أو ربعًا ضريبيًا جاهزًا، أو عميلًا أو موردًا محددًا، وبعدين اطبعه أو نزّله PDF أو Excel من أزرار التقرير اللي تحت. الأرقام من الفواتير والمصروفات والسندات المسجلة، من غير تكرار.</p>
+      <div class="row" style="margin:12px 0;gap:10px">
+        <button class="btn" type="button" style="font-size:17px;padding:14px 22px" onclick="setRepType('customer')">👤 خانة تقرير عميل</button>
+        <button class="btn" type="button" style="font-size:17px;padding:14px 22px" onclick="setRepType('balance')">⚖️ خانة الميزانية</button>
+        <button class="btn" type="button" style="font-size:17px;padding:14px 22px" onclick="setRepType('project')">🏗️ خانة تقرير مشروع</button>
+        <button class="btn alt" type="button" onclick="setRepType('supplier')">🏭 تقرير مورد</button>
+        <button class="btn alt" type="button" onclick="setRepType('vat')">🧾 ربع ضريبي</button>
+        <button class="btn alt" type="button" onclick="setRepType('income')">💵 إيرادات لفترة</button>
+        <button class="btn alt" type="button" onclick="setRepType('purchases')">🛒 مشتريات لفترة</button>
+      </div>
+      <p class="muted"><b>تقرير عميل:</b> دوس «👤 خانة تقرير عميل» وبعدين اختار اسم العميل من خانة «العميل» تحت. <b>الميزانية:</b> دوس «⚖️ خانة الميزانية» واختار «إلى تاريخ» وهو تاريخ الميزانية، فتطلع قائمة المركز المالي: أصول والتزامات وحقوق ملكية. <b>تقرير مشروع:</b> دوس «🏗️ خانة تقرير مشروع» واختار المشروع والفترة؛ واسم المشروع يتكتب في خانة «المشروع» عند تسجيل فاتورة الإيراد أو المشتريات أو المصروف أو السند (أو مركز التكلفة في القيود اليومية).</p>
       <div class="form">
         <label class="muted">نوع التقرير<select id="repType" onchange="renderReportCenter()">
           <option value="vat">🧾 تقرير ربع ضريبي (ضريبة القيمة المضافة)</option>
@@ -1713,6 +1728,8 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
           <option value="expenses">💸 تقرير المصروفات لفترة</option>
           <option value="customer">👤 تقرير عميل محدد</option>
           <option value="supplier">🏭 تقرير مورد محدد</option>
+          <option value="balance">⚖️ الميزانية — قائمة المركز المالي في تاريخ</option>
+          <option value="project">🏗️ تقرير مشروع محدد (إيرادات ومصروفات وصافي المشروع)</option>
           <option value="summary">📊 تقرير شامل لفترة (إيرادات ومصروفات وصافي وضريبة)</option>
         </select></label>
         <label class="muted">السنة (للربع الضريبي)<input type="number" id="repYear" min="2020" max="2100" onchange="setRepQuarter()"></label>
@@ -1724,8 +1741,9 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         </select></label>
         <label class="muted">من تاريخ<input type="date" id="repFrom" onchange="renderReportCenter()"></label>
         <label class="muted">إلى تاريخ<input type="date" id="repTo" onchange="renderReportCenter()"></label>
-        <label class="muted">العميل (لتقرير عميل محدد)<select id="repCustomer" onchange="renderReportCenter()"></select></label>
+        <label class="muted" style="font-weight:700;color:var(--ink)">👤 العميل — اختار العميل هنا لتقرير العميل<select id="repCustomer" onchange="renderReportCenter()"></select></label>
         <label class="muted">المورد (لتقرير مورد محدد)<select id="repSupplier" onchange="renderReportCenter()"></select></label>
+        <label class="muted" style="font-weight:700;color:var(--ink)">🏗️ المشروع — اختار المشروع هنا لتقرير المشروع<select id="repProject" onchange="renderReportCenter()"></select></label>
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn" type="button" onclick="renderReportCenter()">🔍 عرض التقرير</button>
@@ -1978,7 +1996,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.0 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.2 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2253,7 +2271,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 10.0</div>
+      <div class="login-foot" style="width:100%">الإصدار 10.2</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3253,7 +3271,7 @@ function renderTxTab(type){
   const rows=txRows(type,m);
   document.getElementById(ui.p+"List").innerHTML=rows.length?`<table><tr><th>التاريخ</th><th>البند</th><th>الجهة</th><th>قبل الضريبة</th>${type==="expense"?"<th>خاضع؟</th><th>الضريبة</th><th>الإجمالي</th>":""}<th>الدفع</th><th class="noprint"></th></tr>
    ${rows.map(t=>`<tr><td>${esc(t.date)}</td>
-   <td><b>${esc(t.category||"—")}</b><div class="muted">${esc(t.notes||"")}</div></td><td>${esc(t.party||"—")}</td>
+   <td><b>${esc(t.category||"—")}</b><div class="muted">${esc(t.notes||"")}${t.project?" • مشروع: "+esc(t.project):""}</div></td><td>${esc(t.party||"—")}</td>
    <td><b>${money(t.amount)}</b></td>${type==="expense"?`<td>${t.taxable?`<span class="badge b-green">خاضع ${Number(t.vatRate??countryVatRate())}%</span>`:'<span class="badge">غير خاضع</span>'}</td><td>${money(txVat(t))}</td><td><b>${money(txTotal(t))}</b></td>`:""}<td>${esc(t.method||"")}</td>
    <td class="noprint"><button class="btn danger small" onclick="deleteTx('${t.id}')">حذف</button></td></tr>`).join("")}
    <tr><td colspan="3"><b>إجمالي ${ui.plural} المسجلة هنا في ${m}</b></td><td><b>${money(direct)}</b></td>${type==="expense"?`<td></td><td><b>${money(rows.reduce((s,t)=>s+txVat(t),0))}</b></td><td><b>${money(rows.reduce((s,t)=>s+txTotal(t),0))}</b></td>`:""}<td colspan="2"></td></tr></table>`:`<p class="muted">مفيش ${ui.plural} مسجلة هنا في الشهر ده.</p>`;
@@ -3265,7 +3283,7 @@ function saveTx(type){
   const amount=Number(g("Amount").value||0);
   if(!g("Date").value||amount<=0){alert("اكتب التاريخ والمبلغ");return}
   const taxable=type==="expense"&&g("Taxable")&&g("Taxable").value==="yes";
-  db.transactions.push({id:uid(),type,date:g("Date").value,category:g("Category").value.trim(),party:g("Party").value.trim(),amount,taxable,vatRate:taxable?countryVatRate():0,method:g("Method").value,notes:g("Notes").value.trim()});
+  db.transactions.push({id:uid(),type,date:g("Date").value,category:g("Category").value.trim(),party:g("Party").value.trim(),project:(g("Project")?.value||"").trim(),amount,taxable,vatRate:taxable?countryVatRate():0,method:g("Method").value,notes:g("Notes").value.trim()});
   g("Amount").value="";g("Party").value="";g("Notes").value="";if(type==="expense")updateExpensePreview();save();renderAll();
 }
 function deleteTx(id){if(confirm("حذف العملية؟")){db.transactions=db.transactions.filter(t=>t.id!==id);save();renderAll()}}
@@ -3309,7 +3327,7 @@ function renderInvoiceType(type){
    <div class="card"><div class="stat">${rows.length}</div><div class="label">عدد ${ui.title} في الشهر</div></div>`;
   g("List").innerHTML=rows.length?`<table><tr><th>الفاتورة</th><th>${ui.party}</th><th>قبل الضريبة</th><th>خاضعة؟</th><th>الضريبة</th><th>الإجمالي</th><th>الحالة</th><th class="noprint"></th></tr>
    ${rows.map(i=>`<tr><td><b>${esc(i.number||"—")}</b><div class="muted">${esc(i.date)}${i.due?" • استحقاق "+esc(i.due):""}</div></td>
-   <td><b>${esc(i.party)}</b><div class="muted">${esc(i.category||"")}</div></td>
+   <td><b>${esc(i.party)}</b><div class="muted">${esc(i.category||"")}${i.project?" • مشروع: "+esc(i.project):""}</div></td>
    <td>${money(i.amount)}</td><td>${i.taxable?`<span class="badge b-green">خاضعة ${invoiceVatRate(i)}%</span>`:'<span class="badge">غير خاضعة</span>'}</td>
    <td>${money(invVat(i))}</td><td><b>${money(invTotal(i))}</b></td>
    <td>${i.paid?'<span class="badge b-green">مدفوعة</span>':'<span class="badge b-red">غير مدفوعة</span>'}</td>
@@ -3335,7 +3353,7 @@ function saveInvoice(tab){
   }
   const taxable=g("Taxable").value==="yes";
   const seq=claimInvoiceNumber(type);
-  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,seq,number:String(seq),party,category:g("Category").value.trim(),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
+  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,seq,number:String(seq),party,category:g("Category").value.trim(),project:(g("Project")?.value||"").trim(),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
 }
 function toggleInvoicePaid(id){const i=db.invoices.find(x=>x.id===id);i.paid=!i.paid;save();renderAll()}
 function deleteInvoice(id){if(confirm("حذف الفاتورة؟ رقمها لن يُستخدم مرة أخرى.")){db.invoices=db.invoices.filter(i=>i.id!==id);save();renderAll()}}
@@ -3475,7 +3493,14 @@ function setRepPreset(kind){
   else{repEl("repYear").value=y;repEl("repQuarter").value=String(q);setRepQuarter();return}
   renderReportCenter();
 }
+function setRepType(t){
+  if(repEl("repType"))repEl("repType").value=t;
+  renderReportCenter();
+  if(t==="customer")repEl("repCustomer")?.focus();
+  document.getElementById("repCenterTitle")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function fillRepParties(){
+  fillProjectList();
   const fill=(id,items,empty)=>{
     const el=repEl(id);if(!el)return;const cur=el.value;
     el.innerHTML=items.length?items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(""):`<option value="">${empty}</option>`;
@@ -3487,6 +3512,22 @@ function fillRepParties(){
   const supNames=new Map((db.suppliers||[]).map(c=>[c.name,c]));
   db.invoices.filter(i=>i.type==="purchase"&&i.party).forEach(i=>{if(!supNames.has(i.party))supNames.set(i.party,{id:"party:"+i.party,name:i.party,opening:0})});
   fill("repSupplier",[...supNames.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"ar")),"مفيش موردين لسه");
+}
+/* ===== 10.2 تقرير مشروع محدد ===== */
+function projectNames(){
+  const names=new Set();
+  (db.invoices||[]).forEach(i=>{if(i.project)names.add(String(i.project).trim())});
+  (db.transactions||[]).forEach(t=>{if(t.project)names.add(String(t.project).trim())});
+  (db.vouchers||[]).forEach(v=>{if(v.project)names.add(String(v.project).trim())});
+  (db.journal||[]).forEach(j=>{if(j.costCenter)names.add(String(j.costCenter).trim())});
+  return [...names].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ar"));
+}
+function fillProjectList(){
+  const names=projectNames(),dl=document.getElementById("projectList");
+  if(dl)dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+  const el=repEl("repProject");if(!el)return;const cur=el.value;
+  el.innerHTML=names.length?names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(""):`<option value="">مفيش مشاريع لسه — اكتب اسم المشروع في خانة «المشروع» عند التسجيل</option>`;
+  if(names.includes(cur))el.value=cur;
 }
 function repParty(kind){
   const id=repEl(kind==="customer"?"repCustomer":"repSupplier")?.value||"";
@@ -3583,6 +3624,133 @@ function repBuild(){
       csv=[["التاريخ","المرجع","البيان","مدين","دائن"],...moves.map(m=>[m.date,m.ref,m.desc,m.debit.toFixed(2),m.credit.toFixed(2)]),
         [],["الرصيد الحالي الكلي",bal.balance.toFixed(2)]];
     }
+  }else if(type==="project"){
+    const proj=(repEl("repProject")?.value||"").trim();
+    const allNames=projectNames();
+    const projTotals=name=>{
+      const ps=db.invoices.filter(i=>i.type==="sale"&&(i.project||"").trim()===name&&repInPeriod(i.date,from,to));
+      const pp=db.invoices.filter(i=>i.type==="purchase"&&(i.project||"").trim()===name&&repInPeriod(i.date,from,to));
+      const ti=db.transactions.filter(t=>t.type==="income"&&(t.project||"").trim()===name&&repInPeriod(t.date,from,to));
+      const te=db.transactions.filter(t=>t.type==="expense"&&(t.project||"").trim()===name&&repInPeriod(t.date,from,to));
+      const income=sum(ps,i=>Number(i.amount||0))+sum(ti,t=>Number(t.amount||0));
+      const expense=sum(pp,i=>Number(i.amount||0))+sum(te,t=>Number(t.amount||0));
+      return {ps,pp,ti,te,income,expense,net:income-expense,
+        dueIn:sum(ps.filter(i=>!i.paid),invTotal),dueOut:sum(pp.filter(i=>!i.paid),invTotal),
+        vatOut:sum(ps,invVat),vatIn:sum(pp,invVat)+sum(te,txVat)};
+    };
+    if(!proj){
+      title="🏗️ تقرير مشروع محدد";
+      body=`<p class="muted">مفيش مشاريع مسجلة لسه. عشان يطلع تقرير مشروع: اكتب اسم المشروع في خانة «المشروع» وانت بتسجل فاتورة الإيراد أو فاتورة المشتريات أو المصروف أو الإيراد الآخر أو السند، أو اكتبه في «مركز التكلفة / المشروع» في القيد اليومي — وبعدين ارجع هنا واختار المشروع والفترة.</p>`;
+      csv=[[title]];
+    }else{
+      const d=projTotals(proj);
+      const vchs=(db.vouchers||[]).filter(v=>(v.project||"").trim()===proj&&repInPeriod(v.date,from,to));
+      const receipts=sum(vchs.filter(v=>v.type==="receipt"),v=>Number(v.amount||0));
+      const payments=sum(vchs.filter(v=>v.type==="payment"),v=>Number(v.amount||0));
+      const journals=(db.journal||[]).filter(j=>(j.costCenter||"").trim()===proj&&repInPeriod(j.date,from,to));
+      const jDebit=sum(journals,j=>sum(j.lines||[],l=>Number(l.debit||0)));
+      const jCredit=sum(journals,j=>sum(j.lines||[],l=>Number(l.credit||0)));
+      title=`🏗️ تقرير المشروع: ${proj} — ${per.label}`;
+      stats=stat(d.income,"إيرادات المشروع قبل الضريبة","green")+stat(d.expense,"مصروفات المشروع قبل الضريبة","red")
+        +stat(d.net,d.net>=0?"صافي ربح المشروع":"صافي خسارة المشروع",d.net>=0?"green":"red")
+        +stat(d.dueIn,"مستحق لنا على المشروع (فواتير غير محصلة)")
+        +stat(d.dueOut,"مستحق علينا على المشروع (فواتير غير مسددة)")
+        +stat(receipts,"سندات قبض المشروع في الفترة")+stat(payments,"سندات صرف المشروع في الفترة");
+      const rows=[["فواتير إيرادات المشروع قبل الضريبة",sum(d.ps,i=>Number(i.amount||0))],
+        ["إيرادات أخرى للمشروع",sum(d.ti,t=>Number(t.amount||0))],["إجمالي إيرادات المشروع",d.income],
+        ["فواتير مشتريات المشروع قبل الضريبة",sum(d.pp,i=>Number(i.amount||0))],
+        ["مصروفات المشروع المسجلة",sum(d.te,t=>Number(t.amount||0))],["إجمالي مصروفات المشروع",d.expense],
+        ["صافي المشروع (إيرادات − مصروفات)",d.net],
+        ["ضريبة مخرجات المشروع",d.vatOut],["ضريبة مدخلات المشروع",d.vatIn],
+        ["مستحق لنا غير محصل",d.dueIn],["مستحق علينا غير مسدد",d.dueOut],
+        ["سندات قبض الفترة",receipts],["سندات صرف الفترة",payments],
+        ["قيود يومية على المشروع — مدين",jDebit],["قيود يومية على المشروع — دائن",jCredit]];
+      const txTable=(rowsTx,label)=>rowsTx.length?`<table><tr><th>التاريخ</th><th>البند</th><th>الجهة</th><th>البيان</th><th>المبلغ قبل الضريبة</th></tr>
+        ${rowsTx.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.category||"أخرى")}</td><td>${esc(t.party||"—")}</td><td>${esc(t.notes||"—")}</td><td>${money(t.amount)}</td></tr>`).join("")}
+        <tr><td colspan="4"><b>إجمالي ${label}</b></td><td><b>${money(sum(rowsTx,t=>Number(t.amount||0)))}</b></td></tr></table>`:`<p class="muted">مفيش ${label} للمشروع في الفترة دي.</p>`;
+      const vTable=vchs.length?`<table><tr><th>التاريخ</th><th>رقم السند</th><th>النوع</th><th>الجهة</th><th>البيان</th><th>المبلغ</th></tr>
+        ${vchs.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(v=>`<tr><td>${esc(v.date)}</td><td>${esc(v.number||"—")}</td><td>${v.type==="receipt"?"سند قبض":"سند صرف"}</td><td><b>${esc(v.party||"—")}</b></td><td>${esc(v.notes||v.category||"—")}</td><td>${money(v.amount)}</td></tr>`).join("")}
+        <tr><td colspan="5"><b>إجمالي القبض ${money(receipts)} — إجمالي الصرف ${money(payments)}</b></td><td></td></tr></table>`:`<p class="muted">مفيش سندات على المشروع في الفترة دي.</p>`;
+      const jTable=journals.length?`<table><tr><th>التاريخ</th><th>رقم القيد</th><th>البيان</th><th>مدين</th><th>دائن</th></tr>
+        ${journals.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(j=>`<tr><td>${esc(j.date)}</td><td>${esc(j.number||"—")}</td><td>${esc(j.description||"—")}</td><td>${money(sum(j.lines||[],l=>Number(l.debit||0)))}</td><td>${money(sum(j.lines||[],l=>Number(l.credit||0)))}</td></tr>`).join("")}
+        <tr><td colspan="3"><b>إجمالي قيود المشروع</b></td><td><b>${money(jDebit)}</b></td><td><b>${money(jCredit)}</b></td></tr></table>`:`<p class="muted">مفيش قيود يومية بمركز تكلفة المشروع في الفترة دي.</p>`;
+      const compare=allNames.map(n=>({n,...projTotals(n)}));
+      const cmpTable=compare.length>1?`<h3>مقارنة كل المشاريع في نفس الفترة</h3><table><tr><th>المشروع</th><th>الإيرادات</th><th>المصروفات</th><th>الصافي</th><th>مستحق لنا</th><th>مستحق علينا</th></tr>
+        ${compare.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td>${money(c.income)}</td><td>${money(c.expense)}</td><td><b>${money(c.net)}</b></td><td>${money(c.dueIn)}</td><td>${money(c.dueOut)}</td></tr>`).join("")}</table>`:"";
+      body=`<table><tr><th>بند المشروع</th><th>المبلغ</th></tr>${rows.map(([l,v])=>`<tr><td>${l}</td><td><b>${money(v)}</b></td></tr>`).join("")}</table>
+        <p class="muted">الصافي من فواتير الإيرادات والمشتريات والإيرادات والمصروفات المسجلة على المشروع قبل الضريبة، من غير تكرار. السندات للتحصيل والسداد، والقيود اليومية للمراجعة، ومش بيتحسبوا تاني في الصافي.</p>
+        <h3>فواتير إيرادات المشروع</h3>${invTable(d.ps,"العميل")}
+        <h3>فواتير مشتريات المشروع</h3>${invTable(d.pp,"المورد")}
+        <h3>إيرادات أخرى للمشروع</h3>${txTable(d.ti,"الإيرادات الأخرى")}
+        <h3>مصروفات المشروع</h3>${txTable(d.te,"المصروفات")}
+        <h3>سندات المشروع (قبض وصرف)</h3>${vTable}
+        <h3>قيود يومية على المشروع (مركز التكلفة)</h3>${jTable}${cmpTable}`;
+      csv=[[title],["المشروع",proj],["الفترة",per.label],[],["بند المشروع","المبلغ"],...rows.map(([l,v])=>[l,v.toFixed(2)]),
+        [],...invCsv(d.ps,"العميل"),[],...invCsv(d.pp,"المورد"),
+        [],["إيرادات أخرى","التاريخ","البند","الجهة","المبلغ"],...d.ti.map(t=>["",t.date,t.category||"",t.party||"",Number(t.amount||0).toFixed(2)]),
+        [],["مصروفات","التاريخ","البند","الجهة","المبلغ"],...d.te.map(t=>["",t.date,t.category||"",t.party||"",Number(t.amount||0).toFixed(2)]),
+        [],["سندات المشروع","التاريخ","الرقم","النوع","الجهة","المبلغ"],...vchs.map(v=>["",v.date,v.number||"",v.type==="receipt"?"قبض":"صرف",v.party||"",Number(v.amount||0).toFixed(2)]),
+        [],["مقارنة المشاريع في الفترة","الإيرادات","المصروفات","الصافي","مستحق لنا","مستحق علينا"],
+        ...compare.map(c=>[c.n,c.income.toFixed(2),c.expense.toFixed(2),c.net.toFixed(2),c.dueIn.toFixed(2),c.dueOut.toFixed(2)])];
+    }
+  }else if(type==="balance"){
+    const asOf=to||iso(today());
+    const upto=d=>!d||d<=asOf;
+    const partyBal=(party,isCust)=>{
+      const invs=(isCust?customerInvoices(party):supplierInvoices(party)).filter(i=>upto(i.date));
+      const vchs=(isCust?customerVouchers(party):supplierVouchers(party)).filter(v=>upto(v.date));
+      const paidNo=invs.filter(i=>i.paid&&!db.vouchers.some(v=>v.invoiceId===i.id)).reduce((x,i)=>x+invTotal(i),0);
+      return Number(party.opening||0)+sum(invs,invTotal)-sum(vchs,v=>Number(v.amount||0))-paidNo;
+    };
+    const custMap=new Map((db.customers||[]).map(c=>[c.name,c]));
+    db.invoices.filter(i=>i.type==="sale"&&i.party).forEach(i=>{if(!custMap.has(i.party))custMap.set(i.party,{id:"party:"+i.party,name:i.party,opening:0})});
+    const supMap=new Map((db.suppliers||[]).map(c=>[c.name,c]));
+    db.invoices.filter(i=>i.type==="purchase"&&i.party).forEach(i=>{if(!supMap.has(i.party))supMap.set(i.party,{id:"party:"+i.party,name:i.party,opening:0})});
+    const custBals=[...custMap.values()].map(c=>partyBal(c,true));
+    const supBals=[...supMap.values()].map(c=>partyBal(c,false));
+    const receivables=sum(custBals.filter(v=>v>0),v=>v),custCredit=-sum(custBals.filter(v=>v<0),v=>v);
+    const payables=sum(supBals.filter(v=>v>0),v=>v),supDebit=-sum(supBals.filter(v=>v<0),v=>v);
+    const stockValue=sum(db.inventory||[],item=>{
+      const q=Number(item.opening||0)+(db.stockMovements||[]).filter(m=>m.itemId===item.id&&upto(m.date))
+        .reduce((x,m)=>x+(m.type==="in"?Number(m.qty||0):m.type==="out"?-Number(m.qty||0):Number(m.qty||0)),0);
+      return Math.max(0,q)*Number(item.cost||0);});
+    const custodyValue=sum((db.custody||[]).filter(c=>!c.returned&&upto(c.date)),c=>Number(c.value||0));
+    const allInv=db.invoices.filter(i=>upto(i.date)),allTx=db.transactions.filter(t=>upto(t.date));
+    const vatNet=sum(allInv.filter(i=>i.type==="sale"),invVat)-sum(allInv.filter(i=>i.type==="purchase"),invVat)
+      -sum(allTx.filter(t=>t.type==="expense"),txVat);
+    const cashIn=sum(db.vouchers.filter(v=>v.type==="receipt"&&upto(v.date)),v=>Number(v.amount||0))
+      +sum(allTx.filter(t=>t.type==="income"),t=>Number(t.amount||0))
+      +sum(allInv.filter(i=>i.type==="sale"&&i.paid&&!db.vouchers.some(v=>v.invoiceId===i.id)),invTotal);
+    const cashOut=sum(db.vouchers.filter(v=>v.type==="payment"&&upto(v.date)),v=>Number(v.amount||0))
+      +sum(allTx.filter(t=>t.type==="expense"),t=>Number(t.amount||0)+txVat(t))
+      +sum(allInv.filter(i=>i.type==="purchase"&&i.paid&&!db.vouchers.some(v=>v.invoiceId===i.id)),invTotal)
+      +sum(db.payroll.filter(x=>x.paid&&upto(x.month+"-01")),x=>Number(x.net||0));
+    const cash=cashIn-cashOut;
+    const unpaidPayroll=sum(db.payroll.filter(x=>!x.paid&&upto(x.month+"-01")),x=>Number(x.net||0));
+    const assetRows=[["ذمم العملاء (مستحق لنا من العملاء)",receivables],
+      ["دفعات مقدمة للموردين",supDebit],["المخزون بالتكلفة",stockValue],
+      ["العهد والأصول المفتوحة",custodyValue],
+      ["رصيد ضريبة لصالح المنشأة",vatNet<0?-vatNet:0],
+      ["النقدية والبنوك (تقديري من الحركات المسجلة)",cash]];
+    const liabRows=[["ذمم الموردين (مستحق علينا للموردين)",payables],
+      ["دفعات مقدمة من العملاء",custCredit],
+      ["ضريبة قيمة مضافة مستحقة",vatNet>0?vatNet:0],
+      ["رواتب مستحقة غير مدفوعة",unpaidPayroll]];
+    const assets=sum(assetRows,r=>r[1]),liabilities=sum(liabRows,r=>r[1]),equity=assets-liabilities;
+    title=`⚖️ الميزانية — قائمة المركز المالي في ${asOf}`;
+    stats=stat(assets,"إجمالي الأصول","green")+stat(liabilities,"إجمالي الالتزامات","red")
+      +stat(equity,"حقوق الملكية (الأصول − الالتزامات)")+stat(receivables,"ذمم العملاء");
+    const tbl=(rows,totalLabel,total)=>`<table><tr><th>البند</th><th>المبلغ</th></tr>
+      ${rows.map(([l,v])=>`<tr><td>${l}</td><td>${money(v)}</td></tr>`).join("")}
+      <tr><td><b>${totalLabel}</b></td><td><b>${money(total)}</b></td></tr></table>`;
+    body=`<h3>الأصول</h3>${tbl(assetRows,"إجمالي الأصول",assets)}
+      <h3>الالتزامات وحقوق الملكية</h3>${tbl([...liabRows,["حقوق الملكية",equity]],"إجمالي الالتزامات وحقوق الملكية",liabilities+equity)}
+      <p class="muted">الميزانية متوازنة: إجمالي الأصول ${money(assets)} = الالتزامات وحقوق الملكية ${money(liabilities+equity)}. دي ميزانية مبسطة من البيانات المسجلة في فارسلي حتى ${esc(asOf)} (عملاء وموردون ومخزون وعهد وضريبة ورواتب ونقدية تقديرية من السندات والحركات)، وما تشملش رأس مال أو أصول ثابتة أو قروض مش مسجلة في النظام — تتراجع مع المحاسب قبل الاعتماد الرسمي.</p>`;
+    csv=[["الميزانية — قائمة المركز المالي","في",asOf],[],["الأصول","المبلغ"],
+      ...assetRows.map(([l,v])=>[l,v.toFixed(2)]),["إجمالي الأصول",assets.toFixed(2)],[],
+      ["الالتزامات وحقوق الملكية","المبلغ"],...liabRows.map(([l,v])=>[l,v.toFixed(2)]),
+      ["إجمالي الالتزامات",liabilities.toFixed(2)],
+      ["حقوق الملكية",equity.toFixed(2)],["إجمالي الالتزامات وحقوق الملكية",(liabilities+equity).toFixed(2)]];
   }else{
     const income=sum(sales,i=>Number(i.amount||0))+sum(txIn,t=>Number(t.amount||0));
     const payroll=sum(db.payroll.filter(p=>p.paid&&repInPeriod(p.month+"-01",from,to)),p=>Number(p.net||0));
@@ -3895,7 +4063,7 @@ function saveVoucher(printAfter){
   const invoiceId=vInvoice.value||"";
   const v={id:uid(),type:vType.value,date:vDate.value,number:vNumber.value.trim()||nextVoucherNumber(vType.value),
     partyType:vPartyType.value,supplierId:vPartyType.value==="supplier"?vSupplier.value:"",customerId:vPartyType.value==="customer"?vSupplier.value:"",party:vParty.value.trim(),
-    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),taxable:vType.value==="payment"&&vTaxable.value==="yes",vatRate:vType.value==="payment"&&vTaxable.value==="yes"?countryVatRate():0,posted:false};
+    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),project:(document.getElementById("vProject")?.value||"").trim(),taxable:vType.value==="payment"&&vTaxable.value==="yes",vatRate:vType.value==="payment"&&vTaxable.value==="yes"?countryVatRate():0,posted:false};
   db.vouchers.push(v);
   if(invoiceId){
     const inv=db.invoices.find(i=>i.id===invoiceId);
@@ -3905,7 +4073,7 @@ function saveVoucher(printAfter){
     const base=v.taxable?amount/(1+v.vatRate/100):amount;
     db.transactions.push({id:uid(),type:v.type==="receipt"?"income":"expense",date:v.date,
       category:v.category||(v.type==="receipt"?"سند قبض":"سند صرف"),party:v.party,amount:Math.round(base*100)/100,taxable:!!v.taxable,vatRate:v.vatRate||0,method:v.method,
-      notes:(v.notes||"")+" ("+v.number+")",voucherId:v.id});
+      notes:(v.notes||"")+" ("+v.number+")",project:v.project||"",voucherId:v.id});
     v.posted=true;
   }
   vNumber.value="";vAmount.value="";vRef.value="";vNotes.value="";vCategory.value="";vTaxable.value="no";vPost.checked=false;
@@ -4403,7 +4571,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 10.0":"Version 10.0",
+"الدولة":"Country","الإصدار 10.2":"Version 10.2",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5216,7 +5384,7 @@ ensureReportExportButtons();
 
 
 function renderAll(){
-  fillEmpSelects();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();renderVatReturn();
+  fillEmpSelects();fillProjectList();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();renderVatReturn();
   renderProfile();renderLetterRequests();renderUsers();renderTrials();applyPermissions();renderAutoBackupInfo();
   try{reapplyAutoDraftAfterRender()}catch(e){}
 }
