@@ -166,7 +166,7 @@ tbody tr:hover{background:#fbf7ec}
 .login-info{width:100%;margin-top:12px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:start;box-shadow:0 14px 35px rgba(8,63,51,.12)}
 .login-info h3{font-family:var(--serif);font-size:19px;margin:0 0 8px;color:var(--green2)}
 .login-info p{font-size:13.6px;line-height:1.9;color:var(--muted);margin:0 0 10px}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .price-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 8px;text-align:center}
 .price-card.hot{border:2px solid var(--gold);background:#fffaf0}
 .price-card b{display:block;font-size:13px;color:var(--green2)}
@@ -174,6 +174,7 @@ tbody tr:hover{background:#fbf7ec}
 .price-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.7}
 .login-info .field{margin-bottom:10px}.login-info .field input,.login-info .field textarea{padding:10px 12px;border-radius:8px;font-size:14.5px}
 #contactDone{color:var(--green);font-size:13px;text-align:center;min-height:18px;margin:8px 0 0}
+@media(max-width:900px){.price-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.price-grid{grid-template-columns:1fr}.price-card{display:flex;align-items:center;justify-content:space-between;text-align:right;padding:10px 14px}}
 .brand-mark{display:block;width:76px;height:76px;margin:0 auto 4px}
 @media(max-width:480px){.login-box{padding:18px 16px 14px}.login-brand .login-logo{width:84px;height:84px}.login-brand h1{font-size:36px}}
@@ -866,18 +867,18 @@ main section .grid .card{border-top-color:#c9a85c}
 }
 
 /* 7.2: خانة الاشتراكات والأسعار ظاهرة في صفحة الدخول تحت الشعار */
-.cover-pricing{display:block;width:min(680px,94%);margin:18px auto 0;padding:13px 16px 11px;border:2px solid var(--gold2);border-radius:18px;
+.cover-pricing{display:block;width:min(780px,98%);margin:18px auto 0;padding:13px 16px 11px;border:2px solid var(--gold2);border-radius:18px;
  background:linear-gradient(180deg,rgba(255,253,244,.97),rgba(253,243,216,.94));box-shadow:0 16px 38px rgba(76,29,149,.24);
  font-family:var(--sans);color:#3b0764;cursor:pointer;text-align:center}
 .cover-pricing:hover{box-shadow:0 18px 44px rgba(76,29,149,.34);transform:translateY(-1px)}
 .cover-pricing:focus-visible{outline:3px solid rgba(124,58,237,.5);outline-offset:3px}
 .cover-pricing .cp-head{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;font-weight:900;color:#4c1d95}
 .cover-pricing .cp-trial{background:linear-gradient(180deg,#7c3aed,#4c1d95);color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:900}
-.cover-pricing .cp-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cover-pricing .cp-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .cover-pricing .cp-plan{background:#fff;border:1.5px solid #e3d7bd;border-radius:13px;padding:8px 6px 7px;display:flex;flex-direction:column;gap:1px}
 /* 7.7: مربع الباقة الأساسية بنفس لون باقي الباقات — أبيض بحد ذهبي خفيف */
-.cover-pricing .cp-plan b{font-size:14.5px;color:#4c1d95}
-.cover-pricing .cp-plan strong{font-size:19px;line-height:1.25;color:#3b0764}
+.cover-pricing .cp-plan b{font-size:13.5px;color:#4c1d95;white-space:nowrap}
+.cover-pricing .cp-plan strong{font-size:17.5px;line-height:1.25;color:#3b0764;white-space:nowrap}
 .cover-pricing .cp-plan small{font-size:12px;font-weight:700;color:#756b86}
 .cover-pricing .cp-foot{display:block;margin-top:9px;font-size:12.5px;font-weight:800;color:#7c3aed}
 @media(min-width:861px){
@@ -895,7 +896,7 @@ main section .grid .card{border-top-color:#c9a85c}
   .cover-pricing .cp-foot{display:none}
  }
 }
-@media(max-width:560px){.cover-pricing .cp-plans{grid-template-columns:1fr}.cover-pricing{width:96%}}
+@media(max-width:560px){.cover-pricing .cp-plans{grid-template-columns:repeat(2,1fr)}.cover-pricing{width:96%}}
 
 /* 7.6: علامة واتساب أشيك — أيقونة رسمية SVG في دائرة خضراء بإطار ذهبي بدل الإيموجي */
 .wa-float{gap:10px;padding:7px 18px 7px 9px;padding-inline-start:18px;padding-inline-end:9px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
@@ -1000,6 +1001,7 @@ body:not(:has(>#loginOverlay:not(.hidden))) .wa-float .wa-ic{width:32px;height:3
 #loginOverlay[dir="ltr"] .login-top-controls .lang-switch{order:2}
 /* 8.7: وش حصان الشريط العلوي في الإنجليزي لداخل الصفحة — الشعار أقصى الشمال فيتقلب يمين ناحية النص */
 #loginOverlay[dir="ltr"] .login-top-logo img{transform:scaleX(-1)}
+/* 8.9: الباقات مجانية + 3 مدفوعة 99 و179 و299 — أربع خانات بنفس اللون في الغلاف وصفحة الباقات */
 /* 8.8: زر واتساب الغلاف في الإنجليزي يروح الناحية التانية (يمين)، ومساحة الذيل المحجوزة له تتنقل معاه */
 body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{inset-inline-end:auto;left:auto;right:22px;direction:ltr}
 @media(min-width:861px){
@@ -1082,8 +1084,8 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
     </nav>
     <div class="side-foot">
-      مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 8.8 — للمنشآت فقط
+      مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–299 ريال/شهر</b>.<br>
+      الإصدار 8.9 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1880,7 +1882,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.8 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.9 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1918,8 +1920,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <span class="cp-head"><span>💰 الاشتراكات والأسعار</span><span class="cp-trial">🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة</span></span>
       <span class="cp-plans">
         <span class="cp-plan"><b>مجانية</b><strong>0 ريال</strong><small>حتى 5 عمال</small></span>
-        <span class="cp-plan"><b>الأساسية ⭐</b><strong>99 ريال/شهر</strong><small>حتى 25 عاملًا</small></span>
-        <span class="cp-plan"><b>الشاملة</b><strong>149 ريال/شهر</strong><small>حتى 50 عاملًا</small></span>
+        <span class="cp-plan"><b>الأساسية</b><strong>99 ريال/شهر</strong><small>حتى 25 عاملًا</small></span>
+        <span class="cp-plan"><b>المتوسطة ⭐</b><strong>179 ريال/شهر</strong><small>حتى 50 عاملًا</small></span>
+        <span class="cp-plan"><b>الشاملة</b><strong>299 ريال/شهر</strong><small>حتى 100 عامل</small></span>
       </span>
       <span class="cp-foot">اضغط لعرض الباقات والمقارنة كاملة</span>
     </button>
@@ -2108,19 +2111,20 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p><b>تجربة مجانية 14 يوم</b> بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:</p>
         <div class="price-grid">
           <div class="price-card"><b>مجانية</b><div class="amount">0 ريال</div><span>حتى 5 عمال<br>موارد بشرية وحسابات<br>تقارير وطباعة</span></div>
-          <div class="price-card hot"><b>الأساسية ⭐</b><div class="amount">99 ريال</div><span>شهريًا<br>حتى 25 عاملًا<br>كل الأقسام + فواتير وضريبة<br>دعم واتساب</span></div>
-          <div class="price-card"><b>الشاملة</b><div class="amount">149 ريال</div><span>شهريًا<br>حتى 50 عاملًا<br>كل الأقسام + مخزون وقيود<br>دعم ومتابعة أولوية</span></div>
+          <div class="price-card"><b>الأساسية</b><div class="amount">99 ريال</div><span>شهريًا<br>حتى 25 عاملًا<br>كل الأقسام + فواتير وضريبة<br>دعم واتساب</span></div>
+          <div class="price-card"><b>المتوسطة ⭐</b><div class="amount">179 ريال</div><span>شهريًا<br>حتى 50 عاملًا<br>كل الأقسام + مخزون وقيود<br>دعم واتساب</span></div>
+          <div class="price-card"><b>الشاملة</b><div class="amount">299 ريال</div><span>شهريًا<br>حتى 100 عامل<br>كل الأقسام + مخزون وقيود<br>دعم ومتابعة أولوية</span></div>
         </div>
-        <table class="price-table"><tr><th>المقارنة</th><th>مجانية</th><th>الأساسية</th><th>الشاملة</th></tr>
-        <tr><td>العمال</td><td>حتى 5</td><td>حتى 25</td><td>حتى 50</td></tr>
-        <tr><td>موارد بشرية ورواتب وإجازات</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>حسابات وفواتير وضريبة وتقارير</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>مخزون وقيود يومية وكشف حساب</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>دعم واتساب</td><td>—</td><td>✓</td><td>أولوية</td></tr></table>
-        <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
+        <table class="price-table"><tr><th>المقارنة</th><th>مجانية</th><th>الأساسية</th><th>المتوسطة</th><th>الشاملة</th></tr>
+        <tr><td>العمال</td><td>حتى 5</td><td>حتى 25</td><td>حتى 50</td><td>حتى 100</td></tr>
+        <tr><td>موارد بشرية ورواتب وإجازات</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>حسابات وفواتير وضريبة وتقارير</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>مخزون وقيود يومية وكشف حساب</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>دعم واتساب</td><td>—</td><td>✓</td><td>✓</td><td>أولوية</td></tr></table>
+        <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 8.8</div>
+      <div class="login-foot" style="width:100%">الإصدار 8.9</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3965,9 +3969,9 @@ const LOGIN_I18N={
 "تجربة مجانية 14 يوم قبل الدفع، ودعم ومتابعة وصيانة مستمرة.":"A free 14-day trial before paying, with ongoing support and maintenance.",
 "مجانية":"Free plan","مجاني":"Free","حتى 5 عمال":"Up to 5 employees","كل الأقسام للتجربة":"All sections to try",
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
-"الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
+"المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 8.8":"Version 8.8",
+"الدولة":"Country","الإصدار 8.9":"Version 8.9",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3999,9 +4003,9 @@ const LOGIN_I18N={
 "ابدأ التجربة المجانية 14 يوم":"Start the free 14-day trial",
 "الاشتراكات والأسعار":"Subscriptions & prices","💰 الاشتراكات والأسعار":"💰 Subscriptions & prices",
 "🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة":"🎁 Free 14-day trial · Pay after the trial",
-"0 ريال":"SAR 0","99 ريال/شهر":"SAR 99/month","149 ريال/شهر":"SAR 149/month",
-"حتى 25 عاملًا":"Up to 25 employees","حتى 50 عاملًا":"Up to 50 employees",
-"الأساسية ⭐":"Basic ⭐","اضغط لعرض الباقات والمقارنة كاملة":"Tap to see all plans and the full comparison",
+"0 ريال":"SAR 0","99 ريال/شهر":"SAR 99/month","179 ريال/شهر":"SAR 179/month","299 ريال/شهر":"SAR 299/month",
+"حتى 25 عاملًا":"Up to 25 employees","حتى 50 عاملًا":"Up to 50 employees","حتى 100 عامل":"Up to 100 employees",
+"الأساسية ⭐":"Basic ⭐","المتوسطة ⭐":"Medium ⭐","اضغط لعرض الباقات والمقارنة كاملة":"Tap to see all plans and the full comparison",
 "الرئيسية":"Home",
 "الحسابات":"Accounting",
 "مسير رواتب وقسائم وبدلات":"Payroll runs, payslips and allowances",
@@ -4182,12 +4186,12 @@ const LOGIN_I18N={
 "العمال":"Employees",
 "حتى 5":"Up to 5",
 "حتى 25":"Up to 25",
-"حتى 50":"Up to 50",
+"حتى 50":"Up to 50","حتى 100":"Up to 100",
 "موارد بشرية ورواتب وإجازات":"HR, payroll and leave",
 "حسابات وفواتير وضريبة وتقارير":"Accounting, invoices, tax and reports",
 "مخزون وقيود يومية وكشف حساب":"Inventory, journal entries and account statements",
 "أولوية":"Priority",
-"الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.":"Prices are for Saudi Arabia, and each country has its own currency and price. More than 50 employees? Message us on WhatsApp and we will arrange a suitable price.",
+"الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.":"Prices are for Saudi Arabia, and each country has its own currency and price. More than 100 employees? Message us on WhatsApp and we will arrange a suitable price.",
 "اللغة / Language":"Language",
 "تواصل واتساب":"Contact on WhatsApp",
 "خدمات فارسلي السريعة":"Faresly quick services",
