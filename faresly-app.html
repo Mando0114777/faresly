@@ -127,6 +127,7 @@ tbody tr:hover{background:#fbf7ec}
 .login-page h2{font-family:var(--serif);font-size:30px;color:var(--green2);margin:10px 0 12px}
 .login-page p{font-size:15px;line-height:2;color:var(--muted);margin:0 0 12px}
 .login-page .field{margin-bottom:12px}.login-page .field input,.login-page .field textarea{padding:12px;border-radius:8px}
+.signup-page{max-width:460px}
 .back-btn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;padding:8px 16px;font-family:var(--sans);font-weight:700;cursor:pointer}
 .back-btn:hover{background:#eef3ec}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
@@ -348,7 +349,7 @@ body.employee-view .nav-submenu{display:block}
  .section-services{margin-top:0}
 }
 
-/* ===== 4.1 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
+/* ===== 4.2 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 html[data-mode="app"] .shell{display:block}
 html[data-mode="app"] .sidebar{display:none!important}
@@ -457,7 +458,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 4.1 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 4.2 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -1229,7 +1230,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="card"><h2>📋 مصفوفة الأدوار</h2><div id="roleMatrix" style="overflow-x:auto"></div></div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.1 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.2 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1307,19 +1308,20 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
           <p id="resetDone" role="status"></p>
         </form>
       </div>
-      <div class="login-info hidden" id="loginInfoSignup">
-        <h3>إنشاء حساب جديد</h3>
+ </div>
+      <div class="login-page signup-page hidden" id="loginPageSignup">
+        <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
+        <h2>إنشاء حساب جديد</h2>
         <p>جرّب فارسلي مجانًا 14 يوم قبل الدفع. سجّل بالإيميل ورقم سري من اختيارك وادخل على طول، من غير كود تحقق يوصل لك.</p>
         <form id="signupForm" novalidate onsubmit="event.preventDefault();sendSignup()">
           <div class="field"><label for="signupName">اسم المنشأة *</label><input id="signupName" placeholder="شركة / مؤسسة ..." autocomplete="organization"></div>
           <div class="field"><label for="signupEmail">البريد الإلكتروني *</label><input id="signupEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
           <div class="field"><label for="signupPhone">رقم الجوال *</label><input id="signupPhone" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left" inputmode="tel" autocomplete="tel"></div>
           <div class="field"><label for="signupPass">الرقم السري *</label><input id="signupPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-          <button class="btn login-btn" id="signupBtn" type="button">إنشاء الحساب وابدأ التجربة</button>
+          <button class="btn login-btn" id="signupBtn" type="button">حفظ</button>
           <p id="signupDone" role="status"></p>
         </form>
       </div>
- </div>
  <div class="login-page hidden" id="loginPageContact">
         <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
         <h2>التواصل</h2>
@@ -1366,7 +1368,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         </div>
         <p style="margin-top:12px">السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.</p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 4.1</div>
+      <div class="login-foot" style="width:100%">الإصدار 4.2</div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
 <script>
@@ -2976,7 +2978,7 @@ const LOGIN_I18N={
 "أعمال":"Business","أفراد":"People","فارسلي أعمال":"Faresly Business","فارسلي أفراد":"Faresly People",
 "اسم الدخول أو رقم الجوال":"Username or mobile number","رقم جوالك أو اسم دخول الموظف":"Your mobile number or employee username","البريد الإلكتروني":"Email","البريد الإلكتروني أو اسم دخول الموظف":"Email or employee username","البريد الإلكتروني *":"Email *","كلمة السر *":"Password *","الرقم السري *":"Password *","6 حروف أو أرقام على الأقل":"At least 6 characters","إنشاء الحساب وابدأ التجربة":"Create account & start trial",
 "كلمة السر":"Password","تذكّرني":"Remember me","نسيت كلمة المرور؟":"Forgot your password?",
-"دخول":"Log in","جاري الدخول…":"Signing in…","جديد على فارسلي؟":"New to Faresly?","إنشاء حساب جديد":"Create a new account",
+"دخول":"Log in","جاري الدخول…":"Signing in…","جديد على فارسلي؟":"New to Faresly?","إنشاء حساب جديد":"Create a new account","حفظ":"Save",
 "المالك":"Owner","موارد بشرية":"HR","محاسب":"Accountant","موظف":"Employee",
 "لو حسابك تابع لمنشأة، اطلب من مالك المنشأة أو الموارد البشرية تعيين كلمة سر جديدة من تبويب «المستخدمون والصلاحيات».":"If your account belongs to a company, ask the company owner or HR to set a new password from the “Users & Permissions” tab.",
 "ولو إنت صاحب المنشأة ونسيت كلمة سر إيميلك، سيب بياناتك في «التواصل» فوق وهنساعدك ترجع حسابك.":"If you own the company and forgot your email password, leave your details under “Contact” above and we will help you recover your account.",
@@ -3005,7 +3007,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 4.1":"Version 4.1",
+"الدولة":"Country","الإصدار 4.2":"Version 4.2",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3078,20 +3080,21 @@ const normDigits=v=>String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".i
 function fillLogin(u,p,mode){if(mode)setLoginMode(mode);loginUser.value=u;loginPin.value=p;loginError.textContent="";doLogin()}
 let loginInfoOpen="";
 function showLoginInfo(section){
-  const map={forgot:"loginInfoForgot",signup:"loginInfoSignup"};
+  const map={forgot:"loginInfoForgot"};
   const opening=loginInfoOpen!==section;
   Object.entries(map).forEach(([key,panel])=>document.getElementById(panel).classList.toggle("hidden",!(opening&&key===section)));
   loginInfoOpen=opening?section:"";
-  if(opening){const panel=document.getElementById(map[section]);panel.scrollIntoView?.({behavior:"smooth",block:"start"});if(section==="forgot"&&!forgotEmail.value&&loginUser.value.includes("@"))forgotEmail.value=loginUser.value;setTimeout(()=>{try{(section==="signup"?signupName:section==="forgot"?forgotEmail:panel.querySelector("button"))?.focus({preventScroll:true})}catch(e){}},350)}
+  if(opening){const panel=document.getElementById(map[section]);panel.scrollIntoView?.({behavior:"smooth",block:"start"});if(section==="forgot"&&!forgotEmail.value&&loginUser.value.includes("@"))forgotEmail.value=loginUser.value;setTimeout(()=>{try{forgotEmail?.focus({preventScroll:true})}catch(e){}},350)}
 }
 function openLoginPage(name){
   document.getElementById("loginHome").classList.add("hidden");
-  ["About","Services","Pricing","Contact"].forEach(n=>document.getElementById("loginPage"+n).classList.toggle("hidden",n.toLowerCase()!==name));
+  ["About","Services","Pricing","Contact","Signup"].forEach(n=>document.getElementById("loginPage"+n).classList.toggle("hidden",n.toLowerCase()!==name));
+  if(name==="signup")setTimeout(()=>{try{signupName.focus()}catch(e){}},100);
   document.querySelectorAll(".login-links button").forEach(b=>b.classList.toggle("active",(b.getAttribute("onclick")||"").includes("'"+name+"'")));
   document.getElementById("loginOverlay").scrollTop=0;
 }
 function closeLoginPage(){
-  ["About","Services","Pricing","Contact"].forEach(n=>document.getElementById("loginPage"+n).classList.add("hidden"));
+  ["About","Services","Pricing","Contact","Signup"].forEach(n=>document.getElementById("loginPage"+n).classList.add("hidden"));
   document.getElementById("loginHome").classList.remove("hidden");
   document.querySelectorAll(".login-links button").forEach(b=>b.classList.remove("active"));
   document.getElementById("loginOverlay").scrollTop=0;
@@ -3105,7 +3108,7 @@ function sendSignup(){
     signupDone.style.color="var(--green)";signupDone.textContent=tLogin("جاري إنشاء حسابك أونلاين…");
     onlineAuth(email,pass,true,{company:name,phone}).then(()=>onlineLoad(name)).then(()=>{
       db.settings.company=name;db.settings.email=email;if(phone)db.settings.mobile=phone;save();
-      signupPass.value="";showLoginInfo("signup");onlineEnter(email,name);
+      signupPass.value="";closeLoginPage();onlineEnter(email,name);
     }).catch(err=>{
       signupDone.style.color="var(--red)";
       signupDone.textContent=err.message==="confirm_email"?tLogin("لازم إيقاف تأكيد الإيميل من إعدادات Supabase عشان الدخول يكون من غير كود"):tLogin("ما قدرناش ننشئ الحساب أونلاين، راجع الإيميل وكلمة السر وجرّب تاني");
@@ -3120,7 +3123,7 @@ function sendSignup(){
   signupDone.style.color="var(--green)";
   signupDone.textContent=loginLang==="en"?("Welcome to Faresly, "+name+". Your account is ready — signing you in…"):("أهلًا بيك في فارسلي يا "+name+"، حسابك جاهز وبندخّلك دلوقتي…");
   signupPass.value="";
-  setTimeout(()=>{try{showLoginInfo("signup")}catch(e){}fillLogin(email,pass,"org")},500);
+  setTimeout(()=>{try{closeLoginPage()}catch(e){}fillLogin(email,pass,"org")},500);
  }catch(e){
   signupDone.style.color="var(--red)";
   signupDone.textContent=tLogin("حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني");
@@ -3605,7 +3608,7 @@ try{applyLoginLang()}catch(e){}
 try{
   document.getElementById("loginBtn")?.addEventListener("click",()=>doLogin());
   document.getElementById("signupBtn")?.addEventListener("click",()=>sendSignup());
-  document.getElementById("signupOpenBtn")?.addEventListener("click",()=>{if(loginInfoOpen!=="signup")showLoginInfo("signup")});
+  document.getElementById("signupOpenBtn")?.addEventListener("click",()=>openLoginPage("signup"));
   document.getElementById("forgotBtn")?.addEventListener("click",()=>sendPasswordReset());
   document.getElementById("resetBtn")?.addEventListener("click",()=>submitNewPassword());
   handleRecoveryLink();
