@@ -1387,7 +1387,7 @@ const KEY="mawaridi_hr_v1";
    املأ القيمتين من مشروع Supabase الخاص بفارسلي: Project URL والمفتاح
    publishable/anon العام فقط. لا تضع service_role هنا أبدًا.
    لو فاضيين يشتغل الوضع التجريبي المحلي احتياطيًا. */
-const FARESLY_ONLINE={supabaseUrl:"",supabaseAnonKey:""};
+const FARESLY_ONLINE={supabaseUrl:"https://vcswqmgjltoupnbzwrtp.supabase.co",supabaseAnonKey:"sb_publishable_7OYBl_8bvAe30RRdbAzCgA_l1ykPq4O"};
 let onlineSession=null,onlineOrgId=null,onlineSaveTimer=null,onlineSaving=false;
 const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAnonKey);
 async function sbFetch(path,opts={}){
