@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة: عمال ووثائق ورواتب وإجازات، وإيرادات ومشتريات ومصروفات وفواتير وضريبة وتقارير، بالعربي والإنجليزي لدول الخليج ومصر. تجربة مجانية 14 يوم.">
+<meta name="theme-color" content="#3b0764">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="فارسلي">
+<meta property="og:title" content="فارسلي — موارد بشرية وحسابات">
+<meta property="og:description" content="كل شغل منشأتك في مكان واحد: إدارة موظفين وحسابات. جرّب مجانًا 14 يوم، والدفع بعد التجربة.">
+<meta property="og:url" content="https://faresly.github.io/">
+<meta property="og:image" content="https://faresly.github.io/logo.svg">
 <title>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%27108%27%20height%3D%27108%27%20rx%3D%2728%27%20fill%3D%27%2317352a%27%2F%3E%3Cpath%20d%3D%27M42%2092%20V30%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42%2032%20H84%27%20stroke%3D%27%23f3d98b%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42%2058%20H72%27%20stroke%3D%27%23f3d98b%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2732%27%20r%3D%276%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%27108%27%20height%3D%27108%27%20rx%3D%2728%27%20fill%3D%27%233b0764%27%2F%3E%3Cpath%20d%3D%27M42%2092%20V30%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42%2032%20H84%27%20stroke%3D%27%23f3d98b%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42%2058%20H72%27%20stroke%3D%27%23f3d98b%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2732%27%20r%3D%276%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{--ink:#17211d;--paper:#f6f1e7;--paper2:#fffdf8;--green:#0b5c4a;--green2:#083f33;--gold:#b98a1c;--gold2:#d9b45b;--line:#ddd2bd;--line2:#e9e1cf;--muted:#6f6a5c;--red:#b3352b;--orange:#c96a12;--serif:"Amiri","Traditional Arabic",Georgia,"Times New Roman",serif;--sans:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -657,12 +665,13 @@ footer{color:#6d6480}
 @media(min-width:861px){
  .cover-services li:last-child{display:none}
  @media(max-height:720px){
-  .cover-masthead .cover-emblem.horse-logo{width:clamp(170px,17vw,250px)}
-  .cover-masthead h1{font-size:clamp(54px,9.5vh,76px)}
-  .cover-masthead .cover-headline{font-size:24px}
-  .login-promo{margin-top:28px;padding:12px 14px 8px}
-  .login-promo .promo-card{padding:6px 8px}
-  .login-promo .promo-card .ic{font-size:23px}
+  /* 6.6: رفع مربع الخدمات فوق شوية على شاشات اللابتوب القصيرة عشان ما ينزلش على الشريط السفلي */
+  .cover-masthead .cover-emblem.horse-logo{width:clamp(155px,15vw,215px)}
+  .cover-masthead h1{font-size:clamp(50px,8.8vh,66px)}
+  .cover-masthead .cover-headline{font-size:22px}
+  .login-promo{margin-top:16px;padding:10px 14px 6px}
+  .login-promo .promo-card{padding:5px 8px}
+  .login-promo .promo-card .ic{font-size:21px}
  }
 }
 
@@ -891,9 +900,9 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <button data-tab="attendance" data-group="labor"><span class="no">06</span><span class="ic">🕘</span> الحضور والإضافي</button>
       <button data-tab="custody" data-group="labor"><span class="no">07</span><span class="ic">🧰</span> العهد والأصول</button>
       </div>
-      <button type="button" class="nav-group accounts" data-navgroup="accounts" aria-expanded="false" onclick="toggleNavGroup('accounts')">🧮 الحسابات<span class="chev">▾</span><small>اضغط عشان تفتح: فواتير المبيعات وفواتير المشتريات والمصروفات والموردين والعملاء والمخزون والقيود وكشف الحساب والتقارير</small></button>
+      <button type="button" class="nav-group accounts" data-navgroup="accounts" aria-expanded="false" onclick="toggleNavGroup('accounts')">🧮 الحسابات<span class="chev">▾</span><small>اضغط عشان تفتح: فواتير الإيرادات وفواتير المشتريات والمصروفات والموردين والعملاء والمخزون والقيود وكشف الحساب والتقارير</small></button>
       <div class="nav-submenu" data-submenu="accounts">
-      <button data-tab="sales" data-group="accounts"><span class="no">08</span><span class="ic">🧾</span> فواتير المبيعات</button>
+      <button data-tab="sales" data-group="accounts"><span class="no">08</span><span class="ic">🧾</span> فواتير الإيرادات</button>
       <button data-tab="purchases" data-group="accounts"><span class="no">09</span><span class="ic">🛒</span> فواتير المشتريات</button>
       <button data-tab="expenses" data-group="accounts"><span class="no">10</span><span class="ic">💸</span> المصروفات</button>
       <button data-tab="suppliers" data-group="accounts"><span class="no">11</span><span class="ic">🏭</span> الموردين والسندات</button>
@@ -913,7 +922,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 6.4 — للمنشآت فقط
+      الإصدار 6.6 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -926,7 +935,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
   <section id="tab-home">
     <div class="section-entries noprint">
       <button type="button" class="section-entry labor" data-section-card="labor" aria-expanded="false" onclick="openSectionServices('labor')"><b>👥 إدارة الموظفين</b><span>العمال والوثائق والتنبيهات والرواتب والإجازات وطلبات الخطابات والحضور والإضافي والعهد.</span><em>اضغط عشان تشوف كل الخدمات ▾</em></button>
-      <button type="button" class="section-entry accounts" data-section-card="accounts" aria-expanded="false" onclick="openSectionServices('accounts')"><b>🧮 الحسابات</b><span>فواتير المبيعات وفواتير المشتريات والمصروفات والموردين والسندات والعملاء والمخزون والقيود اليومية وكشف الحساب والتقارير.</span><em>اضغط عشان تشوف كل الخدمات ▾</em></button>
+      <button type="button" class="section-entry accounts" data-section-card="accounts" aria-expanded="false" onclick="openSectionServices('accounts')"><b>🧮 الحسابات</b><span>فواتير الإيرادات وفواتير المشتريات والمصروفات والموردين والسندات والعملاء والمخزون والقيود اليومية وكشف الحساب والتقارير.</span><em>اضغط عشان تشوف كل الخدمات ▾</em></button>
     </div>
     <div class="section-services noprint" id="services-labor">
       <h3>👥 خدمات إدارة الموظفين</h3><p>اختار الخدمة اللي عايزها:</p>
@@ -942,7 +951,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="section-services noprint" id="services-accounts">
       <h3>🧮 خدمات الحسابات</h3><p>اختار الخدمة اللي عايزها:</p>
       <div class="service-grid">
-        <button onclick="goTab('sales')"><span class="ic">🧾</span> فواتير المبيعات</button>
+        <button onclick="goTab('sales')"><span class="ic">🧾</span> فواتير الإيرادات</button>
         <button onclick="goTab('purchases')"><span class="ic">🛒</span> فواتير المشتريات</button>
         <button onclick="goTab('expenses')"><span class="ic">💸</span> المصروفات</button>
         <button onclick="goTab('suppliers')"><span class="ic">🏭</span> الموردين والسندات</button>
@@ -957,23 +966,13 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="grid" id="stats"></div>
     <div id="trialAlert"></div>
     <div class="trial-banner noprint"><div><b id="trialTitle">🎁 تجربة مجانية 14 يوم</b><br><span id="trialText">جرّب كل الأقسام الأول، والدفع بعد التجربة.</span></div><button class="btn alt" onclick="whatsappSupport()">💬 دعم واتساب</button></div>
-    <div class="card noprint"><h2>💡 كل الأفكار في مكان واحد</h2><div class="idea-grid">
-      <div class="idea"><b>🎁 تجربة 14 يوم</b><p>كل الأقسام مفتوحة للتجربة قبل أي دفع.</p></div>
-      <div class="idea"><b>💬 دعم وتنبيهات واتساب</b><p>دعم من الرئيسية، وتنبيه انتهاء الوثائق من صفحة الوثائق.</p></div>
-      <div class="idea"><b>🗂️ نسخ احتياطي تلقائي</b><p>آخر نسخة بتتحفظ تلقائيًا على الجهاز مع كل تعديل.</p></div>
-      <div class="idea"><b>📥 استيراد إكسل / CSV</b><p>ارفع العمال دفعة واحدة من صفحة العمال بقالب جاهز.</p></div>
-      <div class="idea"><b>🧮 حزمة المحاسب</b><p>ملخص جاهز للمحاسب من صفحة التقارير بضغطة واحدة.</p></div>
-      <div class="idea"><b>📍 حضور بالموقع</b><p>سجّل موقع الحضور من الجوال في صفحة الحضور.</p></div>
-      <div class="idea"><b>🧾 إقرار ضريبي ربع سنوي</b><p>أربعة أرباع مربوطة تلقائيًا بالمبيعات والمشتريات والمصروفات.</p></div>
-      <div class="idea"><b>🎨 لون لكل صفحة</b><p>كل قسم من أقسام المنشأة بلونه المميز.</p></div>
-    </div></div>
     <div id="homeLeaveRequests"></div>
     <div class="card"><h2>⚠️ تنبيهات الانتهاء القريبة</h2><div id="homeAlerts"></div></div>
     <div class="card"><h2>🧭 مؤشرات ذكية للمنشأة</h2><div id="insights"></div>
       <div class="quick noprint" style="margin-top:12px">
         <button class="btn alt small" onclick="goTab('attendance')">تسجيل حضور</button>
         <button class="btn alt small" onclick="goTab('custody')">إضافة عهدة</button>
-        <button class="btn alt small" onclick="goTab('sales')">فاتورة مبيعات</button>
+        <button class="btn alt small" onclick="goTab('sales')">فاتورة إيراد</button>
         <button class="btn alt small" onclick="goTab('expenses')">تسجيل مصروف</button>
         <button class="btn alt small" onclick="goTab('purchases')">فاتورة مشتريات</button>
         <button class="btn alt small" onclick="goTab('customers')">العملاء</button>
@@ -982,10 +981,6 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button class="btn alt small" onclick="goTab('statement')">كشف حساب</button>
         <button class="btn alt small" onclick="goTab('reports')">التقارير</button>
       </div></div>
-    <div class="card"><h2>💡 الفكرة والاشتراك (للتجربة)</h2>
-      <p>تجربة مجانية 14 يوم، ومجاني حتى 5 عمال. بعدها اشتراك من <b>99 إلى 149 ريال/شهر</b> حسب عدد العمال وحجم الحسابات، يشمل الموارد البشرية والحسابات والفواتير والضريبة والتقارير. شغل صاحب التطبيق: متابعة وصيانة بس.</p>
-      <p class="muted">بيانات منشأتك بتتحفظ وتتزامن مع حسابك، وتقدر تنزّل نسخة احتياطية كاملة في أي وقت من بيانات المنشأة.</p>
-    </div>
   </section>
 
   <!-- العمال -->
@@ -1191,10 +1186,10 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 
-  <!-- فواتير المبيعات -->
+  <!-- فواتير الإيرادات -->
   <section id="tab-sales" class="hidden">
     <div class="grid" id="siStats"></div>
-    <div class="card noprint"><h2>🧾 إضافة فاتورة مبيعات</h2>
+    <div class="card noprint"><h2>🧾 إضافة فاتورة إيراد</h2>
       <div class="form">
         <label class="muted">التاريخ<input type="date" id="siDate"></label>
         <label class="muted">تاريخ الاستحقاق<input type="date" id="siDue"></label>
@@ -1208,14 +1203,14 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('sales')">حفظ الفاتورة</button><span class="muted" id="siVatHint"></span><b id="siPreview"></b></div>
     </div>
     <div class="card">
-      <div class="row"><h2 style="flex:1">فواتير المبيعات</h2>
+      <div class="row"><h2 style="flex:1">فواتير الإيرادات</h2>
       <label class="muted noprint">الشهر<input type="month" id="siMonth" onchange="renderInvoices()"></label>
       <button class="btn alt small noprint" onclick="exportInvCSV('sales')">تصدير Excel/CSV</button>
-      <button class="btn alt small noprint" onclick="printInvoices('sales')">🖨️ طباعة / PDF — كشف فواتير المبيعات</button></div>
+      <button class="btn alt small noprint" onclick="printInvoices('sales')">🖨️ طباعة / PDF — كشف فواتير الإيرادات</button></div>
       <div id="siList" style="overflow-x:auto"></div>
     </div>
     <div class="grid" id="incStats"></div>
-    <div class="card noprint"><h2>➕ إيراد آخر من غير فاتورة مبيعات</h2>
+    <div class="card noprint"><h2>➕ إيراد آخر من غير فاتورة إيراد</h2>
       <div class="form">
         <label class="muted">التاريخ<input type="date" id="incDate"></label>
         <input id="incCategory" placeholder="بند الإيراد الآخر (إيجارات، عمولات، تعويضات...)" list="incCatList">
@@ -1226,7 +1221,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="incNotes" placeholder="ملاحظات">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('income')">حفظ الإيراد الآخر</button></div>
-      <p class="muted">المبيعات كلها تتسجل فوق في «فواتير المبيعات» بس، عشان ما تتكررش. هنا بس الإيراد اللي مالوش فاتورة مبيعات، زي إيجار أو عمولة، وبيظهر مع المبيعات في إجمالي إيرادات الشهر والتقرير.</p>
+      <p class="muted">الإيرادات اللي ليها فاتورة تتسجل فوق في «فواتير الإيرادات» بس، عشان ما تتكررش. هنا بس الإيراد اللي مالوش فاتورة، زي إيجار أو عمولة، وبيظهر مع فواتير الإيرادات في إجمالي إيرادات الشهر والتقرير.</p>
     </div>
     <div class="card">
       <div class="row"><h2 style="flex:1">💵 دفتر الإيرادات الأخرى</h2>
@@ -1346,7 +1341,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button class="btn" onclick="saveCustomer()">حفظ العميل</button>
         <button class="btn alt" onclick="clearCustomerForm()">تفريغ</button>
       </div>
-      <p class="muted">رصيد العميل = الرصيد الافتتاحي + فواتير المبيعات − سندات القبض والفواتير المحصلة. اسم العميل يظهر تلقائيًا في خانات الفواتير والحسابات والسندات.</p>
+      <p class="muted">رصيد العميل = الرصيد الافتتاحي + فواتير الإيرادات − سندات القبض والفواتير المحصلة. اسم العميل يظهر تلقائيًا في خانات الفواتير والحسابات والسندات.</p>
     </div>
     <div class="card">
       <div class="row"><h2 style="flex:1">العملاء وأرصدتهم</h2>
@@ -1478,13 +1473,13 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button class="btn alt small" onclick="exportAccountantPack()">🧮 حزمة تقارير المحاسب CSV</button>
       <button class="btn alt small" onclick="printReport()">🖨️ طباعة / PDF — التقرير الشامل</button></div>
       <p class="muted">للحفظ PDF: اضغط «طباعة / PDF» واختار «حفظ كـ PDF» من نافذة الطباعة.</p>
-      <p class="muted">المبيعات والإيرادات الأخرى والمشتريات والمصروفات منفصلة من غير تكرار، والصافي وضريبة القيمة المضافة للربع في التقرير الشامل.</p>
+      <p class="muted">فواتير الإيرادات والإيرادات الأخرى والمشتريات والمصروفات منفصلة من غير تكرار، والصافي وضريبة القيمة المضافة للربع في التقرير الشامل.</p>
     </div>
     <div class="grid" id="reportStats"></div>
     <div class="card"><h2>ضريبة القيمة المضافة — ربع الشهر المختار</h2><div id="vatReport"></div></div>
-    <div class="card"><div class="row"><h2 style="flex:1">💵 تقرير المبيعات والإيرادات — حسب البند</h2>
-      <button class="btn alt small noprint" onclick="exportTxReportCSV('income')">تصدير تقرير المبيعات والإيرادات CSV</button>
-      <button class="btn alt small noprint" onclick="printTxReport('income')">🖨️ طباعة / PDF — تقرير المبيعات والإيرادات</button></div>
+    <div class="card"><div class="row"><h2 style="flex:1">💵 تقرير الإيرادات — حسب البند</h2>
+      <button class="btn alt small noprint" onclick="exportTxReportCSV('income')">تصدير تقرير الإيرادات CSV</button>
+      <button class="btn alt small noprint" onclick="printTxReport('income')">🖨️ طباعة / PDF — تقرير الإيرادات</button></div>
       <div id="incReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💸 تقرير المصروفات — حسب البند</h2>
       <button class="btn alt small noprint" onclick="exportTxReportCSV('expense')">تصدير تقرير المصروفات CSV</button>
@@ -1724,7 +1719,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.4 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.6 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1916,7 +1911,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
 
         <div class="page-sec"><h3>🧮 الحسابات</h3><p>حسابات المنشأة كاملة: إيرادات ومشتريات ومصروفات وسندات ومخزون وقيود، وكلها مربوطة ببعضها وبالإقرار الضريبي.</p>
         <div class="svc-grid full">
-        <div class="svc"><b>🧾 فواتير الإيرادات والمبيعات</b><span>فواتير إيراد المنشأة، إيجار أو بيع أو خدمة.</span><ul><li>رقم فاتورة تلقائي متسلسل لا يتكرر حتى بعد الحذف</li><li>خاضعة للضريبة أو غير خاضعة، والضريبة والإجمالي يتحسبوا لوحدهم</li><li>متابعة المدفوع والمستحق والمتأخر على كل عميل</li><li>طباعة الفاتورة بترويسة المنشأة وتصديرها Excel أو PDF</li></ul></div>
+        <div class="svc"><b>🧾 فواتير الإيرادات</b><span>فواتير إيراد المنشأة، إيجار أو بيع أو خدمة.</span><ul><li>رقم فاتورة تلقائي متسلسل لا يتكرر حتى بعد الحذف</li><li>خاضعة للضريبة أو غير خاضعة، والضريبة والإجمالي يتحسبوا لوحدهم</li><li>متابعة المدفوع والمستحق والمتأخر على كل عميل</li><li>طباعة الفاتورة بترويسة المنشأة وتصديرها Excel أو PDF</li></ul></div>
         <div class="svc"><b>🛒 فواتير المشتريات</b><span>مشتريات المنشأة بفواتيرها الضريبية.</span><ul><li>ترقيم تلقائي مستقل عن فواتير الإيرادات</li><li>ضريبة مدخلات محسوبة وتدخل الإقرار الضريبي تلقائيًا</li><li>ربط كل فاتورة بالمورد ورصيده</li><li>سداد كلي أو جزئي بسند صرف</li></ul></div>
         <div class="svc"><b>💸 المصروفات</b><span>كل مصاريف التشغيل محصورة في خانة واحدة.</span><ul><li>مصروفات خاضعة للضريبة أو غير خاضعة بخيار واضح</li><li>إيجار وكهرباء وصيانة وبنزين وضيافة وكل بنود التشغيل</li><li>تدخل في إجمالي مصروفات الشهر والإقرار الضريبي</li><li>من غير تكرار مع فواتير المشتريات</li></ul></div>
         <div class="svc"><b>🏭 الموردين والسندات</b><span>سندات قبض وصرف مربوطة بالفواتير والأرصدة.</span><ul><li>ملف مورد كامل ورصيد: مشتريات ناقص المدفوع</li><li>سند قبض من عميل وسند صرف لمورد برقم وطريقة دفع ومرجع</li><li>الدفع الجزئي يعلّم الفاتورة وحذف السند يرجّع حالتها</li><li>طباعة السند بالمبلغ أرقامًا وحروفًا وكشف سندات الشهر</li></ul></div>
@@ -1962,7 +1957,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 6.4</div>
+      <div class="login-foot" style="width:100%">الإصدار 6.6</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2056,7 +2051,7 @@ const money=n=>Number(n||0).toLocaleString("ar-EG",{maximumFractionDigits:2})+" 
 function daysLeft(dateStr){if(!dateStr)return null;const d=new Date(dateStr+"T00:00:00");return Math.round((d-today())/86400000)}
 
 const hashPin=pin=>{let h=5381;const str="mawaridi:"+String(pin);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return "h"+h.toString(36)};
-const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير المبيعات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",vat:"الإقرار الضريبي",settings:"بيانات المنشأة",users:"المستخدمين والصلاحيات",trials:"عملاء التجربة"};
+const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير الإيرادات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",vat:"الإقرار الضريبي",settings:"بيانات المنشأة",users:"المستخدمين والصلاحيات",trials:"عملاء التجربة"};
 const ALL_TABS=Object.keys(TAB_LABELS);
 const TAB_GROUPS={home:"الرئيسية",employees:"إدارة الموظفين",docs:"إدارة الموظفين",payroll:"إدارة الموظفين",leaves:"إدارة الموظفين",attendance:"إدارة الموظفين",custody:"إدارة الموظفين",sales:"الحسابات",purchases:"الحسابات",expenses:"الحسابات",suppliers:"الحسابات",customers:"الحسابات",inventory:"الحسابات",journal:"الحسابات",statement:"الحسابات",reports:"الحسابات",vat:"الحسابات",settings:"إدارة المنشأة",users:"إدارة المنشأة",trials:"إدارة المنشأة"};
 const ROLES={
@@ -2750,7 +2745,7 @@ function exportAllExcel(){
   const sheets=[
     ["العمال",[["الاسم","المسمى","القسم","الجوال","الإقامة","انتهاء الإقامة","الجواز","انتهاء الجواز","التأمين","انتهاء التأمين","التعيين","الراتب","بدل السكن","الحالة"],
       ...(db.employees||[]).map(e=>[e.name,e.job,e.dept,e.phone,e.iqama,e.iqamaExp,e.passport,e.passportExp,e.insuranceCompany,e.insuranceExp,e.hire,e.salary,e.housing,e.status])]],
-    ["فواتير المبيعات",[["رقم الفاتورة","التاريخ","العميل","البند","قبل الضريبة","خاضعة","المدفوعة"],
+    ["فواتير الإيرادات",[["رقم الفاتورة","التاريخ","العميل","البند","قبل الضريبة","خاضعة","المدفوعة"],
       ...inv("sale").map(i=>[i.number,i.date,i.party,i.category,i.amount,i.taxable?"خاضعة":"غير خاضعة",i.paid?"مدفوعة":"غير مدفوعة"])]],
     ["فواتير المشتريات",[["رقم الفاتورة","التاريخ","المورد","البند","قبل الضريبة","خاضعة","المدفوعة"],
       ...inv("purchase").map(i=>[i.number,i.date,i.party,i.category,i.amount,i.taxable?"خاضعة":"غير خاضعة",i.paid?"مدفوعة":"غير مدفوعة"])]],
@@ -2815,7 +2810,7 @@ function txRows(type,m){return db.transactions.filter(t=>t.type===type&&inMonth(
 function txByCategory(type,m){
   const tot=monthTotals(m),cats={};
   db.transactions.filter(t=>t.type===type&&inMonth(t.date,m)).forEach(t=>cats[t.category||"أخرى"]=(cats[t.category||"أخرى"]||0)+Number(t.amount||0));
-  if(type==="income"&&tot.sales)cats["فواتير المبيعات"]=(cats["فواتير المبيعات"]||0)+tot.sales;
+  if(type==="income"&&tot.sales)cats["فواتير الإيرادات"]=(cats["فواتير الإيرادات"]||0)+tot.sales;
   if(type==="expense"&&tot.purchases)cats["فواتير المشتريات"]=(cats["فواتير المشتريات"]||0)+tot.purchases;
   if(type==="expense"&&tot.payrollPaid)cats["رواتب مدفوعة"]=(cats["رواتب مدفوعة"]||0)+tot.payrollPaid;
   return {tot,total:type==="income"?tot.income:tot.expense,rows:Object.entries(cats).sort((a,b)=>b[1]-a[1])};
@@ -2826,9 +2821,9 @@ function renderTxTab(type){
   const fromInvoices=type==="income"?tot.sales:tot.purchases;
   const total=type==="income"?tot.income:tot.expense;
   document.getElementById(ui.p+"Stats").innerHTML=`
-   <div class="card"><div class="stat ${ui.color}">${money(total)}</div><div class="label">${type==="income"?"إجمالي إيرادات الشهر (مبيعات + أخرى)":"إجمالي "+ui.plural} ${m}</div></div>
+   <div class="card"><div class="stat ${ui.color}">${money(total)}</div><div class="label">${type==="income"?"إجمالي إيرادات الشهر (فواتير + أخرى)":"إجمالي "+ui.plural} ${m}</div></div>
    <div class="card"><div class="stat">${money(direct)}</div><div class="label">${type==="income"?"إيرادات أخرى مسجلة هنا":"مسجلة هنا مباشرة"} (${txRows(type,m).length} عملية)</div></div>
-   <div class="card"><div class="stat">${money(fromInvoices)}</div><div class="label">${type==="income"?"فواتير المبيعات قبل الضريبة":"فواتير المشتريات قبل الضريبة"}</div></div>
+   <div class="card"><div class="stat">${money(fromInvoices)}</div><div class="label">${type==="income"?"فواتير الإيرادات قبل الضريبة":"فواتير المشتريات قبل الضريبة"}</div></div>
    ${type==="expense"?`<div class="card"><div class="stat">${money(txRows(type,m).filter(t=>t.taxable).reduce((s,t)=>s+Number(t.amount||0),0))}</div><div class="label">مصروفات خاضعة للضريبة (قبل الضريبة)</div></div>
    <div class="card"><div class="stat">${money(txRows(type,m).filter(t=>!t.taxable).reduce((s,t)=>s+Number(t.amount||0),0))}</div><div class="label">مصروفات غير خاضعة للضريبة</div></div>
    <div class="card"><div class="stat">${money(txRows(type,m).reduce((s,t)=>s+txVat(t),0))}</div><div class="label">ضريبة مدخلات المصروفات الخاضعة</div></div>
@@ -2862,9 +2857,9 @@ function printTx(type){
   const m=document.getElementById(ui.p+"Month").value||iso(today()).slice(0,7);
   printDocument("كشف "+ui.plural+" — "+monthLabel(m),
     `<div class="grid">${document.getElementById(ui.p+"Stats").innerHTML}</div><h3>دفتر ${ui.plural} المسجلة مباشرة</h3>${document.getElementById(ui.p+"List").innerHTML}
-     <p>الإجمالي الشامل ${ui.plural} في الشهر: <b>${money(type==="income"?monthTotals(m).income:monthTotals(m).expense)}</b> (يشمل ${type==="income"?"فواتير المبيعات قبل الضريبة والإيرادات الأخرى":"فواتير المشتريات قبل الضريبة والرواتب المدفوعة"}).</p>`);
+     <p>الإجمالي الشامل ${ui.plural} في الشهر: <b>${money(type==="income"?monthTotals(m).income:monthTotals(m).expense)}</b> (يشمل ${type==="income"?"فواتير الإيرادات قبل الضريبة والإيرادات الأخرى":"فواتير المشتريات قبل الضريبة والرواتب المدفوعة"}).</p>`);
 }
-const INV_UI={sale:{tab:"sales",p:"si",title:"فواتير المبيعات",party:"العميل",vatLabel:"ضريبة المخرجات",dueLabel:"مستحق لنا من العملاء"},
+const INV_UI={sale:{tab:"sales",p:"si",title:"فواتير الإيرادات",party:"العميل",vatLabel:"ضريبة المخرجات",dueLabel:"مستحق لنا من العملاء"},
  purchase:{tab:"purchases",p:"pi",title:"فواتير المشتريات",party:"المورد",vatLabel:"ضريبة المدخلات",dueLabel:"مستحق علينا للموردين"}};
 function updateInvoicePreview(tab){
   const type=tab==="purchases"?"purchase":"sale",ui=INV_UI[type],g=id=>document.getElementById(ui.p+id);
@@ -3191,7 +3186,7 @@ function printInvoices(tab){
 function printInvoice(id){
   const i=db.invoices.find(x=>x.id===id);if(!i)return;
   const isSale=i.type==="sale";
-  const title=(isSale?"فاتورة مبيعات":"فاتورة مشتريات")+(i.number?" رقم "+i.number:"");
+  const title=(isSale?"فاتورة إيراد":"فاتورة مشتريات")+(i.number?" رقم "+i.number:"");
   printDocument(title,`
    <table>
     <tr><th style="width:28%">${isSale?"العميل":"المورد"}</th><td><b>${esc(i.party)}</b></td></tr>
@@ -3697,10 +3692,10 @@ function buildStatement(){
   if(type==="customer"){
     const cu=db.customers.find(x=>x.id===id);if(!cu)return null;
     title="كشف حساب عميل — "+cu.name;opening=Number(cu.opening||0);balanceLabel="الرصيد لنا";
-    customerInvoices(cu).forEach(i=>movements.push({date:i.date,ref:i.number||"فاتورة مبيعات",description:"فاتورة مبيعات"+(i.category?" — "+i.category:""),debit:invTotal(i),credit:0}));
+    customerInvoices(cu).forEach(i=>movements.push({date:i.date,ref:i.number||"فاتورة إيراد",description:"فاتورة إيراد"+(i.category?" — "+i.category:""),debit:invTotal(i),credit:0}));
     customerVouchers(cu).forEach(v=>movements.push({date:v.date,ref:v.number,description:"سند قبض"+(v.notes?" — "+v.notes:""),debit:0,credit:Number(v.amount||0)}));
     customerInvoices(cu).filter(i=>i.paid&&!db.vouchers.some(v=>v.invoiceId===i.id))
-      .forEach(i=>movements.push({date:i.due||i.date,ref:i.number||"تحصيل",description:"تحصيل فاتورة مبيعات",debit:0,credit:invTotal(i)}));
+      .forEach(i=>movements.push({date:i.due||i.date,ref:i.number||"تحصيل",description:"تحصيل فاتورة إيراد",debit:0,credit:invTotal(i)}));
   }else if(type==="supplier"){
     const sup=db.suppliers.find(x=>x.id===id);if(!sup)return null;
     title="كشف حساب مورد — "+sup.name;opening=Number(sup.opening||0);balanceLabel="الرصيد علينا";
@@ -3809,7 +3804,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 6.4":"Version 6.4",
+"الدولة":"Country","الإصدار 6.6":"Version 6.6",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -4339,7 +4334,7 @@ if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(l
 <script>
 const APP_SHEETS={
  labor:{title:"👥 إدارة الموظفين",items:[["employees","👥","العمال"],["docs","📄","الوثائق والتنبيهات"],["payroll","💰","الرواتب"],["leaves","🌴","الإجازات وطلبات الخطابات"],["attendance","🕘","الحضور والإضافي"],["custody","🧰","العهد والأصول"]]},
- accounts:{title:"🧮 الحسابات",items:[["sales","🧾","فواتير المبيعات"],["purchases","🛒","فواتير المشتريات"],["expenses","💸","المصروفات"],["suppliers","🏭","الموردين والسندات"],["customers","🤝","العملاء"],["inventory","📦","المخزون"],["journal","📒","القيود اليومية"],["statement","🧾","كشف حساب"],["reports","📊","التقارير"],["vat","🧾","الإقرار الضريبي"]]},
+ accounts:{title:"🧮 الحسابات",items:[["sales","🧾","فواتير الإيرادات"],["purchases","🛒","فواتير المشتريات"],["expenses","💸","المصروفات"],["suppliers","🏭","الموردين والسندات"],["customers","🤝","العملاء"],["inventory","📦","المخزون"],["journal","📒","القيود اليومية"],["statement","🧾","كشف حساب"],["reports","📊","التقارير"],["vat","🧾","الإقرار الضريبي"]]},
  more:{title:"☰ المزيد",items:[["settings","🏢","بيانات المنشأة"],["users","🔐","المستخدمين والصلاحيات"],["trials","🎁","عملاء التجربة"]]}
 };
 function appCloseSheet(){document.getElementById("appSheet")?.classList.remove("open");document.getElementById("appScrim")?.classList.remove("open")}
