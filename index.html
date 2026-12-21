@@ -100,9 +100,6 @@ tbody tr:hover{background:#fbf7ec}
 .login-shell{width:100%;background:var(--paper2);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(8,63,51,.16)}
 .login-box{padding:20px 22px 16px}
 .login-top-controls{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.login-top-controls .lang-switch{margin-inline-start:0}.login-country{display:flex;align-items:center;gap:6px}.login-country label{font-size:12.5px;font-weight:700;color:#e3d5a8}.login-country select{max-width:190px;padding:7px 10px;border-radius:999px;font-size:13px;font-weight:700;font-family:var(--sans);background:rgba(255,255,255,.12);border:1px solid rgba(217,180,91,.55);color:#f3ecd9;cursor:pointer}.login-country select option{color:#17352a;background:#fff}#loginOverlay[dir="ltr"] .login-top-controls{order:-1;margin-left:0;margin-right:auto;justify-content:flex-start}
-.login-company{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-bottom:16px}
-.login-company img{width:26px;height:26px;object-fit:contain;border-radius:5px}
-.login-company b{color:var(--ink)}
 .login-tabs{display:grid;grid-template-columns:1fr 1fr;background:#efe8d5;border-radius:999px;padding:4px;margin-bottom:18px}
 .login-tabs button{border:0;background:transparent;border-radius:999px;padding:10px 6px;font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer}
 .login-tabs button.active{background:var(--green);color:#fff}
@@ -125,9 +122,6 @@ tbody tr:hover{background:#fbf7ec}
 #loginError{color:var(--red);min-height:20px;font-size:13.6px;text-align:center;margin:8px 0 0}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .shake{animation:shake .3s ease 2}
-.demo-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
-.demo-box summary{cursor:pointer;font-size:13px;color:var(--muted);text-align:center}
-.demo-logins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 #loginHome.hidden,.login-page.hidden,.login-info.hidden{display:none!important}
 .login-page{width:100%;max-width:720px;margin:auto;background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 18px 45px rgba(8,63,51,.14);text-align:start}
 .login-page h2{font-family:var(--serif);font-size:30px;color:var(--green2);margin:10px 0 12px}
@@ -354,7 +348,7 @@ body.employee-view .nav-submenu{display:block}
  .section-services{margin-top:0}
 }
 
-/* ===== 4.0 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
+/* ===== 4.1 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
 html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
 html[data-mode="desktop"] main{max-width:1560px;padding:30px 40px 48px}
@@ -433,7 +427,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 4.0 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 4.1 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -1205,7 +1199,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     <div class="card"><h2>📋 مصفوفة الأدوار</h2><div id="roleMatrix" style="overflow-x:auto"></div></div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.0 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.1 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1239,10 +1233,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </div>
   <div class="login-shell" id="loginShell">
     <div class="login-box">
-      <div class="login-company" id="loginCompanyBox"><span id="loginCompany">منشأتك</span></div>
       <div class="login-tabs" role="tablist" aria-label="نوع الدخول">
-        <button type="button" id="loginTabOrg" class="active" onclick="setLoginMode('org')">فارسلي أعمال</button>
-        <button type="button" id="loginTabEmp" onclick="setLoginMode('emp')">فارسلي أفراد</button>
+        <button type="button" id="loginTabOrg" class="active" onclick="setLoginMode('org')">أعمال</button>
+        <button type="button" id="loginTabEmp" onclick="setLoginMode('emp')">أفراد</button>
       </div>
       <form id="loginForm" novalidate onsubmit="event.preventDefault();doLogin()">
         <div class="field">
@@ -1263,15 +1256,6 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </form>
       <div class="login-or">جديد على فارسلي؟</div>
       <button type="button" class="signup-btn" id="signupOpenBtn">إنشاء حساب جديد</button>
-      <details class="demo-box">
-        <summary>حسابات تجريبية · كلمة السر 1234</summary>
-        <div class="demo-logins">
-          <button class="btn alt small" onclick="fillLogin('admin','1234','org')">المالك</button>
-          <button class="btn alt small" onclick="fillLogin('hr','1234','org')">موارد بشرية</button>
-          <button class="btn alt small" onclick="fillLogin('acc','1234','org')">محاسب</button>
-          <button class="btn alt small" onclick="fillLogin('emp','1234','emp')">موظف</button>
-        </div>
-      </details>
     </div>
   </div>
       <div class="login-info hidden" id="loginInfoForgot">
@@ -1347,13 +1331,13 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
         <h2>الباقات</h2>
         <div class="price-grid">
-          <div class="price-card"><b>تجريبية</b><div class="amount">مجاني</div><span>حتى 5 عمال<br>كل الأقسام للتجربة</span></div>
+          <div class="price-card"><b>مجانية</b><div class="amount">مجاني</div><span>حتى 5 عمال<br>كل الأقسام للتجربة</span></div>
           <div class="price-card hot"><b>الأساسية</b><div class="amount">99 ريال</div><span>شهريًا<br>موارد بشرية وحسابات</span></div>
           <div class="price-card"><b>الشاملة</b><div class="amount">149 ريال</div><span>شهريًا<br>عمال أكثر وحسابات أكبر</span></div>
         </div>
         <p style="margin-top:12px">السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.</p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 4.0</div>
+      <div class="login-foot" style="width:100%">الإصدار 4.1</div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
 <script>
@@ -1447,15 +1431,7 @@ const ROLES={
  viewer:{label:"مشاهد",perms:["home","reports"]},
  employee:{label:"موظف",perms:["portal"]}
 };
-function defaultUsers(){
-  const first=(db.employees||[]).find(e=>e.status!=="ended");
-  return [
-    {id:uid(),name:"المالك / المدير العام",username:"admin",pinHash:hashPin("1234"),role:"owner",empId:"",active:true,perms:null},
-    {id:uid(),name:"مسؤول الموارد البشرية",username:"hr",pinHash:hashPin("1234"),role:"hr",empId:"",active:true,perms:null},
-    {id:uid(),name:"المحاسب",username:"acc",pinHash:hashPin("1234"),role:"accountant",empId:"",active:true,perms:null},
-    ...(first?[{id:uid(),name:first.name,username:"emp",pinHash:hashPin("1234"),role:"employee",empId:first.id,active:true,perms:null}]:[])
-  ];
-}
+function defaultUsers(){return []}
 function seed(){
   const e1=uid(),e2=uid(),e3=uid(),e4=uid();
   return {
@@ -1474,12 +1450,7 @@ function seed(){
       {id:uid(),empId:e3,type:"رخصة قيادة",number:"xxxx",exp:addDays(45)}
     ],
     payroll:[{id:uid(),empId:e1,month:iso(today()).slice(0,7),basic:3500,allow:1000,deduct:0,net:4500,paid:true}],
-    users:[
-      {id:uid(),name:"المالك / المدير العام",username:"admin",pinHash:hashPin("1234"),role:"owner",empId:"",active:true,perms:null},
-      {id:uid(),name:"مسؤول الموارد البشرية",username:"hr",pinHash:hashPin("1234"),role:"hr",empId:"",active:true,perms:null},
-      {id:uid(),name:"المحاسب",username:"acc",pinHash:hashPin("1234"),role:"accountant",empId:"",active:true,perms:null},
-      {id:uid(),name:"عامل تجريبي ١",username:"emp",pinHash:hashPin("1234"),role:"employee",empId:e1,active:true,perms:null}
-    ],
+    users:[],
     transactions:[
       {id:uid(),type:"income",date:iso(today()),category:"إيرادات أخرى",party:"",amount:2000,method:"تحويل بنكي",notes:"مثال إيراد من غير فاتورة مبيعات"},
       {id:uid(),type:"expense",date:iso(today()),category:"إيجار مقر",party:"",amount:3500,method:"تحويل بنكي",notes:""},
@@ -1538,8 +1509,8 @@ function normalizeDb(){
   if(!Array.isArray(db.suppliers))delete db.suppliers;
   if(!Array.isArray(db.customers))delete db.customers;
   if(!Array.isArray(db.users))db.users=[];
-  db.users=db.users.filter(u=>u&&typeof u==="object"&&u.username);
-  db.users.forEach(u=>{if(!u.id)u.id=uid();if(!u.name)u.name=String(u.username);if(!u.role)u.role="viewer";if(String(u.username).toLowerCase()==="emp"){u.role="employee"}if(u.role==="employee")u.perms=["portal"];if(Array.isArray(u.perms)){const mp={income:["sales"],invoices:["sales","purchases"]};u.perms=[...new Set(u.perms.flatMap(t=>mp[t]||[t]))]}});
+  db.users=db.users.filter(u=>u&&typeof u==="object"&&u.username&&!(["admin","hr","acc","emp"].includes(String(u.username).toLowerCase())&&u.pinHash===hashPin("1234")));
+  db.users.forEach(u=>{if(!u.id)u.id=uid();if(!u.name)u.name=String(u.username);if(!u.role)u.role="viewer";if(u.role==="employee")u.perms=["portal"];if(Array.isArray(u.perms)){const mp={income:["sales"],invoices:["sales","purchases"]};u.perms=[...new Set(u.perms.flatMap(t=>mp[t]||[t]))]}});
   if(!COUNTRIES[db.settings.country])db.settings.country="SA";
   ensureInvoiceCounters();
 }
@@ -1554,17 +1525,7 @@ if(!db.customers){db.customers=[...new Set(db.invoices.filter(i=>i.type==="sale"
 db.settings={country:"SA",gosiCitizen:9.75,gosiExpat:2,...db.settings};
 db.settings={companyEn:"",legalForm:"",activity:"",founded:"",logo:"",unified:"",cr:"",crIssue:"",crExpiry:"",chamber:"",chamberExpiry:"",municipal:"",municipalExpiry:"",gosiNo:"",region:"",city:"",district:"",street:"",building:"",additional:"",postal:"",poBox:"",shortAddress:"",mapLink:"",phone:"",mobile:"",whatsapp:"",email:"",website:"",contactPerson:"",contactJob:"",...db.settings};
 db.branches=db.branches||[];db.banks=db.banks||[];if(!db.users||!db.users.length)db.users=defaultUsers();
-/* إصلاح ذاتي للدخول: ترحيل كلمة سر نصية قديمة، وضمان وجود مالك مفعّل وحساب موظف تجريبي */
 db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active===undefined)u.active=true});
-if(!db.users.some(u=>u.role==="owner"&&u.active!==false)){
-  const adm=db.users.find(u=>String(u.username).toLowerCase()==="admin");
-  if(adm){adm.role="owner";adm.active=true;if(!adm.pinHash)adm.pinHash=hashPin("1234")}
-  else db.users.push({id:uid(),name:"المالك / المدير العام",username:"admin",pinHash:hashPin("1234"),role:"owner",empId:"",active:true,perms:null});
-}
-if(!db.users.some(u=>String(u.username).toLowerCase()==="emp")){
-  const firstEmp=(db.employees||[]).find(e=>e.status!=="ended");
-  db.users.push({id:uid(),name:firstEmp?firstEmp.name:"موظف تجريبي",username:"emp",pinHash:hashPin("1234"),role:"employee",empId:firstEmp?firstEmp.id:"",active:true,perms:null});
-}
 save();
 let editingEmp=null;
 
@@ -2061,22 +2022,14 @@ function importJSON(input){
   f.text().then(t=>{const data=JSON.parse(t);
     if(!data.employees||!data.settings)throw new Error("bad");
     db=data;normalizeDb();db.settings={vatRate:15,taxNumber:"",...db.settings};db.transactions=db.transactions||[];db.invoices=db.invoices||[];db.attendance=db.attendance||[];db.custody=db.custody||[];db.suppliers=db.suppliers||[];db.customers=db.customers||[];db.inventory=db.inventory||[];db.stockMovements=db.stockMovements||[];db.journal=db.journal||[];db.vouchers=db.vouchers||[];db.branches=db.branches||[];db.banks=db.banks||[];if(!db.users||!db.users.length)db.users=defaultUsers();
-/* إصلاح ذاتي للدخول: ترحيل كلمة سر نصية قديمة، وضمان وجود مالك مفعّل وحساب موظف تجريبي */
 db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active===undefined)u.active=true});
-if(!db.users.some(u=>u.role==="owner"&&u.active!==false)){
-  const adm=db.users.find(u=>String(u.username).toLowerCase()==="admin");
-  if(adm){adm.role="owner";adm.active=true;if(!adm.pinHash)adm.pinHash=hashPin("1234")}
-  else db.users.push({id:uid(),name:"المالك / المدير العام",username:"admin",pinHash:hashPin("1234"),role:"owner",empId:"",active:true,perms:null});
-}
-if(!db.users.some(u=>String(u.username).toLowerCase()==="emp")){
-  const firstEmp=(db.employees||[]).find(e=>e.status!=="ended");
-  db.users.push({id:uid(),name:firstEmp?firstEmp.name:"موظف تجريبي",username:"emp",pinHash:hashPin("1234"),role:"employee",empId:firstEmp?firstEmp.id:"",active:true,perms:null});
-}save();renderAll();alert("اتستوردت النسخة بنجاح");
+    if(typeof currentUser!=="undefined"&&currentUser&&!db.users.some(u=>u.id===currentUser.id))db.users.push(currentUser);
+    save();renderAll();alert("اتستوردت النسخة بنجاح");
   }).catch(()=>alert("الملف ده مش نسخة صحيحة من فارسلي"));
   input.value="";
 }
-function resetDemo(){if(confirm("إرجاع البيانات التجريبية ومسح الحالية؟")){db=seed();save();renderAll()}}
-function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],counters:{sale:1,purchase:1},transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],users:[]};db.users=defaultUsers();save();renderAll()}}
+function resetDemo(){if(confirm("إرجاع البيانات التجريبية ومسح الحالية؟")){db=seed();if(typeof currentUser!=="undefined"&&currentUser)db.users=[currentUser];save();renderAll()}}
+function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],counters:{sale:1,purchase:1},transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],users:(typeof currentUser!=="undefined"&&currentUser)?[currentUser]:[]};save();renderAll()}}
 
 
 const inMonth=(d,m)=>!m||String(d||"").startsWith(m);
@@ -2991,11 +2944,11 @@ const LOGIN_I18N={
 "من نحن":"About us","خدماتنا":"Our services","الباقات":"Plans","التواصل":"Contact",
 "تسجيل الدخول":"Sign in","فارسلي — موارد بشرية وحسابات":"Faresly — HR & Accounting",
 "منشأتك":"Your company","منشأتك:":"Your company:","منشأتي":"My company","شعار المنشأة":"Company logo",
-"فارسلي أعمال":"Faresly Business","فارسلي أفراد":"Faresly People",
+"أعمال":"Business","أفراد":"People","فارسلي أعمال":"Faresly Business","فارسلي أفراد":"Faresly People",
 "اسم الدخول أو رقم الجوال":"Username or mobile number","رقم جوالك أو اسم دخول الموظف":"Your mobile number or employee username","البريد الإلكتروني":"Email","البريد الإلكتروني أو اسم دخول الموظف":"Email or employee username","البريد الإلكتروني *":"Email *","كلمة السر *":"Password *","الرقم السري *":"Password *","6 حروف أو أرقام على الأقل":"At least 6 characters","إنشاء الحساب وابدأ التجربة":"Create account & start trial",
 "كلمة السر":"Password","تذكّرني":"Remember me","نسيت كلمة المرور؟":"Forgot your password?",
 "دخول":"Log in","جاري الدخول…":"Signing in…","جديد على فارسلي؟":"New to Faresly?","إنشاء حساب جديد":"Create a new account",
-"حسابات تجريبية · كلمة السر 1234":"Demo accounts · Password 1234","المالك":"Owner","موارد بشرية":"HR","محاسب":"Accountant","موظف":"Employee",
+"المالك":"Owner","موارد بشرية":"HR","محاسب":"Accountant","موظف":"Employee",
 "لو حسابك تابع لمنشأة، اطلب من مالك المنشأة أو الموارد البشرية تعيين كلمة سر جديدة من تبويب «المستخدمون والصلاحيات».":"If your account belongs to a company, ask the company owner or HR to set a new password from the “Users & Permissions” tab.",
 "ولو إنت صاحب المنشأة ونسيت كلمة سر إيميلك، سيب بياناتك في «التواصل» فوق وهنساعدك ترجع حسابك.":"If you own the company and forgot your email password, leave your details under “Contact” above and we will help you recover your account.",
 "جرّب فارسلي مجانًا 14 يوم قبل الدفع. سجّل بالإيميل ورقم سري من اختيارك وادخل على طول، من غير كود تحقق يوصل لك.":"Try Faresly free for 14 days before paying. Register with your email and a password you choose and sign in right away — no verification code.",
@@ -3019,16 +2972,16 @@ const LOGIN_I18N={
 "التقارير والطباعة":"Reports & printing","تقارير شهرية وضريبة وكشوف، وطباعة فواتير وسندات A4.":"Monthly and tax reports and statements, with A4 invoice and voucher printing.",
 "دول الخليج ومصر":"Gulf countries & Egypt","عملة وضريبة كل دولة، عربي وإنجليزي.":"Each country's currency and tax, in Arabic and English.",
 "تجربة مجانية 14 يوم قبل الدفع، ودعم ومتابعة وصيانة مستمرة.":"A free 14-day trial before paying, with ongoing support and maintenance.",
-"تجريبية":"Trial","مجاني":"Free","حتى 5 عمال":"Up to 5 employees","كل الأقسام للتجربة":"All sections to try",
+"مجانية":"Free plan","مجاني":"Free","حتى 5 عمال":"Up to 5 employees","كل الأقسام للتجربة":"All sections to try",
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 4.0":"Version 4.0",
+"الدولة":"Country","الإصدار 4.1":"Version 4.1",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
 "الحساب ده حساب موظف، اختار «فارسلي أفراد» فوق":"This is an employee account — choose “Faresly People” above",
-"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended",
+"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
 "اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","شعار فارسلي":"Faresly logo"
 };
@@ -3057,8 +3010,7 @@ function applyLoginLang(){
     if(!el.dataset.arLabel)el.dataset.arLabel=el.getAttribute("aria-label");
     const ar=el.dataset.arLabel;el.setAttribute("aria-label",loginLang==="en"?(LOGIN_I18N[ar]||ar):ar);
   });
-  loginUserLabel.textContent=tLogin(loginMode==="emp"?"البريد الإلكتروني أو اسم دخول الموظف":"البريد الإلكتروني");
-  if(typeof db!=="undefined"&&db.settings)loginCompany.innerHTML=tLogin("منشأتك:")+" <b>"+esc(db.settings.company||tLogin("منشأتي"))+"</b>"+(db.settings.city?" · "+esc(db.settings.city):"");
+  loginUserLabel.textContent=tLogin("البريد الإلكتروني");
   renderLoginCountry();
 }
 function renderLoginCountry(){
@@ -3082,8 +3034,8 @@ function setLoginMode(mode){
   loginMode=mode;
   loginTabOrg.classList.toggle("active",mode==="org");
   loginTabEmp.classList.toggle("active",mode==="emp");
-  loginUserLabel.textContent=tLogin(mode==="emp"?"البريد الإلكتروني أو اسم دخول الموظف":"البريد الإلكتروني");
-  loginUser.placeholder=mode==="emp"?"emp":"name@company.com";
+  loginUserLabel.textContent=tLogin("البريد الإلكتروني");
+  loginUser.placeholder="name@company.com";
   loginError.textContent="";
   loginUser.focus();
 }
@@ -3119,7 +3071,7 @@ function sendSignup(){
  try{
   const name=signupName.value.trim(),email=normDigits(signupEmail.value).trim().toLowerCase(),pass=normDigits(signupPass.value),phone=signupPhone.value.trim(),extra=signupCountry.value.trim();
   if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||pass.length<6){signupFeedback(tLogin("اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل"));return}
-  if((db.users||[]).some(u=>String(u.username).toLowerCase()===email||String(u.email||"").toLowerCase()===email)){signupFeedback(tLogin("الإيميل ده مسجل قبل كده، سجّل دخولك بيه"));return}
+  if(!onlineEnabled()&&(db.users||[]).some(u=>String(u.username).toLowerCase()===email||String(u.email||"").toLowerCase()===email)){signupFeedback(tLogin("الإيميل ده مسجل قبل كده، سجّل دخولك بيه"));return}
   if(onlineEnabled()){
     signupDone.style.color="var(--green)";signupDone.textContent=tLogin("جاري إنشاء حسابك أونلاين…");
     onlineAuth(email,pass,true,{company:name,phone}).then(()=>onlineLoad(name)).then(()=>{
@@ -3201,7 +3153,8 @@ function doLogin(){
   try{
     const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value).trim();
     if(!username||!pin){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
-    if(onlineEnabled()&&username.includes("@")){
+    if(onlineEnabled()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد"));loginUser.focus();return}
+    if(onlineEnabled()){
       loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
       onlineAuth(username,pin,false).then(()=>onlineLoad()).then(()=>{
         loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
@@ -3245,10 +3198,8 @@ function logout(){currentUser=null;onlineSession=null;onlineOrgId=null;sessRemov
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
-  loginCompany.innerHTML=tLogin("منشأتك:")+" <b>"+esc(db.settings.company||tLogin("منشأتي"))+"</b>"+(db.settings.city?" · "+esc(db.settings.city):"");
-  loginCompanyBox.querySelector("img")?.remove();
-  if(db.settings.logo){const im=document.createElement("img");im.src=db.settings.logo;im.alt=tLogin("شعار المنشأة");loginCompanyBox.prepend(im)}
-  const remembered=safeGet("mawaridi_remember_user");
+  let remembered=safeGet("mawaridi_remember_user");
+  if(remembered&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(remembered)){safeRemove("mawaridi_remember_user");remembered=null}
   if(remembered&&!loginUser.value){loginUser.value=remembered;loginRemember.checked=true}
   document.getElementById("loginOverlay").classList.toggle("hidden",!!currentUser);
   if(!currentUser)setTimeout(()=>{(loginUser.value?loginPin:loginUser).focus()},60);
