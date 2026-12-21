@@ -13,7 +13,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build Windows app
         working-directory: desktop-app
-        run: npm run build
+        run: npm run build:win
       - name: Zip Windows app
         run: Compress-Archive -Path desktop-app/dist/Faresly-win32-x64 -DestinationPath Faresly-Windows.zip -Force
       - name: Publish release
