@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-mode="desktop">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -353,6 +353,22 @@ body.employee-view .nav-submenu{display:block}
  .nav-submenu button{width:100%}
  .section-services{margin-top:0}
 }
+
+/* ===== 4.0 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
+html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
+html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
+html[data-mode="desktop"] main{max-width:1560px;padding:30px 40px 48px}
+html[data-mode="desktop"] .topbar{padding:16px 40px 12px}
+html[data-mode="desktop"] .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+html[data-mode="desktop"] .form{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+html[data-mode="desktop"] .service-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+html[data-mode="desktop"] .section-entries{gap:18px}
+html[data-mode="desktop"] table{font-size:15px}
+html[data-mode="desktop"] .card{padding:22px}
+html[data-mode="desktop"] footer{margin:0 40px}
+html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,html[data-mode="desktop"] .app-scrim{display:none!important}
+@media(max-width:1100px){html[data-mode="desktop"] .shell{grid-template-columns:270px minmax(0,1fr)}html[data-mode="desktop"] main{padding:24px 24px 40px}}
+
 </style>
 </head>
 <body data-page="home">
@@ -417,7 +433,7 @@ body.employee-view .nav-submenu{display:block}
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 3.9 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 4.0 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -1186,7 +1202,7 @@ body.employee-view .nav-submenu{display:block}
     <div class="card"><h2>📋 مصفوفة الأدوار</h2><div id="roleMatrix" style="overflow-x:auto"></div></div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 3.9 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.0 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1320,7 +1336,7 @@ body.employee-view .nav-submenu{display:block}
         </div>
         <p style="margin-top:12px">السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.</p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 3.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 4.0</div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
 <script>
@@ -1341,7 +1357,7 @@ const KEY="mawaridi_hr_v1";
    املأ القيمتين من مشروع Supabase الخاص بفارسلي: Project URL والمفتاح
    publishable/anon العام فقط. لا تضع service_role هنا أبدًا.
    لو فاضيين يشتغل الوضع التجريبي المحلي احتياطيًا. */
-const FARESLY_ONLINE={supabaseUrl:"",supabaseAnonKey:""};
+const FARESLY_ONLINE={supabaseUrl:"https://vcswqmgjltoupnbzwrtp.supabase.co",supabaseAnonKey:"sb_publishable_7OYBl_8bvAe30RRdbAzCgA_l1ykPq4O"};
 let onlineSession=null,onlineOrgId=null,onlineSaveTimer=null,onlineSaving=false;
 const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAnonKey);
 async function sbFetch(path,opts={}){
@@ -2943,7 +2959,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 3.9":"Version 3.9",
+"الدولة":"Country","الإصدار 4.0":"Version 4.0",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
