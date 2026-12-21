@@ -1011,6 +1011,11 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{inset-inline-end:auto
 /* 9.0: شريط تمرير واحد بس في الداخلي — العمود الجانبي يتمرر بالعجلة من غير شريط ظاهر جنب شريط الصفحة */
 .sidebar{scrollbar-width:none;-ms-overflow-style:none}
 .sidebar::-webkit-scrollbar{width:0;height:0;display:none}
+/* 9.1: الباقات شهري وسنوي بخصم شهرين — السنوي ظاهر تحت الشهري في الغلاف وبطاقات الباقات */
+.cover-pricing .cp-plan small{line-height:1.35}
+.cover-pricing .cp-plan .cp-year{color:#7c3aed;font-weight:900;font-size:11.5px;white-space:nowrap}
+.price-card .yearly{display:block;color:#7c3aed;font-weight:900;font-size:13px;line-height:1.5}
+.price-card .save{display:block;color:#15803d;font-weight:800;font-size:11.5px;line-height:1.5}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -1087,8 +1092,8 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
     </nav>
     <div class="side-foot">
-      مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–299 ريال/شهر</b>.<br>
-      الإصدار 9.0 — للمنشآت فقط
+      مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–299 ريال/شهر</b> أو <b>990–2990 ريال/سنة</b> بخصم شهرين.<br>
+      الإصدار 9.1 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1885,7 +1890,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.0 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.1 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1923,11 +1928,11 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <span class="cp-head"><span>💰 الاشتراكات والأسعار</span><span class="cp-trial">🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة</span></span>
       <span class="cp-plans">
         <span class="cp-plan"><b>مجانية</b><strong>0 ريال</strong><small>حتى 5 عمال</small></span>
-        <span class="cp-plan"><b>الأساسية</b><strong>99 ريال/شهر</strong><small>حتى 25 عاملًا</small></span>
-        <span class="cp-plan"><b>المتوسطة ⭐</b><strong>179 ريال/شهر</strong><small>حتى 50 عاملًا</small></span>
-        <span class="cp-plan"><b>الشاملة</b><strong>299 ريال/شهر</strong><small>حتى 100 عامل</small></span>
+        <span class="cp-plan"><b>الأساسية</b><strong>99 ريال/شهر</strong><small class="cp-year">أو 990 ريال/سنة</small><small>حتى 25 عاملًا</small></span>
+        <span class="cp-plan"><b>المتوسطة ⭐</b><strong>179 ريال/شهر</strong><small class="cp-year">أو 1790 ريال/سنة</small><small>حتى 50 عاملًا</small></span>
+        <span class="cp-plan"><b>الشاملة</b><strong>299 ريال/شهر</strong><small class="cp-year">أو 2990 ريال/سنة</small><small>حتى 100 عامل</small></span>
       </span>
-      <span class="cp-foot">اضغط لعرض الباقات والمقارنة كاملة</span>
+      <span class="cp-foot">السنوي بخصم شهرين: تدفع 10 شهور وتاخد 12 شهر · اضغط لعرض الباقات والمقارنة كاملة</span>
     </button>
   </div>
   <div class="login-shell" id="loginShell">
@@ -2010,7 +2015,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
           <li>طباعة وتصدير Excel وPDF ونسخ احتياطي</li>
           <li>دعم واتساب ومتابعة أثناء التجربة</li></ul>
           <h3 style="margin-top:20px">بعد التجربة</h3>
-          <p>مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال. بياناتك محفوظة زي ما هي لو اشتركت، والدفع بعد التجربة بس.</p>
+          <p>مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر أو 990 ريال/سنة بخصم شهرين حسب عدد العمال. بياناتك محفوظة زي ما هي لو اشتركت، والدفع بعد التجربة بس.</p>
           <ol class="steps"><li>اكتب اسم المنشأة والإيميل والجوال والرقم السري</li><li>اضغط حفظ وادخل على طول</li><li>كمّل بيانات منشأتك وضيف عمالك وحساباتك</li></ol></div>
         </div>
       </div>
@@ -2057,7 +2062,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <div class="svc"><b>🎯 بساطة حقيقية</b><span>أقسام واضحة بأسماء مفهومة، من غير مصطلحات معقدة ولا خطوات زيادة.</span><ul><li>إدارة موظفين وحسابات ببطاقتين كبار في الرئيسية</li><li>قوائم مرتبة توصّلك لأي خدمة بسرعة</li></ul></div>
         <div class="svc"><b>🔐 بياناتك أمانة</b><span>حساب لكل منشأة وصلاحيات لكل مستخدم.</span><ul><li>دخول بالإيميل ورقم سري من اختيارك، من غير أكواد مزعجة</li><li>نسخ احتياطي تلقائي وتصدير كامل لبياناتك في أي وقت</li></ul></div>
         <div class="svc"><b>💬 دعم ومتابعة</b><span>مش بنبيع ونختفي، المتابعة والصيانة جزء من الخدمة.</span><ul><li>دعم واتساب ورد على الاستفسارات</li><li>تحديثات وتحسينات مستمرة على النظام</li></ul></div>
-        <div class="svc"><b>💰 سعر واضح</b><span>تجربة قبل الدفع وسعر معلن من غير مفاجآت.</span><ul><li>تجربة مجانية 14 يوم بكل الأقسام</li><li>مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر</li></ul></div>
+        <div class="svc"><b>💰 سعر واضح</b><span>تجربة قبل الدفع وسعر معلن من غير مفاجآت.</span><ul><li>تجربة مجانية 14 يوم بكل الأقسام</li><li>مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر أو 990 ريال/سنة بخصم شهرين</li></ul></div>
         </div></div>
         <div class="cta-row"><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button>
         <button type="button" class="btn login-btn" onclick="openLoginPage('services')">شوف خدماتنا</button>
@@ -2103,7 +2108,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         </div></div>
 
         <div class="page-sec"><h3>🎁 التجربة والباقات</h3>
-        <p>جرّب كل الأقسام مجانًا 14 يوم قبل أي دفع، والدفع بعد التجربة. مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال، ولكل دولة عملتها وسعرها.</p>
+        <p>جرّب كل الأقسام مجانًا 14 يوم قبل أي دفع، والدفع بعد التجربة. مجاني حتى 5 عمال، وبعدها اشتراك شهري من 99 ريال/شهر أو سنوي من 990 ريال/سنة بخصم شهرين حسب عدد العمال، ولكل دولة عملتها وسعرها.</p>
         <div class="cta-row"><button type="button" class="btn login-btn" onclick="openLoginPage('pricing')">شوف الباقات والأسعار</button>
         <button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button>
         <a class="btn wa-btn" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A.%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%3A%20%0A%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%3A%20%0A%D8%A7%D9%84%D9%84%D9%8A%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%3A%20" target="_blank" rel="noopener">💬 كلّمنا واتساب</a></div></div>
@@ -2111,23 +2116,25 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
  <div class="login-page hidden" id="loginPagePricing">
         <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
         <h2>الاشتراكات والأسعار</h2>
-        <p><b>تجربة مجانية 14 يوم</b> بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:</p>
+        <p><b>تجربة مجانية 14 يوم</b> بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة — اشتراك <b>شهري</b> أو <b>سنوي بخصم شهرين</b> (تدفع 10 شهور وتاخد 12 شهر):</p>
         <div class="price-grid">
           <div class="price-card"><b>مجانية</b><div class="amount">0 ريال</div><span>حتى 5 عمال<br>موارد بشرية وحسابات<br>تقارير وطباعة</span></div>
-          <div class="price-card"><b>الأساسية</b><div class="amount">99 ريال</div><span>شهريًا<br>حتى 25 عاملًا<br>كل الأقسام + فواتير وضريبة<br>دعم واتساب</span></div>
-          <div class="price-card"><b>المتوسطة ⭐</b><div class="amount">179 ريال</div><span>شهريًا<br>حتى 50 عاملًا<br>كل الأقسام + مخزون وقيود<br>دعم واتساب</span></div>
-          <div class="price-card"><b>الشاملة</b><div class="amount">299 ريال</div><span>شهريًا<br>حتى 100 عامل<br>كل الأقسام + مخزون وقيود<br>دعم ومتابعة أولوية</span></div>
+          <div class="price-card"><b>الأساسية</b><div class="amount">99 ريال</div><span>شهريًا<span class="yearly">أو 990 ريال سنويًا</span><span class="save">خصم شهرين — وفّر 198 ريال</span>حتى 25 عاملًا<br>كل الأقسام + فواتير وضريبة<br>دعم واتساب</span></div>
+          <div class="price-card"><b>المتوسطة ⭐</b><div class="amount">179 ريال</div><span>شهريًا<span class="yearly">أو 1790 ريال سنويًا</span><span class="save">خصم شهرين — وفّر 358 ريال</span>حتى 50 عاملًا<br>كل الأقسام + مخزون وقيود<br>دعم واتساب</span></div>
+          <div class="price-card"><b>الشاملة</b><div class="amount">299 ريال</div><span>شهريًا<span class="yearly">أو 2990 ريال سنويًا</span><span class="save">خصم شهرين — وفّر 598 ريال</span>حتى 100 عامل<br>كل الأقسام + مخزون وقيود<br>دعم ومتابعة أولوية</span></div>
         </div>
         <table class="price-table"><tr><th>المقارنة</th><th>مجانية</th><th>الأساسية</th><th>المتوسطة</th><th>الشاملة</th></tr>
         <tr><td>العمال</td><td>حتى 5</td><td>حتى 25</td><td>حتى 50</td><td>حتى 100</td></tr>
+        <tr><td>الاشتراك الشهري</td><td>0 ريال</td><td>99 ريال</td><td>179 ريال</td><td>299 ريال</td></tr>
+        <tr><td>الاشتراك السنوي (خصم شهرين)</td><td>0 ريال</td><td>990 ريال</td><td>1790 ريال</td><td>2990 ريال</td></tr>
         <tr><td>موارد بشرية ورواتب وإجازات</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><td>حسابات وفواتير وضريبة وتقارير</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><td>مخزون وقيود يومية وكشف حساب</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><td>دعم واتساب</td><td>—</td><td>✓</td><td>✓</td><td>أولوية</td></tr></table>
-        <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
+        <p style="margin-top:12px">السنوي يعني تدفع 10 شهور بس وتاخد 12 شهر — توفير 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 9.0</div>
+      <div class="login-foot" style="width:100%">الإصدار 9.1</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3974,7 +3981,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 9.0":"Version 9.0",
+"الدولة":"Country","الإصدار 9.1":"Version 9.1",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -4019,7 +4026,7 @@ const LOGIN_I18N={
 "إقرار ضريبي أربعة أرباع مربوط ببياناتك تلقائيًا":"Four-quarter tax return linked automatically to your data",
 "طباعة وتصدير Excel وPDF ونسخ احتياطي":"Printing, Excel and PDF export, and backup",
 "دعم واتساب ومتابعة أثناء التجربة":"WhatsApp support and follow-up during the trial",
-"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال. بياناتك محفوظة زي ما هي لو اشتركت، والدفع بعد التجربة بس.":"Free for up to 5 employees, then from SAR 99/month depending on employee count. Your data stays as it is if you subscribe, and you only pay after the trial.",
+"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر أو 990 ريال/سنة بخصم شهرين حسب عدد العمال. بياناتك محفوظة زي ما هي لو اشتركت، والدفع بعد التجربة بس.":"Free for up to 5 employees, then from SAR 99/month or SAR 990/year with two months free, depending on employee count. Your data stays as it is if you subscribe, and you only pay after the trial.",
 "اكتب اسم المنشأة والإيميل والجوال والرقم السري":"Enter the establishment name, email, mobile and password",
 "اضغط حفظ وادخل على طول":"Tap Save and go straight in",
 "كمّل بيانات منشأتك وضيف عمالك وحساباتك":"Complete your establishment details and add your employees and accounts",
@@ -4052,7 +4059,7 @@ const LOGIN_I18N={
 "💰 سعر واضح":"💰 Clear pricing",
 "تجربة قبل الدفع وسعر معلن من غير مفاجآت.":"Try before you pay, with a published price and no surprises.",
 "تجربة مجانية 14 يوم بكل الأقسام":"Free 14-day trial with all sections",
-"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر":"Free for up to 5 employees, then from SAR 99/month",
+"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر أو 990 ريال/سنة بخصم شهرين":"Free for up to 5 employees, then from SAR 99/month or SAR 990/year with two months free",
 "فارسلي نظام واحد للمنشأة: إدارة الموظفين والحسابات مع بعض، من ملف العامل ووثائقه وراتبه، لحد الفواتير والمصروفات والإقرار الضريبي والتقارير. كل قسم تحت مشروح بيعمل إيه بالظبط.":"Faresly is one system for your establishment: employee management and accounting together, from the employee file, documents and salary to invoices, expenses, tax return and reports. Each section below explains exactly what it does.",
 "كل بيانات عمالك ووثائقهم ورواتبهم وإجازاتهم في مكان واحد، بتنبيهات قبل ما أي وثيقة تنتهي.":"All your employees' data, documents, salaries and leave in one place, with alerts before any document expires.",
 "👥 العمال":"👥 Employees",
@@ -4179,9 +4186,9 @@ const LOGIN_I18N={
 "دعم واتساب من داخل النظام":"WhatsApp support from inside the system",
 "متابعة وصيانة وتحديثات مستمرة":"Continuous follow-up, maintenance and updates",
 "تنبيهات قبل انتهاء التجربة والوثائق":"Alerts before trial and document expiry",
-"جرّب كل الأقسام مجانًا 14 يوم قبل أي دفع، والدفع بعد التجربة. مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال، ولكل دولة عملتها وسعرها.":"Try all sections free for 14 days before any payment, and pay after the trial. Free for up to 5 employees, then from SAR 99/month depending on employee count, with each country having its own currency and price.",
+"جرّب كل الأقسام مجانًا 14 يوم قبل أي دفع، والدفع بعد التجربة. مجاني حتى 5 عمال، وبعدها اشتراك شهري من 99 ريال/شهر أو سنوي من 990 ريال/سنة بخصم شهرين حسب عدد العمال، ولكل دولة عملتها وسعرها.":"Try all sections free for 14 days before any payment, and pay after the trial. Free for up to 5 employees, then a monthly plan from SAR 99/month or a yearly plan from SAR 990/year with two months free, depending on employee count, with each country having its own currency and price.",
 "تجربة مجانية 14 يوم":"Free 14-day trial",
-"بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:":"With all sections before any payment, then choose the right plan:",
+"بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة — اشتراك":"With all sections before any payment, then choose the right plan — a","شهري":"monthly","أو":"or","سنوي بخصم شهرين":"yearly plan with two months free","(تدفع 10 شهور وتاخد 12 شهر):":"(pay for 10 months, get 12):",
 "كل الأقسام + فواتير وضريبة":"All sections + invoices and tax",
 "كل الأقسام + مخزون وقيود":"All sections + inventory and journals",
 "دعم ومتابعة أولوية":"Priority support and follow-up",
@@ -4194,11 +4201,17 @@ const LOGIN_I18N={
 "حسابات وفواتير وضريبة وتقارير":"Accounting, invoices, tax and reports",
 "مخزون وقيود يومية وكشف حساب":"Inventory, journal entries and account statements",
 "أولوية":"Priority",
-"الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.":"Prices are for Saudi Arabia, and each country has its own currency and price. More than 100 employees? Message us on WhatsApp and we will arrange a suitable price.",
+"السنوي يعني تدفع 10 شهور بس وتاخد 12 شهر — توفير 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.":"Yearly means you pay for 10 months and get 12 — saving SAR 198, 358 or 598 depending on the plan. Prices are for Saudi Arabia, and each country has its own currency and price. More than 100 employees? Message us on WhatsApp and we will arrange a suitable price.",
 "اللغة / Language":"Language",
 "تواصل واتساب":"Contact on WhatsApp",
 "خدمات فارسلي السريعة":"Faresly quick services",
-"شعار فارسلي — الحصان":"Faresly logo — the horse"
+"شعار فارسلي — الحصان":"Faresly logo — the horse",
+"أو 990 ريال/سنة":"or SAR 990/year","أو 1790 ريال/سنة":"or SAR 1790/year","أو 2990 ريال/سنة":"or SAR 2990/year",
+"السنوي بخصم شهرين: تدفع 10 شهور وتاخد 12 شهر · اضغط لعرض الباقات والمقارنة كاملة":"Yearly with two months free: pay for 10 months, get 12 · Tap to see all plans and the full comparison",
+"أو 990 ريال سنويًا":"or SAR 990/year","أو 1790 ريال سنويًا":"or SAR 1790/year","أو 2990 ريال سنويًا":"or SAR 2990/year",
+"خصم شهرين — وفّر 198 ريال":"Two months free — save SAR 198","خصم شهرين — وفّر 358 ريال":"Two months free — save SAR 358","خصم شهرين — وفّر 598 ريال":"Two months free — save SAR 598",
+"الاشتراك الشهري":"Monthly plan","الاشتراك السنوي (خصم شهرين)":"Yearly plan (two months free)",
+"990 ريال":"SAR 990","1790 ريال":"SAR 1790","2990 ريال":"SAR 2990"
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
