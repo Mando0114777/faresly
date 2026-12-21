@@ -742,6 +742,15 @@ main section .grid .card{border-top-color:#c9a85c}
 .logout-btn:hover{background:linear-gradient(180deg,#c62828,#9e1616)}
 .logout-btn:focus-visible{outline:3px solid rgba(211,47,47,.45);outline-offset:2px}
 @media(max-width:640px){.topbar-actions{gap:8px}.topbar .date{display:none}.logout-btn{padding:8px 16px}}
+/* ===== زر سهم الرجوع في كل الصفحات الداخلية ===== */
+.topbar-title{display:flex;align-items:center;gap:14px;min-width:0}
+.back-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#5b21b6,#3b0764);color:#fff;border:1.5px solid #d9b45b;border-radius:999px;padding:8px 16px 8px 14px;font-family:var(--sans);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(59,7,100,.28)}
+.back-btn .back-arrow{font-size:20px;line-height:1;font-weight:900}
+.back-btn:hover:not(:disabled){background:linear-gradient(180deg,#6d28d9,#4c1d95)}
+.back-btn:focus-visible{outline:3px solid rgba(124,58,237,.45);outline-offset:2px}
+.back-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-width:640px){.back-btn{padding:7px 12px;font-size:14px}.topbar-title{gap:9px}}
+@media print{.back-btn{display:none!important}}
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -846,12 +855,12 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 6.1 — للمنشآت فقط
+      الإصدار 6.2 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
     <div class="topbar">
-      <div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div>
+      <div class="topbar-title"><button type="button" class="back-btn noprint" id="backBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="back-arrow" aria-hidden="true">→</span>رجوع</button><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
       <div class="topbar-actions"><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
     </div>
 <main>
@@ -1636,7 +1645,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.1 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 6.2 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -1874,7 +1883,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 6.1</div>
+      <div class="login-foot" style="width:100%">الإصدار 6.2</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2166,7 +2175,13 @@ db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active==
 save();
 let editingEmp=null;
 
+let navHistory=[],navGoingBack=false;
+function syncBackBtn(){const btn=document.getElementById("backBtn");if(btn)btn.disabled=!navHistory.length}
+function goBack(){const prev=navHistory.pop();syncBackBtn();if(!prev)return;navGoingBack=true;try{goTab(prev)}finally{navGoingBack=false;syncBackBtn()}}
 document.querySelectorAll("#tabs button[data-tab]").forEach(b=>b.onclick=()=>{if(!canSee(b.dataset.tab)){alert("القسم ده مش ضمن صلاحياتك");return}
+  const curTab=document.querySelector("#tabs button.active")?.dataset.tab;
+  if(!navGoingBack&&curTab&&curTab!==b.dataset.tab){navHistory.push(curTab);if(navHistory.length>50)navHistory.shift()}
+  document.body.dataset.page=b.dataset.tab;
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");
   ALL_TABS.forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
@@ -2174,7 +2189,7 @@ document.querySelectorAll("#tabs button[data-tab]").forEach(b=>b.onclick=()=>{if
   const pg=document.getElementById("pageGroup");if(pg)pg.textContent="فارسلي · "+(TAB_GROUPS[b.dataset.tab]||"");
   if(b.dataset.group)openNavGroup(b.dataset.group);
   window.scrollTo({top:0});
-  renderAll();
+  renderAll();syncBackBtn();
 });
 function goTab(t){const alias={income:"sales",invoices:"sales"};t=alias[t]||t;document.querySelector(`#tabs button[data-tab="${t}"]`)?.click()}
 function openNavGroup(g){
@@ -3715,7 +3730,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 6.1":"Version 6.1",
+"الدولة":"Country","الإصدار 6.2":"Version 6.2",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3958,7 +3973,7 @@ function doLogin(){
     loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
   }
 }
-function logout(){currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
+function logout(){navHistory=[];syncBackBtn();currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
