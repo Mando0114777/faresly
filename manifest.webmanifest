@@ -1,0 +1,12 @@
+{
+  "name": "فارسلي — موارد بشرية وحسابات",
+  "short_name": "فارسلي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "faresly-app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#083f33",
+  "icons": [{"src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
