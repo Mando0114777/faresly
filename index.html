@@ -1283,9 +1283,8 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <form id="signupForm" novalidate onsubmit="event.preventDefault();sendSignup()">
           <div class="field"><label for="signupName">اسم المنشأة *</label><input id="signupName" placeholder="شركة / مؤسسة ..." autocomplete="organization"></div>
           <div class="field"><label for="signupEmail">البريد الإلكتروني *</label><input id="signupEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
+          <div class="field"><label for="signupPhone">رقم الجوال *</label><input id="signupPhone" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left" inputmode="tel" autocomplete="tel"></div>
           <div class="field"><label for="signupPass">الرقم السري *</label><input id="signupPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-          <div class="field"><label for="signupPhone">رقم الجوال</label><input id="signupPhone" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left" inputmode="tel" autocomplete="tel"></div>
-          <div class="field"><label for="signupCountry">الدولة وعدد العمال</label><input id="signupCountry" placeholder="السعودية — 12 عامل"></div>
           <button class="btn login-btn" id="signupBtn" type="button">إنشاء الحساب وابدأ التجربة</button>
           <p id="signupDone" role="status"></p>
         </form>
@@ -2953,7 +2952,7 @@ const LOGIN_I18N={
 "ولو إنت صاحب المنشأة ونسيت كلمة سر إيميلك، سيب بياناتك في «التواصل» فوق وهنساعدك ترجع حسابك.":"If you own the company and forgot your email password, leave your details under “Contact” above and we will help you recover your account.",
 "جرّب فارسلي مجانًا 14 يوم قبل الدفع. سجّل بالإيميل ورقم سري من اختيارك وادخل على طول، من غير كود تحقق يوصل لك.":"Try Faresly free for 14 days before paying. Register with your email and a password you choose and sign in right away — no verification code.",
 "اسم المنشأة *":"Company name *","شركة / مؤسسة ...":"Company / establishment ...","رقم الجوال *":"Mobile number *",
-"الدولة وعدد العمال":"Country and number of employees","السعودية — 12 عامل":"Saudi Arabia — 12 employees","ابدأ التجربة المجانية":"Start the free trial",
+"ابدأ التجربة المجانية":"Start the free trial",
 "→ رجوع لتسجيل الدخول":"← Back to sign in",
 "عايز تجرّب فارسلي لمنشأتك أو تستفسر عن الاشتراك؟ سيب بياناتك وهنرجع لك.":"Want to try Faresly for your company or ask about subscribing? Leave your details and we will get back to you.",
 "الاسم":"Name","اسمك أو اسم المنشأة":"Your name or company name","رقم الجوال":"Mobile number",
@@ -2981,7 +2980,7 @@ const LOGIN_I18N={
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
 "الحساب ده حساب موظف، اختار «فارسلي أفراد» فوق":"This is an employee account — choose “Faresly People” above",
-"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
+"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
 "اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","شعار فارسلي":"Faresly logo"
 };
@@ -3069,8 +3068,8 @@ function closeLoginPage(){
 }
 function sendSignup(){
  try{
-  const name=signupName.value.trim(),email=normDigits(signupEmail.value).trim().toLowerCase(),pass=normDigits(signupPass.value),phone=signupPhone.value.trim(),extra=signupCountry.value.trim();
-  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||pass.length<6){signupFeedback(tLogin("اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل"));return}
+  const name=signupName.value.trim(),email=normDigits(signupEmail.value).trim().toLowerCase(),pass=normDigits(signupPass.value),phone=normDigits(signupPhone.value).trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||phone.replace(/[^0-9]/g,"").length<9||pass.length<6){signupFeedback(tLogin("اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل"));return}
   if(!onlineEnabled()&&(db.users||[]).some(u=>String(u.username).toLowerCase()===email||String(u.email||"").toLowerCase()===email)){signupFeedback(tLogin("الإيميل ده مسجل قبل كده، سجّل دخولك بيه"));return}
   if(onlineEnabled()){
     signupDone.style.color="var(--green)";signupDone.textContent=tLogin("جاري إنشاء حسابك أونلاين…");
@@ -3087,7 +3086,7 @@ function sendSignup(){
   db.users.push(user);
   db.settings.company=name;db.settings.email=email;if(phone)db.settings.mobile=phone;
   save();
-  try{const all=JSON.parse(safeGet("mawaridi_contact_requests")||"[]");all.push({id:uid(),type:"signup",name,email,phone,msg:extra,at:new Date().toISOString()});safeSet("mawaridi_contact_requests",JSON.stringify(all))}catch(e){}
+  try{const all=JSON.parse(safeGet("mawaridi_contact_requests")||"[]");all.push({id:uid(),type:"signup",name,email,phone,msg:"",at:new Date().toISOString()});safeSet("mawaridi_contact_requests",JSON.stringify(all))}catch(e){}
   signupDone.style.color="var(--green)";
   signupDone.textContent=loginLang==="en"?("Welcome to Faresly, "+name+". Your account is ready — signing you in…"):("أهلًا بيك في فارسلي يا "+name+"، حسابك جاهز وبندخّلك دلوقتي…");
   signupPass.value="";
