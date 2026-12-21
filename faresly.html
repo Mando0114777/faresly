@@ -1044,6 +1044,18 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;pad
 .report-export{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
 .report-export .btn{flex:0 1 auto}
 @media print{.report-export{display:none!important}}
+/* 10.4: مؤشرات الرئيسية في العمود الجانبي مكان التكرار، ومش في نص الصفحة */
+.side-stats-wrap{margin-top:20px;border-top:1px solid rgba(217,180,91,.35);padding-top:14px}
+.side-stats-title{font-family:var(--serif);font-size:17px;font-weight:700;color:#f3d98b;margin-bottom:10px}
+#stats.side-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#stats.side-stats .card{background:rgba(255,253,248,.08);border:1px solid rgba(217,180,91,.35);border-top:3px solid var(--gold2);border-radius:12px;padding:12px 8px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:none;color:#fff}
+#stats.side-stats .stat{font-size:23px;line-height:1.25;color:#fff;text-align:center;overflow-wrap:anywhere}
+#stats.side-stats .stat.red{color:#fca5a5}
+#stats.side-stats .stat.orange{color:#fdba74}
+#stats.side-stats .stat.green{color:#86efac}
+#stats.side-stats .label{font-size:12px;line-height:1.55;color:#e9e1cf;text-align:center}
+@media(max-width:860px){.side-stats-wrap{margin-top:12px}#stats.side-stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){#stats.side-stats{grid-template-columns:1fr 1fr}}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -1097,9 +1109,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <button data-tab="trials" data-group="org"><span class="no">04</span><span class="ic">🎁</span> عملاء التجربة</button>
       </div>
     </nav>
-    <div class="side-foot">
-      مجاني حتى <b>5 عمال</b>، وبعدها اشتراك سنوي <b>990–2990 ريال/سنة</b> بخصم شهرين (الشهر 99–299 ريال).<br>
-      الإصدار 10.3 — للمنشآت فقط
+    <div class="side-stats-wrap" id="sideStatsWrap">
+      <div class="side-stats-title">📊 مؤشرات المنشأة</div>
+      <div class="side-stats" id="stats"></div>
     </div>
   </aside>
   <div class="content">
@@ -1140,7 +1152,6 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <button onclick="goTab('vat')"><span class="ic">🧾</span> الإقرار الضريبي</button>
       </div>
     </div>
-    <div class="grid" id="stats"></div>
     <div id="trialAlert"></div>
     <div class="trial-banner noprint"><div><b id="trialTitle">🎁 تجربة مجانية 14 يوم</b><br><span id="trialText">جرّب كل الأقسام الأول، والدفع بعد التجربة.</span></div><button class="btn alt" onclick="whatsappSupport()">💬 دعم واتساب</button></div>
     <div id="homeLeaveRequests"></div>
@@ -1946,7 +1957,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.3 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.5 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2221,7 +2232,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 10.3</div>
+      <div class="login-foot" style="width:100%">الإصدار 10.5</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2733,6 +2744,7 @@ function renderHome(){
     (canSee("expenses")||canSee("reports"))?`<div class="card"><div class="stat red">${money(_mt.expense)}</div><div class="label">مصروفات الشهر</div></div>`:"",
     canSee("reports")?`<div class="card"><div class="stat">${money(_mt.profit)}</div><div class="label">صافي ربح الشهر</div></div>`:""
   ].join("");
+  const _sw=document.getElementById("sideStatsWrap");if(_sw)_sw.style.display=document.getElementById("stats").innerHTML.trim()?"":"none";
   const _ac=document.getElementById("homeAlertsCard");if(_ac)_ac.style.display=(canSee("docs")||canSee("employees"))?"":"none";
   const _ic=document.getElementById("homeInsightsCard");if(_ic)_ic.style.display=(canSee("employees")&&canSee("reports"))?"":"none";
   const pendingLeaves=db.leaves.filter(l=>l.status==="pending");
@@ -4526,7 +4538,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 10.3":"Version 10.3",
+"الدولة":"Country","الإصدار 10.5":"Version 10.5",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
