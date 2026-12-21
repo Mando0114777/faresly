@@ -417,7 +417,7 @@ body.employee-view .nav-submenu{display:block}
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 3.8 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 3.9 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -676,7 +676,7 @@ body.employee-view .nav-submenu{display:block}
       <div class="form">
         <label class="muted">التاريخ<input type="date" id="siDate"></label>
         <label class="muted">تاريخ الاستحقاق<input type="date" id="siDue"></label>
-        <input id="siNumber" placeholder="رقم الفاتورة">
+        <label class="muted">رقم الفاتورة (تلقائي)<input id="siNumber" readonly title="رقم متسلسل تلقائي لا يتكرر"></label>
         <input id="siParty" placeholder="العميل *" list="partyList"><datalist id="partyList"></datalist>
         <input id="siCategory" placeholder="البند / الوصف (مبيعات، خدمات...)">
         <input id="siAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('sales')">
@@ -722,7 +722,7 @@ body.employee-view .nav-submenu{display:block}
       <div class="form">
         <label class="muted">التاريخ<input type="date" id="piDate"></label>
         <label class="muted">تاريخ الاستحقاق<input type="date" id="piDue"></label>
-        <input id="piNumber" placeholder="رقم الفاتورة">
+        <label class="muted">رقم الفاتورة (تلقائي)<input id="piNumber" readonly title="رقم متسلسل تلقائي لا يتكرر"></label>
         <input id="piParty" placeholder="المورد *" list="partyList">
         <input id="piCategory" placeholder="البند / الوصف (مشتريات، مواد، بضاعة...)">
         <input id="piAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('purchases')">
@@ -1186,7 +1186,7 @@ body.employee-view .nav-submenu{display:block}
     <div class="card"><h2>📋 مصفوفة الأدوار</h2><div id="roleMatrix" style="overflow-x:auto"></div></div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 3.8 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 3.9 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1320,7 +1320,7 @@ body.employee-view .nav-submenu{display:block}
         </div>
         <p style="margin-top:12px">السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.</p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 3.8</div>
+      <div class="login-foot" style="width:100%">الإصدار 3.9</div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
 <script>
@@ -1452,9 +1452,10 @@ function seed(){
       {id:uid(),type:"expense",date:iso(today()),category:"إيجار مقر",party:"",amount:3500,method:"تحويل بنكي",notes:""},
       {id:uid(),type:"expense",date:iso(today()),category:"كهرباء ومياه",party:"",amount:650,method:"نقدي",notes:""}
     ],
+    counters:{sale:2,purchase:2},
     invoices:[
-      {id:uid(),type:"sale",date:iso(today()),due:addDays(15),number:"INV-001",party:"عميل تجريبي",category:"خدمات",amount:10000,taxable:true,paid:false},
-      {id:uid(),type:"purchase",date:iso(today()),due:addDays(10),number:"PUR-001",party:"مورد تجريبي",category:"مشتريات",amount:4000,taxable:true,paid:true}
+      {id:uid(),type:"sale",date:iso(today()),due:addDays(15),seq:1,number:"1",party:"عميل تجريبي",category:"خدمات",amount:10000,taxable:true,paid:false},
+      {id:uid(),type:"purchase",date:iso(today()),due:addDays(10),seq:1,number:"1",party:"مورد تجريبي",category:"مشتريات",amount:4000,taxable:true,paid:true}
     ],
     suppliers:[{id:uid(),name:"مورد تجريبي",contact:"مسؤول المبيعات",phone:"05xxxxxxxx",email:"",taxNumber:"3xxxxxxxxxxxxxx",cr:"1010xxxxxx",iban:"SAxxxxxxxxxxxxxxxxxxxxxx",opening:0,address:"",notes:"الدفع عند الاستلام"}],
     customers:[{id:uid(),name:"عميل تجريبي",contact:"مسؤول المشتريات",phone:"05xxxxxxxx",email:"",taxNumber:"3xxxxxxxxxxxxxx",cr:"1010xxxxxx",opening:0,creditLimit:20000,address:"",notes:"الدفع خلال 15 يوم"}],
@@ -1474,6 +1475,25 @@ function seed(){
 let db;
 try{db=JSON.parse(safeGet(KEY))||seed()}catch(e){db=seed()}
 /* تطبيع شكل البيانات: أي نسخة قديمة أو ناقصة أو تالفة تتظبط بدل ما توقّف التحميل */
+
+/* ترقيم فواتير تلقائي متسلسل: عدّاد محفوظ مستقل للمبيعات والمشتريات، لا يرجع للخلف مع الحذف فلا يتكرر رقم */
+function invoiceSeqOf(i){const n=Number(i&&i.seq);if(Number.isInteger(n)&&n>0)return n;const m=String((i&&i.number)||"").match(/(\d+)\s*$/);return m?parseInt(m[1],10):0}
+function ensureInvoiceCounters(){
+  if(!db.counters||typeof db.counters!=="object"||Array.isArray(db.counters))db.counters={};
+  ["sale","purchase"].forEach(type=>{
+    let next=Math.max(1,Math.floor(Number(db.counters[type])||1));
+    const seen=new Set();
+    (db.invoices||[]).filter(i=>i.type===type).forEach(i=>{
+      let seq=invoiceSeqOf(i);
+      if(!seq||seen.has(seq)){seq=Math.max(next,...seen,0)+ (seen.size||next>1?0:0); if(seen.has(seq)||seq<next)seq=Math.max(next,...seen)+1; i.seq=seq; i.number=String(seq)}
+      else{i.seq=seq; i.number=String(seq)}
+      seen.add(seq); next=Math.max(next,seq+1);
+    });
+    db.counters[type]=next;
+  });
+}
+function nextInvoiceNumber(type){ensureInvoiceCounters();return db.counters[type]}
+function claimInvoiceNumber(type){ensureInvoiceCounters();return db.counters[type]++}
 function normalizeDb(){
   if(!db||typeof db!=="object"||Array.isArray(db))db=seed();
   if(!db.settings||typeof db.settings!=="object"||Array.isArray(db.settings))db.settings={};
@@ -1488,6 +1508,7 @@ function normalizeDb(){
   db.users=db.users.filter(u=>u&&typeof u==="object"&&u.username);
   db.users.forEach(u=>{if(!u.id)u.id=uid();if(!u.name)u.name=String(u.username);if(!u.role)u.role="viewer";if(String(u.username).toLowerCase()==="emp"){u.role="employee"}if(u.role==="employee")u.perms=["portal"];if(Array.isArray(u.perms)){const mp={income:["sales"],invoices:["sales","purchases"]};u.perms=[...new Set(u.perms.flatMap(t=>mp[t]||[t]))]}});
   if(!COUNTRIES[db.settings.country])db.settings.country="SA";
+  ensureInvoiceCounters();
 }
 normalizeDb();
 function save(){try{safeSet(KEY,JSON.stringify(db))}catch(e){}try{onlineScheduleSave()}catch(e){}try{safeSet(KEY+"_autobackup",JSON.stringify({at:new Date().toISOString(),data:db}))}catch(e){}try{renderAutoBackupInfo()}catch(e){}}
@@ -1960,7 +1981,7 @@ function importJSON(input){
   const f=input.files[0];if(!f)return;
   f.text().then(t=>{const data=JSON.parse(t);
     if(!data.employees||!data.settings)throw new Error("bad");
-    db=data;db.settings={vatRate:15,taxNumber:"",...db.settings};db.transactions=db.transactions||[];db.invoices=db.invoices||[];db.attendance=db.attendance||[];db.custody=db.custody||[];db.suppliers=db.suppliers||[];db.customers=db.customers||[];db.inventory=db.inventory||[];db.stockMovements=db.stockMovements||[];db.journal=db.journal||[];db.vouchers=db.vouchers||[];db.branches=db.branches||[];db.banks=db.banks||[];if(!db.users||!db.users.length)db.users=defaultUsers();
+    db=data;normalizeDb();db.settings={vatRate:15,taxNumber:"",...db.settings};db.transactions=db.transactions||[];db.invoices=db.invoices||[];db.attendance=db.attendance||[];db.custody=db.custody||[];db.suppliers=db.suppliers||[];db.customers=db.customers||[];db.inventory=db.inventory||[];db.stockMovements=db.stockMovements||[];db.journal=db.journal||[];db.vouchers=db.vouchers||[];db.branches=db.branches||[];db.banks=db.banks||[];if(!db.users||!db.users.length)db.users=defaultUsers();
 /* إصلاح ذاتي للدخول: ترحيل كلمة سر نصية قديمة، وضمان وجود مالك مفعّل وحساب موظف تجريبي */
 db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active===undefined)u.active=true});
 if(!db.users.some(u=>u.role==="owner"&&u.active!==false)){
@@ -1976,7 +1997,7 @@ if(!db.users.some(u=>String(u.username).toLowerCase()==="emp")){
   input.value="";
 }
 function resetDemo(){if(confirm("إرجاع البيانات التجريبية ومسح الحالية؟")){db=seed();save();renderAll()}}
-function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],users:[]};db.users=defaultUsers();save();renderAll()}}
+function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],counters:{sale:1,purchase:1},transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],users:[]};db.users=defaultUsers();save();renderAll()}}
 
 
 const inMonth=(d,m)=>!m||String(d||"").startsWith(m);
@@ -1996,7 +2017,7 @@ function monthTotals(m){
 }
 const TX_UI={income:{p:"inc",label:"إيراد آخر",plural:"الإيرادات الأخرى",color:"green",badge:"b-green",other:"المصروفات"},
              expense:{p:"exp",label:"مصروف",plural:"المصروفات",color:"red",badge:"b-red",other:"الإيرادات"}};
-function txRows(type,m){return db.transactions.filter(t=>t.type===type&&inMonth(t.date,m)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
+function txRows(type,m){return db.transactions.filter(t=>t.type===type&&inMonth(t.date,m)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||invoiceSeqOf(b)-invoiceSeqOf(a))}
 function txByCategory(type,m){
   const tot=monthTotals(m),cats={};
   db.transactions.filter(t=>t.type===type&&inMonth(t.date,m)).forEach(t=>cats[t.category||"أخرى"]=(cats[t.category||"أخرى"]||0)+Number(t.amount||0));
@@ -2055,6 +2076,7 @@ function updateInvoicePreview(tab){
   g("Taxable").options[0].textContent=`خاضعة للضريبة (${rate}%)`;
   g("VatHint").textContent=`ضريبة ${country} ${rate}% تُحسب تلقائيًا على المبلغ قبل الضريبة لو الفاتورة خاضعة.`;
   g("Preview").textContent=amount>0?`الضريبة: ${money(vat)} · الإجمالي: ${money(amount+vat)}`:"";
+  if(g("Number"))g("Number").value=String(nextInvoiceNumber(type));
 }
 function renderInvoiceType(type){
   const ui=INV_UI[type],g=id=>document.getElementById(ui.p+id);
@@ -2096,11 +2118,11 @@ function saveInvoice(tab){
     supplierId=sup.id;
   }
   const taxable=g("Taxable").value==="yes";
-  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,number:g("Number").value.trim(),party,category:g("Category").value.trim(),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});
-  g("Number").value="";g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
+  const seq=claimInvoiceNumber(type);
+  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,seq,number:String(seq),party,category:g("Category").value.trim(),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
 }
 function toggleInvoicePaid(id){const i=db.invoices.find(x=>x.id===id);i.paid=!i.paid;save();renderAll()}
-function deleteInvoice(id){if(confirm("حذف الفاتورة؟")){db.invoices=db.invoices.filter(i=>i.id!==id);save();renderAll()}}
+function deleteInvoice(id){if(confirm("حذف الفاتورة؟ رقمها لن يُستخدم مرة أخرى.")){db.invoices=db.invoices.filter(i=>i.id!==id);save();renderAll()}}
 function exportInvCSV(tab){
   const type=tab==="purchases"?"purchase":"sale",ui=INV_UI[type];
   const rows=[["التاريخ","الرقم","النوع",ui.party,"البند","قبل الضريبة","خاضعة للضريبة","نسبة الضريبة","الضريبة","الإجمالي","الحالة"],
@@ -2921,7 +2943,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 3.8":"Version 3.7",
+"الدولة":"Country","الإصدار 3.9":"Version 3.9",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
