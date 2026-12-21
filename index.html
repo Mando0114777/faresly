@@ -1276,8 +1276,22 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </div>
       <div class="login-info hidden" id="loginInfoForgot">
         <h3>نسيت كلمة المرور؟</h3>
+        <p>اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.</p>
+        <form id="forgotForm" novalidate onsubmit="event.preventDefault();sendPasswordReset()">
+          <div class="field"><label for="forgotEmail">البريد الإلكتروني *</label><input id="forgotEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
+          <button class="btn login-btn" id="forgotBtn" type="button">ابعت رابط الاستعادة</button>
+          <p id="forgotDone" role="status"></p>
+        </form>
         <p>لو حسابك تابع لمنشأة، اطلب من مالك المنشأة أو الموارد البشرية تعيين كلمة سر جديدة من تبويب «المستخدمون والصلاحيات».</p>
-        <p>ولو إنت صاحب المنشأة ونسيت كلمة سر إيميلك، سيب بياناتك في «التواصل» فوق وهنساعدك ترجع حسابك.</p>
+      </div>
+      <div class="login-info hidden" id="loginInfoReset">
+        <h3>حط كلمة سر جديدة</h3>
+        <p>وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.</p>
+        <form id="resetForm" novalidate onsubmit="event.preventDefault();submitNewPassword()">
+          <div class="field"><label for="resetPass">كلمة السر الجديدة *</label><input id="resetPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
+          <button class="btn login-btn" id="resetBtn" type="button">حفظ كلمة السر الجديدة</button>
+          <p id="resetDone" role="status"></p>
+        </form>
       </div>
       <div class="login-info hidden" id="loginInfoSignup">
         <h3>إنشاء حساب جديد</h3>
@@ -3016,7 +3030,7 @@ const LOGIN_I18N={
 "الحساب ده حساب موظف، اختار «فارسلي أفراد» فوق":"This is an employee account — choose “Faresly People” above",
 "اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح وكلمة سر 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
-"إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","شعار فارسلي":"Faresly logo"
+"اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","نوع الدخول":"Sign-in type","إظهار أو إخفاء كلمة السر":"Show or hide password","شعار فارسلي":"Faresly logo"
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
@@ -3087,7 +3101,7 @@ function showLoginInfo(section){
   const opening=loginInfoOpen!==section;
   Object.entries(map).forEach(([key,panel])=>document.getElementById(panel).classList.toggle("hidden",!(opening&&key===section)));
   loginInfoOpen=opening?section:"";
-  if(opening){const panel=document.getElementById(map[section]);panel.scrollIntoView?.({behavior:"smooth",block:"start"});setTimeout(()=>{try{(section==="signup"?signupName:panel.querySelector("button"))?.focus({preventScroll:true})}catch(e){}},350)}
+  if(opening){const panel=document.getElementById(map[section]);panel.scrollIntoView?.({behavior:"smooth",block:"start"});if(section==="forgot"&&!forgotEmail.value&&loginUser.value.includes("@"))forgotEmail.value=loginUser.value;setTimeout(()=>{try{(section==="signup"?signupName:section==="forgot"?forgotEmail:panel.querySelector("button"))?.focus({preventScroll:true})}catch(e){}},350)}
 }
 function openLoginPage(name){
   document.getElementById("loginHome").classList.add("hidden");
@@ -3139,6 +3153,46 @@ function sendContact(){
   contactDone.style.color="var(--green)";
   contactDone.textContent=loginLang==="en"?("We received your message, "+name+". We will contact you on "+phone+" soon ✅"):("وصلتنا رسالتك يا "+name+"، هنرجع لك على "+phone+" قريبًا إن شاء الله ✅");
   contactName.value="";contactPhone.value="";contactMsg.value="";
+}
+let recoveryToken="";
+function forgotFeedback(msg,ok){try{forgotDone.style.color=ok?"var(--green)":"var(--red)";forgotDone.textContent=msg;forgotDone.scrollIntoView?.({behavior:"smooth",block:"center"})}catch(e){}}
+async function sendPasswordReset(){
+  const email=normDigits(forgotEmail.value||loginUser.value).trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){forgotFeedback(tLogin("اكتب إيميل صحيح الأول"));return}
+  if(!onlineEnabled()){forgotFeedback(tLogin("استعادة كلمة السر شغالة في النسخة الأونلاين بس"));return}
+  forgotBtn.disabled=true;forgotFeedback(tLogin("جاري إرسال رابط الاستعادة…"),true);
+  try{
+    const redirect=location.origin+location.pathname;
+    await sbFetch("/auth/v1/recover?redirect_to="+encodeURIComponent(redirect),{method:"POST",body:JSON.stringify({email})});
+    forgotFeedback(tLogin("لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)"),true);
+  }catch(e){forgotFeedback(tLogin("ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية"))}
+  forgotBtn.disabled=false;
+}
+function handleRecoveryLink(){
+  try{
+    const h=new URLSearchParams(location.hash.replace(/^#/,""));
+    if(h.get("type")==="recovery"&&h.get("access_token")){
+      recoveryToken=h.get("access_token");
+      document.getElementById("loginOverlay").classList.remove("hidden");
+      document.getElementById("loginInfoReset").classList.remove("hidden");
+      document.getElementById("loginInfoReset").scrollIntoView?.({behavior:"smooth",block:"center"});
+      setTimeout(()=>{try{resetPass.focus()}catch(e){}},300);
+    }
+  }catch(e){}
+}
+async function submitNewPassword(){
+  const pass=normDigits(resetPass.value);
+  if(pass.length<6){resetDone.style.color="var(--red)";resetDone.textContent=tLogin("كلمة السر 6 حروف أو أرقام على الأقل");return}
+  if(!recoveryToken){resetDone.style.color="var(--red)";resetDone.textContent=tLogin("رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد");return}
+  resetBtn.disabled=true;resetDone.style.color="var(--green)";resetDone.textContent=tLogin("جاري حفظ كلمة السر…");
+  try{
+    await sbFetch("/auth/v1/user",{method:"PUT",headers:{"Authorization":"Bearer "+recoveryToken},body:JSON.stringify({password:pass})});
+    recoveryToken="";resetPass.value="";
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+    resetDone.textContent=tLogin("اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي");
+    setTimeout(()=>{document.getElementById("loginInfoReset").classList.add("hidden");try{loginUser.focus()}catch(e){}},1500);
+  }catch(e){resetDone.style.color="var(--red)";resetDone.textContent=tLogin("رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد")}
+  resetBtn.disabled=false;
 }
 function loginFeedback(msg){try{loginError.textContent=msg;loginError.scrollIntoView?.({behavior:"smooth",block:"center"});const sh=document.getElementById("loginShell");sh.classList.remove("shake");void sh.offsetWidth;sh.classList.add("shake")}catch(e){}}
 function signupFeedback(msg,ok){try{signupDone.style.color=ok?"var(--green)":"var(--red)";signupDone.style.background=ok?"#e5f0e9":"";signupDone.textContent=msg;signupDone.scrollIntoView?.({behavior:"smooth",block:"center"})}catch(e){}}
@@ -3572,6 +3626,9 @@ try{
   document.getElementById("loginBtn")?.addEventListener("click",()=>doLogin());
   document.getElementById("signupBtn")?.addEventListener("click",()=>sendSignup());
   document.getElementById("signupOpenBtn")?.addEventListener("click",()=>{if(loginInfoOpen!=="signup")showLoginInfo("signup")});
+  document.getElementById("forgotBtn")?.addEventListener("click",()=>sendPasswordReset());
+  document.getElementById("resetBtn")?.addEventListener("click",()=>submitNewPassword());
+  handleRecoveryLink();
 }catch(e){}
 if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(le&&!le.textContent)le.textContent=tLogin("ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس")}
 </script>
