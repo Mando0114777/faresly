@@ -1040,6 +1040,10 @@ body:has(>#loginOverlay:not(.hidden)) .wa-float{box-sizing:border-box;justify-co
 @media(min-width:861px){body:has(>#loginOverlay:not(.hidden)) .wa-float{height:64px}}
 /* 9.8: مربع واتساب في الإنجليزي متزن من الناحيتين — حشو متساوٍ يمين وشمال فالأيقونة والكلمة على بعد واحد من حافتي المربع، والعربي زي ما هو */
 body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;padding-right:13px;padding-inline-start:13px;padding-inline-end:13px}
+/* 10.0: كل تقرير له طباعة وPDF وExcel — شريط أزرار إخراج على كل بطاقة تقرير */
+.report-export{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.report-export .btn{flex:0 1 auto}
+@media print{.report-export{display:none!important}}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -1117,7 +1121,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك سنوي <b>990–2990 ريال/سنة</b> بخصم شهرين (الشهر 99–299 ريال).<br>
-      الإصدار 9.9 — للمنشآت فقط
+      الإصدار 10.0 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1664,14 +1668,15 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   <section id="tab-reports" class="hidden">
     <div class="card noprint"><div class="row"><h2 style="flex:1">📊 تقارير المنشأة</h2>
       <label class="muted">الشهر<input type="month" id="rMonth" onchange="renderReports()"></label>
-      <button class="btn alt small" onclick="exportReportCSV()">تصدير التقرير الشامل CSV</button>
-        <button class="btn alt small" onclick="exportAccountantPack()">🧮 حزمة تقارير المحاسب CSV</button>
-      <button class="btn alt small" onclick="printReport()">🖨️ طباعة / PDF — التقرير الشامل</button></div>
-      <p class="muted">للحفظ PDF: اضغط «طباعة / PDF» واختار «حفظ كـ PDF» من نافذة الطباعة.</p>
+      <button class="btn alt small" onclick="printReport('print')">🖨️ طباعة التقرير الشامل</button>
+      <button class="btn alt small" onclick="printReport('pdf')">📄 PDF التقرير الشامل</button>
+      <button class="btn alt small" onclick="exportReportExcel()">📊 Excel التقرير الشامل</button>
+        <button class="btn alt small" onclick="exportAccountantPack()">🧮 حزمة تقارير المحاسب Excel</button></div>
+      <p class="muted">كل تقرير تحت له أزراره: 🖨️ طباعة، 📄 PDF (من نافذة الطباعة اختار «حفظ كـ PDF»)، 📊 Excel بينزل ملف جاهز.</p>
       <p class="muted">فواتير الإيرادات والإيرادات الأخرى والمشتريات والمصروفات منفصلة من غير تكرار، والصافي وضريبة القيمة المضافة للربع في التقرير الشامل.</p>
     </div>
     <div class="card noprint" id="reportCenterCard"><h2>🧾 مركز التقارير الشاملة — أي تقرير لأي فترة</h2>
-      <p class="muted">اختار نوع التقرير والفترة، أو ربعًا ضريبيًا جاهزًا، أو عميلًا أو موردًا محددًا، وبعدين اعرضه أو اطبعه PDF أو صدّره CSV. الأرقام من الفواتير والمصروفات والسندات المسجلة، من غير تكرار.</p>
+      <p class="muted">اختار نوع التقرير والفترة، أو ربعًا ضريبيًا جاهزًا، أو عميلًا أو موردًا محددًا، وبعدين اطبعه أو نزّله PDF أو Excel من أزرار التقرير اللي تحت. الأرقام من الفواتير والمصروفات والسندات المسجلة، من غير تكرار.</p>
       <div class="form">
         <label class="muted">نوع التقرير<select id="repType" onchange="renderReportCenter()">
           <option value="vat">🧾 تقرير ربع ضريبي (ضريبة القيمة المضافة)</option>
@@ -1696,8 +1701,6 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn" type="button" onclick="renderReportCenter()">🔍 عرض التقرير</button>
-        <button class="btn alt" type="button" onclick="printReportCenter()">🖨️ طباعة / PDF — التقرير المختار</button>
-        <button class="btn alt" type="button" onclick="exportReportCenterCSV()">⬇️ تصدير التقرير المختار CSV</button>
         <button class="btn alt" type="button" onclick="setRepPreset('month')">هذا الشهر</button>
         <button class="btn alt" type="button" onclick="setRepPreset('quarter')">هذا الربع</button>
         <button class="btn alt" type="button" onclick="setRepPreset('year')">هذه السنة</button>
@@ -1707,12 +1710,10 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     <div class="grid" id="reportStats"></div>
     <div class="card"><h2>ضريبة القيمة المضافة — ربع الشهر المختار</h2><div id="vatReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💵 تقرير الإيرادات — حسب البند</h2>
-      <button class="btn alt small noprint" onclick="exportTxReportCSV('income')">تصدير تقرير الإيرادات CSV</button>
-      <button class="btn alt small noprint" onclick="printTxReport('income')">🖨️ طباعة / PDF — تقرير الإيرادات</button></div>
+</div>
       <div id="incReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💸 تقرير المصروفات — حسب البند</h2>
-      <button class="btn alt small noprint" onclick="exportTxReportCSV('expense')">تصدير تقرير المصروفات CSV</button>
-      <button class="btn alt small noprint" onclick="printTxReport('expense')">🖨️ طباعة / PDF — تقرير المصروفات</button></div>
+</div>
       <div id="catReport"></div></div>
     <div class="card"><h2>مستحقات غير مدفوعة</h2><div id="dueReport"></div></div>
     <div class="card"><h2>أعمار الديون والتدفق النقدي القادم</h2><div id="agingReport"></div></div>
@@ -1723,8 +1724,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   <section id="tab-vat" class="hidden">
     <div class="card noprint"><div class="row"><h2 style="flex:1">🧾 إقرار ضريبة القيمة المضافة — السعودية (أربعة أرباع)</h2>
       <label class="muted">السنة<input type="number" id="vatYear" min="2020" max="2100" onchange="renderVatReturn()"></label>
-      <button class="btn alt small" onclick="exportVatCSV()">تصدير الإقرار CSV</button>
-      <button class="btn alt small" onclick="printVatReturn()">🖨️ طباعة / PDF — الإقرار الضريبي</button></div>
+      <button class="btn alt small" onclick="printVatReturn('print')">🖨️ طباعة الإقرار</button>
+      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF الإقرار</button>
+      <button class="btn alt small" onclick="exportVatExcel()">📊 Excel الإقرار</button></div>
       <p class="muted">المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة، مقسمة على أربعة أرباع: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
     </div>
     <div class="grid" id="vatStats"></div>
@@ -1948,7 +1950,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 9.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.0 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2223,7 +2225,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 9.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 10.0</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3364,15 +3366,17 @@ function renderVatReturn(){
    <tr><td><b>الصافي: ضريبة مستحقة / (رصيد لصالح المنشأة)</b></td>${qs.map(d=>`<td><b class="${d.netVat>=0?"red":"green"}">${money(d.netVat)}</b></td>`).join("")}<td><b class="${tot("netVat")>=0?"red":"green"}">${money(tot("netVat"))}</b></td></tr>
   </table><p class="muted">الصافي الموجب ضريبة مستحقة للهيئة، والسالب رصيد لصالح المنشأة. المبالغ قبل الضريبة إلا خانات الضريبة نفسها.</p>`;
 }
-function exportVatCSV(){
+function exportVatExcel(){
   const year=Number(document.getElementById("vatYear").value)||today().getFullYear();
   const qs=[0,1,2,3].map(q=>vatQuarterData(year,q));
   const labels=[["الإيرادات الخاضعة قبل الضريبة","salesTaxable"],["ضريبة المخرجات","salesVat"],["الإيرادات غير الخاضعة","salesNonTaxable"],["المشتريات الخاضعة قبل الضريبة","purchasesTaxable"],["ضريبة مدخلات المشتريات","purchasesVat"],["المشتريات غير الخاضعة","purchasesNonTaxable"],["المصروفات الخاضعة قبل الضريبة","expensesTaxable"],["ضريبة مدخلات المصروفات","expensesVat"],["المصروفات غير الخاضعة","expensesNonTaxable"],["إجمالي ضريبة المدخلات","inputVat"],["الصافي المستحق","netVat"]];
   const rows=[["إقرار ضريبة القيمة المضافة",db.settings.company||"",year],["البند","الربع الأول","الربع الثاني","الربع الثالث","الربع الرابع","إجمالي السنة"],
    ...labels.map(([l,k])=>[l,...qs.map(d=>d[k].toFixed(2)),qs.reduce((s,d)=>s+d[k],0).toFixed(2)])];
-  download("الإقرار-الضريبي-"+year+".csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv");
+  downloadExcelSheets("الإقرار-الضريبي-"+year+".xls",[["الإقرار الضريبي "+year,rows]]);
 }
-function printVatReturn(){
+function exportVatCSV(){exportVatExcel()}
+function printVatReturn(mode){
+  if(mode==="pdf")reportPdfHint();
   renderVatReturn();
   const year=Number(document.getElementById("vatYear").value)||today().getFullYear();
   printDocument("إقرار ضريبة القيمة المضافة — "+year,
@@ -3577,29 +3581,30 @@ function renderReportCenter(){
   repEl("repCenterStats").innerHTML=r.stats;
   repEl("repCenterResult").innerHTML=r.body;
 }
-function exportReportCenterCSV(){
+function exportReportCenterExcel(){
   const r=repBuild();
-  downloadCSV(r.title.replace(/[^\p{L}\p{N}]+/gu,"-")+".csv",[[r.title],[db.settings.company||""],["الفترة",r.per.label],[],...r.csv]);
+  downloadExcelSheets(r.title.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"")+".xls",
+    [[r.title.replace(/[\[\]:*?/\\]/g," ").slice(0,31),[[r.title],[db.settings.company||""],["الفترة",r.per.label],[],...r.csv]]]);
 }
-function printReportCenter(){
+function exportReportCenterCSV(){exportReportCenterExcel()}
+function printReportCenter(mode){
+  if(mode==="pdf")reportPdfHint();
   renderReportCenter();
   const r=repBuild();
   printDocument(r.title,`<div class="grid">${r.stats}</div>${r.body}`);
 }
 
-function exportReportCSV(){
-  const m=rMonth.value||iso(today()).slice(0,7),tot=monthTotals(m);
-  const rows=[["تقرير فارسلي",db.settings.company],["الشهر",m],["الإيرادات",tot.income],["المصروفات",tot.expense],["صافي الربح",tot.profit],["رواتب مدفوعة",tot.payrollPaid]];
-  download("تقرير-"+m+".csv","\uFEFF"+rows.map(r=>r.join(",")).join("\n"),"text/csv");
-}
-function exportTxReportCSV(type){
+function exportReportCSV(){exportReportExcel()}
+function exportTxReportExcel(type){
   const ui=TX_UI[type],m=rMonth.value||iso(today()).slice(0,7),r=txByCategory(type,m);
   const rows=[["تقرير "+ui.plural,db.settings.company],["الشهر",m],["البند","المبلغ","النسبة"],
-    ...r.rows.map(([c,v])=>[c,v.toFixed(2),(r.total?Math.round(v/r.total*100):0)+"%"]),
-    ["الإجمالي",r.total.toFixed(2),"100%"]];
-  download("تقرير-"+ui.plural+"-"+m+".csv","\uFEFF"+rows.map(x=>x.map(y=>`"${String(y??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv");
+    ...r.rows.map(([c,v])=>[c,Number(v.toFixed(2)),(r.total?Math.round(v/r.total*100):0)+"%"]),
+    ["الإجمالي",Number(r.total.toFixed(2)),"100%"]];
+  downloadExcelSheets("تقرير-"+ui.plural+"-"+m+".xls",[["تقرير "+ui.plural,rows]]);
 }
-function printTxReport(type){
+function exportTxReportCSV(type){exportTxReportExcel(type)}
+function printTxReport(type,mode){
+  if(mode==="pdf")reportPdfHint();
   const ui=TX_UI[type];renderReports();
   const m=rMonth.value||iso(today()).slice(0,7),r=txByCategory(type,m);
   printDocument("تقرير "+ui.plural+" — "+monthLabel(m),
@@ -3722,7 +3727,8 @@ function printDocument(title,bodyHtml){
   window.addEventListener("afterprint",cleanup);
   setTimeout(()=>window.print(),60);
 }
-function printReport(){
+function printReport(mode){
+  if(mode==="pdf")reportPdfHint();
   renderReports();
   const m=rMonth.value||iso(today()).slice(0,7);
   const section=(t,id)=>`<h3>${t}</h3>${document.getElementById(id).innerHTML}`;
@@ -4369,7 +4375,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 9.9":"Version 9.9",
+"الدولة":"Country","الإصدار 10.0":"Version 10.0",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5031,14 +5037,14 @@ function exportAccountantPack(){const m=(document.getElementById("rMonth")?.valu
   const vatOut=sales.reduce((s,i)=>s+invVat(i),0);
   const vatIn=purch.reduce((s,i)=>s+invVat(i),0)+db.transactions.filter(t=>t.type==="expense"&&inMonth(t.date,m)).reduce((s,t)=>s+txVat(t),0);
   const payroll=db.payroll.filter(p=>p.month===m).reduce((s,p)=>s+Number(p.net||0),0);
-  downloadCSV("حزمة-المحاسب-"+m+".csv",[["حزمة تقارير المحاسب","الشهر",m],["المنشأة",db.settings.company||""],["الرقم الضريبي",db.settings.taxNumber||""],["الدولة",COUNTRIES[db.settings.country]?.name||""],[],
+  downloadExcelSheets("حزمة-المحاسب-"+m+".xls",[["حزمة المحاسب "+m,[["حزمة تقارير المحاسب","الشهر",m],["المنشأة",db.settings.company||""],["الرقم الضريبي",db.settings.taxNumber||""],["الدولة",COUNTRIES[db.settings.country]?.name||""],[],
   ["البند","المبلغ"],["إيرادات الشهر",t.income.toFixed(2)],["مصروفات الشهر",t.expense.toFixed(2)],["صافي الربح",t.profit.toFixed(2)],
   ["مبيعات الفواتير قبل الضريبة",sales.reduce((s,i)=>s+Number(i.amount||0),0).toFixed(2)],["مشتريات الفواتير قبل الضريبة",purch.reduce((s,i)=>s+Number(i.amount||0),0).toFixed(2)],
   ["ضريبة المخرجات",vatOut.toFixed(2)],["ضريبة المدخلات",vatIn.toFixed(2)],["صافي الضريبة المستحقة",(vatOut-vatIn).toFixed(2)],
   ["صافي رواتب الشهر",payroll.toFixed(2)],["عدد القيود اليومية في الشهر",db.journal.filter(j=>inMonth(j.date,m)).length],
   ["مستحقات عملاء غير مدفوعة",db.invoices.filter(i=>i.type==="sale"&&!i.paid).reduce((s,i)=>s+invTotal(i),0).toFixed(2)],
-  ["مستحقات موردين غير مدفوعة",db.invoices.filter(i=>i.type==="purchase"&&!i.paid).reduce((s,i)=>s+invTotal(i),0).toFixed(2)]]);
-  alert("اتنزلت حزمة المحاسب لشهر "+m)}
+  ["مستحقات موردين غير مدفوعة",db.invoices.filter(i=>i.type==="purchase"&&!i.paid).reduce((s,i)=>s+invTotal(i),0).toFixed(2)]]]]);
+  alert("اتنزلت حزمة المحاسب Excel لشهر "+m)}
 function captureAttendanceLocation(){const el=document.getElementById("aLocation");if(!navigator.geolocation){alert("الجهاز/المتصفح مش بيدعم الموقع");return}
   el.value="جاري التقاط الموقع…";
   navigator.geolocation.getCurrentPosition(pos=>{el.value=pos.coords.latitude.toFixed(6)+","+pos.coords.longitude.toFixed(6);alert("اتسجل موقع الحضور 📍")},
@@ -5068,6 +5074,118 @@ function renderTrials(){
     return `<tr><td><b>${esc(r.name||"—")}</b></td><td dir="ltr">${esc(r.email||"—")}</td><td dir="ltr">${esc(r.phone||"—")}</td><td>${esc(r.type||"")}</td><td>${esc(r.start)}</td><td>${esc(r.end)}</td><td>${badge}</td><td>${wa?`<a class="btn small" style="text-decoration:none" target="_blank" rel="noopener" href="${wa}">واتساب</a>`:"—"}</td></tr>`}).join("")}</table>`
     :'<p class="muted">لسه مفيش عملاء تجربة مسجلين على الجهاز ده. أول ما حد يسجل حساب أو يطلب التواصل هيظهر هنا.</p>';
 }
+
+/* ===== 10.0: كل تقرير يطبع وPDF وExcel ===== */
+function reportPdfHint(){alert("من نافذة الطباعة اللي هتفتح، اختار «حفظ كـ PDF» بدل الطابعة، وبعدين احفظ الملف.")}
+function reportCellValue(v){
+  if(typeof v==="number")return v;
+  let t=String(v??"").trim();
+  if(!t||t==="—"||t==="-")return "";
+  const ar="٠١٢٣٤٥٦٧٨٩",fa="۰۱۲۳۴۵۶۷۸۹";
+  t=t.replace(/[٠-٩]/g,d=>ar.indexOf(d)).replace(/[۰-۹]/g,d=>fa.indexOf(d))
+     .replace(/[٬,]/g,"").replace(/٫/g,".");
+  const m=t.match(/^(-?\d+(?:\.\d+)?)\s*(%|ريال|ر\.س|جنيه|درهم|دينار|د\.ك|ر\.ق|د\.ب|ر\.ع)?$/);
+  if(m)return m[2]==="%"?Number(m[1])/100:Number(m[1]);
+  return String(v??"").trim();
+}
+function downloadExcelSheets(filename,sheets){
+  const xesc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const cell=v=>{
+    const val=reportCellValue(v);
+    if(typeof val==="number"&&isFinite(val))
+      return `<Cell ss:StyleID="num"><Data ss:Type="Number">${val}</Data></Cell>`;
+    return `<Cell><Data ss:Type="String">${xesc(val)}</Data></Cell>`;
+  };
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:x="urn:schemas-microsoft-com:office:excel">'+
+    '<Styles><Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>'+
+    '<Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#3b0764"/></Style></Styles>'+
+    sheets.map(([name,rows])=>{
+      const width=Math.max(1,...rows.map(r=>r.length));
+      const cols=Array.from({length:width},(_,i)=>`<Column ss:Width="${i===0?220:130}"/>`).join("");
+      const body=rows.map((r,i)=>"<Row>"+r.map(v=>i===0&&r.length===1&&String(v).length>3
+        ?`<Cell ss:StyleID="title"><Data ss:Type="String">${xesc(v)}</Data></Cell>`:cell(v)).join("")+"</Row>").join("");
+      return `<Worksheet ss:Name="${xesc(String(name).replace(/[\[\]:*?/\\]/g," ").slice(0,31)||"تقرير")}"><Table>${cols}${body}</Table>`+
+        '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><DisplayRightToLeft/></WorksheetOptions></Worksheet>';
+    }).join("")+"</Workbook>";
+  download(filename,xml,"application/vnd.ms-excel");
+}
+function reportRowsFrom(root){
+  const rows=[];
+  root.querySelectorAll(".stat").forEach(st=>{
+    const label=st.closest(".card")?.querySelector(".label")?.textContent.trim()||"";
+    rows.push([label,st.textContent.trim()]);
+  });
+  if(rows.length)rows.push([]);
+  root.querySelectorAll("h3,table").forEach(el=>{
+    if(el.tagName==="H3"){rows.push([el.textContent.trim()]);return}
+    el.querySelectorAll("tr").forEach(tr=>{
+      const cells=[...tr.children]
+        .filter(c=>!c.classList.contains("noprint"))
+        .map(c=>c.textContent.replace(/\s+/g," ").trim());
+      if(cells.some(Boolean))rows.push(cells);
+    });
+    rows.push([]);
+  });
+  root.querySelectorAll("p").forEach(p=>{
+    const t=p.textContent.replace(/\s+/g," ").trim();
+    if(t&&!p.closest(".report-export"))rows.push([t]);
+  });
+  while(rows.length&&!rows[rows.length-1].some(Boolean))rows.pop();
+  return rows.length?rows:[[root.textContent.replace(/\s+/g," ").trim()]];
+}
+function reportTitleOf(card){
+  return (card.querySelector("h2")?.textContent||"تقرير فارسلي").replace(/\s+/g," ").trim();
+}
+function exportReportCardExcel(btn){
+  try{renderReports()}catch(e){}
+  const card=btn.closest(".card");if(!card)return;
+  const title=reportTitleOf(card);
+  const rows=[[title],[db.settings.company||""],["تاريخ التصدير",iso(today())],[],...reportRowsFrom(card)];
+  downloadExcelSheets(title.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"")+".xls",[[title,rows]]);
+}
+function printReportCard(btn,mode){
+  if(mode==="pdf")reportPdfHint();
+  try{renderReports()}catch(e){}
+  const card=btn.closest(".card");if(!card)return;
+  const title=reportTitleOf(card);
+  const clone=card.cloneNode(true);
+  clone.querySelectorAll(".report-export,button,input,select,textarea,.noprint,h2").forEach(x=>x.remove());
+  printDocument(title,clone.innerHTML);
+}
+function ensureReportExportButtons(){
+  document.querySelectorAll("#tab-reports > .card:not(.noprint),[data-report-card]").forEach(card=>{
+    if(card.querySelector(":scope > .report-export"))return;
+    const bar=document.createElement("div");
+    bar.className="report-export noprint";
+    bar.innerHTML='<button type="button" class="btn alt small" onclick="printReportCard(this,\'print\')">🖨️ طباعة</button>'+
+      '<button type="button" class="btn alt small" onclick="printReportCard(this,\'pdf\')">📄 PDF</button>'+
+      '<button type="button" class="btn alt small" onclick="exportReportCardExcel(this)">📊 Excel</button>';
+    const anchor=card.querySelector(":scope > .row,:scope > h2");
+    if(anchor)anchor.after(bar);else card.prepend(bar);
+  });
+}
+function exportReportExcel(){
+  renderReports();
+  const m=rMonth.value||iso(today()).slice(0,7),tot=monthTotals(m);
+  const sheets=[["الملخص",[["تقرير فارسلي الشامل",db.settings.company||""],["الشهر",m],[],
+    ["البند","المبلغ"],["الإيرادات",tot.income],["المصروفات",tot.expense],
+    ["صافي الربح",tot.profit],["رواتب مدفوعة",tot.payrollPaid]]]];
+  document.querySelectorAll("#tab-reports > .card:not(.noprint)").forEach(card=>{
+    const title=reportTitleOf(card);
+    sheets.push([title,[[title],[db.settings.company||""],["الشهر",m],[],...reportRowsFrom(card)]]);
+  });
+  downloadExcelSheets("تقرير-فارسلي-الشامل-"+m+".xls",sheets);
+}
+const _renderReportsExport=renderReports;
+renderReports=function(){_renderReportsExport();ensureReportExportButtons()};
+try{
+  const _repObs=new MutationObserver(()=>ensureReportExportButtons());
+  const _repTab=document.getElementById("tab-reports");
+  if(_repTab)_repObs.observe(_repTab,{childList:true});
+}catch(e){}
+ensureReportExportButtons();
+
 
 function renderAll(){
   fillEmpSelects();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();renderVatReturn();
