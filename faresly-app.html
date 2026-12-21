@@ -950,6 +950,37 @@ main section .grid .card{border-top-color:#c9a85c}
  }
 }
 
+/* 8.3: لفة أخيرة على الصفحات الداخلية — تنسيق أريح للشغل الطويل من غير تغيير بيانات أو منطق */
+main{padding-bottom:104px!important}
+main section>.card{margin-bottom:18px}
+main .card h2{line-height:1.45}
+main .form label.muted{color:#584578;font-size:13.5px;font-weight:800;line-height:1.5}
+main .form label.muted input,main .form label.muted select,main .form label.muted textarea{margin-top:6px;font-weight:500}
+main input,main select,main textarea{min-height:44px}
+main input::placeholder,main textarea::placeholder{color:#9a92a8;opacity:1}
+main .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+main .btn.small{min-height:34px}
+main .grid .card{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+main .stat{font-size:34px}
+main .label{font-size:14px;line-height:1.6;color:#6f6580}
+main tbody tr:nth-child(even){background:#fdfaf3}
+main th,main td{padding:11px 9px}
+html[data-mode] main .form.journal-line{grid-template-columns:minmax(180px,1.5fr) minmax(105px,.7fr) minmax(105px,.7fr) minmax(160px,1.2fr) auto;align-items:center}
+main .journal-line .btn.danger{white-space:nowrap;background:#fff5f4}
+.sidebar{padding-bottom:28px}
+nav#tabs button{padding-top:9px;padding-bottom:9px}
+.side-foot{padding-bottom:10px}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float{bottom:16px;inset-inline-end:16px;padding:6px 15px 6px 8px;padding-inline-start:15px;padding-inline-end:8px;font-size:14px;opacity:.96}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float .wa-ic{width:32px;height:32px}
+@media(min-width:861px){
+ html[data-mode] main .grid{display:flex;flex-wrap:wrap}
+ html[data-mode] main .grid>.card{flex:0 1 calc(25% - 12px)}
+}
+@media(max-width:1100px) and (min-width:681px){html[data-mode] main .grid>.card{flex-basis:calc(50% - 8px)}}
+@media(max-width:860px){html[data-mode] main .form.journal-line{grid-template-columns:1fr 1fr}main .journal-line .btn.danger{grid-column:span 2}}
+@media(max-width:680px){html[data-mode] main .grid>.card{flex-basis:100%}html[data-mode] main .form.journal-line{grid-template-columns:1fr}main .journal-line .btn.danger{grid-column:span 1}}
+@media print{main{padding-bottom:0!important}}
+
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 html[data-mode="app"] .shell{display:block}
@@ -1054,7 +1085,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 8.2 — للمنشآت فقط
+      الإصدار 8.3 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1561,7 +1592,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button class="btn" onclick="saveJournalEntry()">حفظ القيد</button>
         <button class="btn alt" onclick="clearJournalForm()">قيد جديد / تفريغ</button>
       </div>
-      <p class="muted">القيد لا يتحفظ إلا لو مجموع المدين = مجموع الدائن، وفيه سطران على الأقل. الحسابات المقترحة تشمل الصندوق والبنك والعملاء والموردين والمبيعات والمشتريات والمصروفات والرواتب والضريبة والمخزون.</p>
+      <p class="muted">القيد لا يتحفظ إلا لو مجموع المدين = مجموع الدائن، وفيه سطران على الأقل. الحسابات المقترحة تشمل الصندوق والبنك والعملاء والموردين والإيرادات والمشتريات والمصروفات والرواتب والضريبة والمخزون.</p>
     </div>
     <div class="card">
       <div class="row"><h2 style="flex:1">دفتر القيود اليومية</h2>
@@ -1851,7 +1882,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.2 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.3 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2091,7 +2122,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 8.2</div>
+      <div class="login-foot" style="width:100%">الإصدار 8.3</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3575,7 +3606,7 @@ function renderCustomers(){
   custStats2.innerHTML=`
    <div class="card"><div class="stat">${db.customers.length}</div><div class="label">عميل مسجل</div></div>
    <div class="card"><div class="stat green">${money(receivable)}</div><div class="label">إجمالي المستحق لنا من العملاء</div></div>
-   <div class="card"><div class="stat red">${overdue.length}</div><div class="label">فاتورة بيع متأخرة التحصيل</div></div>
+   <div class="card"><div class="stat red">${overdue.length}</div><div class="label">فاتورة إيراد متأخرة التحصيل</div></div>
    <div class="card"><div class="stat orange">${overLimit}</div><div class="label">عميل تجاوز حد الائتمان</div></div>`;
   const q=(cuSearch.value||"").trim();
   const list=balances.filter(({cu})=>!q||[cu.name,cu.contact,cu.phone,cu.taxNumber,cu.cr].join(" ").includes(q));
@@ -3702,7 +3733,7 @@ function printInventory(){renderInventory();printDocument("كشف المخزون
 function printMovements(){renderInventory();const m=mvMonth.value||iso(today()).slice(0,7);printDocument("حركات المخزون — "+monthLabel(m),movementList.innerHTML)}
 
 /* --- القيود اليومية --- */
-const CHART_ACCOUNTS=["الصندوق","البنك","العملاء","الموردون","المخزون","ضريبة مدخلات","ضريبة مخرجات","المبيعات","المشتريات","تكلفة البضاعة المباعة","الرواتب والأجور","إيجار المقر","الكهرباء والمياه","البنزين والصيانة","الرسوم الحكومية","التسويق","مصروفات عامة","إيرادات أخرى","رأس المال","الأرباح المحتجزة","القروض","الأصول الثابتة","مجمع الإهلاك","مصروف الإهلاك","عهد الموظفين","سلف الموظفين"];
+const CHART_ACCOUNTS=["الصندوق","البنك","العملاء","الموردون","المخزون","ضريبة مدخلات","ضريبة مخرجات","الإيرادات","المشتريات","تكلفة البضاعة المباعة","الرواتب والأجور","إيجار المقر","الكهرباء والمياه","البنزين والصيانة","الرسوم الحكومية","التسويق","مصروفات عامة","إيرادات أخرى","رأس المال","الأرباح المحتجزة","القروض","الأصول الثابتة","مجمع الإهلاك","مصروف الإهلاك","عهد الموظفين","سلف الموظفين"];
 function nextJournalNumber(){
   const year=today().getFullYear();
   return "JE-"+year+"-"+String(db.journal.length+1).padStart(4,"0");
@@ -3938,7 +3969,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 8.2":"Version 8.2",
+"الدولة":"Country","الإصدار 8.3":"Version 8.3",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
