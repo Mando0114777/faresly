@@ -546,6 +546,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row" style="margin-top:12px">
         <button class="btn" onclick="saveEmployee()">حفظ العامل</button>
         <button class="btn alt" onclick="downloadEmployeeTemplate()">📥 قالب إكسل/CSV للعمال</button>
+        <button class="btn alt" onclick="exportEmployeesCSV()">📊 تصدير العمال Excel/CSV</button>
         <label class="btn alt" style="cursor:pointer">📤 استيراد عمال من إكسل/CSV<input type="file" accept=".csv,text/csv" class="hidden" onchange="importEmployeesCSV(this)"></label>
         <button class="btn alt" onclick="clearEmployeeForm()">تفريغ</button>
       </div>
@@ -680,7 +681,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">💸 دفتر المصروفات</h2>
       <label class="muted noprint">الشهر<input type="month" id="expMonth" onchange="renderExpenses()"></label>
       <button class="btn alt small noprint" onclick="exportTxCSV('expense')">تصدير Excel/CSV</button>
-      <button class="btn alt small noprint" onclick="printTx('expense')">🖨️ طباعة كشف المصروفات</button></div>
+      <button class="btn alt small noprint" onclick="printTx('expense')">🖨️ طباعة / PDF — كشف المصروفات</button></div>
       <div id="expList" style="overflow-x:auto"></div>
     </div>
   </section>
@@ -705,7 +706,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">فواتير المبيعات</h2>
       <label class="muted noprint">الشهر<input type="month" id="siMonth" onchange="renderInvoices()"></label>
       <button class="btn alt small noprint" onclick="exportInvCSV('sales')">تصدير Excel/CSV</button>
-      <button class="btn alt small noprint" onclick="printInvoices('sales')">🖨️ طباعة كشف فواتير المبيعات</button></div>
+      <button class="btn alt small noprint" onclick="printInvoices('sales')">🖨️ طباعة / PDF — كشف فواتير المبيعات</button></div>
       <div id="siList" style="overflow-x:auto"></div>
     </div>
     <div class="grid" id="incStats"></div>
@@ -726,7 +727,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">💵 دفتر الإيرادات الأخرى</h2>
       <label class="muted noprint">الشهر<input type="month" id="incMonth" onchange="renderIncome()"></label>
       <button class="btn alt small noprint" onclick="exportTxCSV('income')">تصدير Excel/CSV</button>
-      <button class="btn alt small noprint" onclick="printTx('income')">🖨️ طباعة كشف الإيرادات الأخرى</button></div>
+      <button class="btn alt small noprint" onclick="printTx('income')">🖨️ طباعة / PDF — كشف الإيرادات الأخرى</button></div>
       <div id="incList" style="overflow-x:auto"></div>
     </div>
   </section>
@@ -751,7 +752,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">فواتير المشتريات</h2>
       <label class="muted noprint">الشهر<input type="month" id="piMonth" onchange="renderInvoices()"></label>
       <button class="btn alt small noprint" onclick="exportInvCSV('purchases')">تصدير Excel/CSV</button>
-      <button class="btn alt small noprint" onclick="printInvoices('purchases')">🖨️ طباعة كشف فواتير المشتريات</button></div>
+      <button class="btn alt small noprint" onclick="printInvoices('purchases')">🖨️ طباعة / PDF — كشف فواتير المشتريات</button></div>
       <div id="piList" style="overflow-x:auto"></div>
     </div>
   </section>
@@ -783,7 +784,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">الموردين وأرصدتهم</h2>
         <input id="supSearch" class="noprint" placeholder="ابحث باسم المورد أو الجوال أو الرقم الضريبي..." oninput="renderSuppliers()" style="flex:1;min-width:220px">
         <button class="btn alt small noprint" onclick="exportSuppliersCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printSuppliers()">🖨️ طباعة كشف الموردين</button></div>
+        <button class="btn alt small noprint" onclick="printSuppliers()">🖨️ طباعة / PDF — كشف الموردين</button></div>
       <div id="supList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
 
@@ -813,7 +814,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <label class="muted noprint">الشهر<input type="month" id="vMonth" onchange="renderSuppliers()"></label>
         <select id="vFilter" class="noprint" onchange="renderSuppliers()" style="width:auto"><option value="">الكل</option><option value="receipt">سندات قبض</option><option value="payment">سندات صرف</option></select>
         <button class="btn alt small noprint" onclick="exportVouchersCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printVouchers()">🖨️ طباعة كشف السندات</button></div>
+        <button class="btn alt small noprint" onclick="printVouchers()">🖨️ طباعة / PDF — كشف السندات</button></div>
       <div id="voucherList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -844,7 +845,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">العملاء وأرصدتهم</h2>
         <input id="cuSearch" class="noprint" placeholder="ابحث باسم العميل أو الجوال أو الرقم الضريبي..." oninput="renderCustomers()" style="flex:1;min-width:220px">
         <button class="btn alt small noprint" onclick="exportCustomersCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printCustomers()">🖨️ طباعة كشف العملاء</button></div>
+        <button class="btn alt small noprint" onclick="printCustomers()">🖨️ طباعة / PDF — كشف العملاء</button></div>
       <div id="customerList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -879,7 +880,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <input id="stkSearch" class="noprint" placeholder="ابحث بالاسم أو الكود أو الباركود أو التصنيف..." oninput="renderInventory()" style="flex:1;min-width:220px">
         <select id="stkFilter" class="noprint" onchange="renderInventory()" style="width:auto"><option value="">كل الأصناف</option><option value="low">قربت تخلص</option><option value="out">نافدة</option><option value="expiry">صلاحية قريبة/منتهية</option></select>
         <button class="btn alt small noprint" onclick="exportInventoryCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printInventory()">🖨️ طباعة كشف المخزون</button></div>
+        <button class="btn alt small noprint" onclick="printInventory()">🖨️ طباعة / PDF — كشف المخزون</button></div>
       <div id="stockList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
     <div class="card noprint"><h2>🔁 حركة مخزون (دخول / خروج / تسوية)</h2>
@@ -899,7 +900,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row"><h2 style="flex:1">حركات المخزون</h2>
         <label class="muted noprint">الشهر<input type="month" id="mvMonth" onchange="renderInventory()"></label>
         <button class="btn alt small noprint" onclick="exportMovementsCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printMovements()">🖨️ طباعة الحركات</button></div>
+        <button class="btn alt small noprint" onclick="printMovements()">🖨️ طباعة / PDF — الحركات</button></div>
       <div id="movementList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -933,7 +934,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <label class="muted noprint">الشهر<input type="month" id="jMonth" onchange="renderJournal()"></label>
         <input id="jSearch" class="noprint" placeholder="ابحث برقم القيد أو البيان أو الحساب..." oninput="renderJournal()" style="flex:1;min-width:200px">
         <button class="btn alt small noprint" onclick="exportJournalCSV()">تصدير Excel/CSV</button>
-        <button class="btn alt small noprint" onclick="printJournal()">🖨️ طباعة دفتر القيود</button></div>
+        <button class="btn alt small noprint" onclick="printJournal()">🖨️ طباعة / PDF — دفتر القيود</button></div>
       <div id="journalList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -953,7 +954,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn" onclick="renderStatement()">عرض الكشف</button>
-        <button class="btn alt" onclick="printStatement()">🖨️ طباعة كشف الحساب</button>
+        <button class="btn alt" onclick="printStatement()">🖨️ طباعة / PDF — كشف الحساب</button>
         <button class="btn alt" onclick="exportStatementCSV()">تصدير Excel/CSV</button>
       </div>
       <p class="muted">الكشف يجمع الرصيد الافتتاحي والحركات قبل فترة العرض، ثم الفواتير والسندات أو سطور القيود داخل الفترة، برصيد جارٍ بعد كل حركة.</p>
@@ -968,18 +969,19 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <label class="muted">الشهر<input type="month" id="rMonth" onchange="renderReports()"></label>
       <button class="btn alt small" onclick="exportReportCSV()">تصدير التقرير الشامل CSV</button>
         <button class="btn alt small" onclick="exportAccountantPack()">🧮 حزمة تقارير المحاسب CSV</button>
-      <button class="btn alt small" onclick="printReport()">🖨️ طباعة التقرير الشامل</button></div>
+      <button class="btn alt small" onclick="printReport()">🖨️ طباعة / PDF — التقرير الشامل</button></div>
+      <p class="muted">للحفظ PDF: اضغط «طباعة / PDF» واختار «حفظ كـ PDF» من نافذة الطباعة.</p>
       <p class="muted">المبيعات والإيرادات الأخرى والمشتريات والمصروفات منفصلة من غير تكرار، والصافي وضريبة القيمة المضافة للربع في التقرير الشامل.</p>
     </div>
     <div class="grid" id="reportStats"></div>
     <div class="card"><h2>ضريبة القيمة المضافة — ربع الشهر المختار</h2><div id="vatReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💵 تقرير المبيعات والإيرادات — حسب البند</h2>
       <button class="btn alt small noprint" onclick="exportTxReportCSV('income')">تصدير تقرير المبيعات والإيرادات CSV</button>
-      <button class="btn alt small noprint" onclick="printTxReport('income')">🖨️ طباعة تقرير المبيعات والإيرادات</button></div>
+      <button class="btn alt small noprint" onclick="printTxReport('income')">🖨️ طباعة / PDF — تقرير المبيعات والإيرادات</button></div>
       <div id="incReport"></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">💸 تقرير المصروفات — حسب البند</h2>
       <button class="btn alt small noprint" onclick="exportTxReportCSV('expense')">تصدير تقرير المصروفات CSV</button>
-      <button class="btn alt small noprint" onclick="printTxReport('expense')">🖨️ طباعة تقرير المصروفات</button></div>
+      <button class="btn alt small noprint" onclick="printTxReport('expense')">🖨️ طباعة / PDF — تقرير المصروفات</button></div>
       <div id="catReport"></div></div>
     <div class="card"><h2>مستحقات غير مدفوعة</h2><div id="dueReport"></div></div>
     <div class="card"><h2>أعمار الديون والتدفق النقدي القادم</h2><div id="agingReport"></div></div>
@@ -1010,7 +1012,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
           </div>
           <div class="row noprint">
             <button class="btn" onclick="saveSettings()">💾 حفظ بيانات المنشأة</button>
-            <button class="btn alt" onclick="printCompanyProfile()">🖨️ طباعة ملف المنشأة</button>
+            <button class="btn alt" onclick="printCompanyProfile()">🖨️ طباعة / PDF — ملف المنشأة</button>
           </div>
         </div>
       </div>
@@ -1121,8 +1123,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
 
     <div class="card"><h2>🗂️ النسخ الاحتياطي</h2>
       <div class="row">
-        <button class="btn alt" onclick="exportJSON()">تنزيل نسخة احتياطية</button>
-        <label class="btn alt" style="cursor:pointer">استيراد نسخة<input type="file" accept=".json" class="hidden" onchange="importJSON(this)"></label>
+        <button class="btn alt" onclick="exportJSON()">💾 تنزيل نسخة احتياطية كاملة</button>
+        <button class="btn alt" onclick="exportAllExcel()">📊 تصدير كل البيانات Excel</button>
+        <label class="btn alt" style="cursor:pointer">استرجاع نسخة احتياطية<input type="file" accept=".json" class="hidden" onchange="importJSON(this)"></label>
         <button class="btn danger" onclick="resetDemo()">إرجاع البيانات التجريبية</button>
         <button class="btn danger" onclick="wipeAll()">مسح كل البيانات والبدء من الصفر</button>
       </div>
@@ -1993,6 +1996,52 @@ function download(name,content,type){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function exportJSON(){download("نسخة-فارسلي-الاحتياطية.json",JSON.stringify(db,null,2),"application/json")}
+/* ===== نسخة احتياطية كاملة + تصدير Excel لكل البيانات (النسختين) ===== */
+function exportEmployeesCSV(){
+  const rows=[["الاسم","المسمى","القسم","الجوال","رقم الإقامة","انتهاء الإقامة","رقم الجواز","انتهاء الجواز","التأمين الطبي","انتهاء التأمين","تاريخ التعيين","رقم العقد","الراتب الأساسي","بدل السكن","الحالة"],
+    ...(db.employees||[]).map(e=>[e.name,e.job,e.dept,e.phone,e.iqama,e.iqamaExp,e.passport,e.passportExp,e.insuranceCompany,e.insuranceExp,e.hire,e.contractNo,e.salary,e.housing,e.status])];
+  downloadCSV("العمال.csv",rows);
+}
+function exportInvoiceExcel(id){
+  const i=(db.invoices||[]).find(x=>x.id===id);if(!i)return;
+  const rows=[["فاتورة "+(i.type==="sale"?"مبيعات":"مشتريات")+" رقم",i.number],["التاريخ",i.date],
+    [i.type==="sale"?"العميل":"المورد",i.party],["البند",i.category||""],
+    ["المبلغ قبل الضريبة",Number(i.amount)||0],["خاضعة للضريبة",i.taxable?"خاضعة "+invoiceVatRate(i)+"%":"غير خاضعة"],
+    ["الضريبة",invVat(i)],["الإجمالي",invTotal(i)],["الحالة",i.paid?"مدفوعة":"غير مدفوعة"]];
+  downloadCSV("فاتورة-"+(i.type==="sale"?"مبيعات":"مشتريات")+"-"+i.number+".csv",rows);
+}
+function exportAllExcel(){
+  const inv=t=>(db.invoices||[]).filter(i=>i.type===t);
+  const sheets=[
+    ["العمال",[["الاسم","المسمى","القسم","الجوال","الإقامة","انتهاء الإقامة","الجواز","انتهاء الجواز","التأمين","انتهاء التأمين","التعيين","الراتب","بدل السكن","الحالة"],
+      ...(db.employees||[]).map(e=>[e.name,e.job,e.dept,e.phone,e.iqama,e.iqamaExp,e.passport,e.passportExp,e.insuranceCompany,e.insuranceExp,e.hire,e.salary,e.housing,e.status])]],
+    ["فواتير المبيعات",[["رقم الفاتورة","التاريخ","العميل","البند","قبل الضريبة","خاضعة","المدفوعة"],
+      ...inv("sale").map(i=>[i.number,i.date,i.party,i.category,i.amount,i.taxable?"خاضعة":"غير خاضعة",i.paid?"مدفوعة":"غير مدفوعة"])]],
+    ["فواتير المشتريات",[["رقم الفاتورة","التاريخ","المورد","البند","قبل الضريبة","خاضعة","المدفوعة"],
+      ...inv("purchase").map(i=>[i.number,i.date,i.party,i.category,i.amount,i.taxable?"خاضعة":"غير خاضعة",i.paid?"مدفوعة":"غير مدفوعة"])]],
+    ["العملاء",[["العميل","المسؤول","الجوال","الإيميل","الرقم الضريبي","السجل","حد الائتمان"],
+      ...(db.customers||[]).map(c=>[c.name,c.contact,c.phone,c.email,c.taxNumber,c.cr,c.creditLimit])]],
+    ["الموردين",[["المورد","المسؤول","الجوال","الإيميل","الرقم الضريبي","السجل","الرصيد الافتتاحي"],
+      ...(db.suppliers||[]).map(s=>[s.name,s.contact,s.phone,s.email,s.taxNumber,s.cr,s.opening])]],
+    ["المصروفات والإيرادات",[["النوع","التاريخ","البند","الجهة","المبلغ","طريقة الدفع","ملاحظات"],
+      ...(db.transactions||[]).map(t=>[t.type==="income"?"إيراد":"مصروف",t.date,t.category,t.party,t.amount,t.method,t.notes])]],
+    ["الرواتب",[["العامل","الشهر","الأساسي","البدلات","الخصومات","الصافي","المدفوع"],
+      ...(db.payroll||[]).map(r=>[empName(r.empId),r.month,r.basic,r.allow,r.deduct,r.net,r.paid?"مدفوع":"غير مدفوع"])]],
+    ["المخزون",[["الصنف","الكود","الباركود","التصنيف","الوحدة","المخزن","الكمية الافتتاحية","التكلفة","سعر البيع","المورد"],
+      ...(db.inventory||[]).map(i=>[i.name,i.sku,i.barcode,i.category,i.unit,i.warehouse,i.opening,i.cost,i.price,i.supplier])]],
+    ["سندات القبض والصرف",[["الرقم","النوع","التاريخ","الجهة","المبلغ","طريقة الدفع","المرجع"],
+      ...(db.vouchers||[]).map(v=>[v.number,v.type,v.date,v.party,v.amount,v.method,v.ref])]],
+    ["القيود اليومية",[["رقم القيد","التاريخ","البيان","الحساب","مدين","دائن"],
+      ...(db.journal||[]).flatMap(j=>(j.lines||[]).map(l=>[j.number,j.date,j.description,l.account,l.debit,l.credit]))]],
+  ];
+  const xesc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const cell=v=>`<Cell><Data ss:Type="${typeof v==="number"&&isFinite(v)?"Number":"String"}">${xesc(v)}</Data></Cell>`;
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+    sheets.map(([name,rows])=>`<Worksheet ss:Name="${xesc(name)}"><Table>${rows.map(r=>"<Row>"+r.map(cell).join("")+"</Row>").join("")}</Table></Worksheet>`).join("")+
+    "</Workbook>";
+  download("فارسلي-كل-البيانات-"+iso(today())+".xls",xml,"application/vnd.ms-excel");
+}
 function importJSON(input){
   const f=input.files[0];if(!f)return;
   f.text().then(t=>{const data=JSON.parse(t);
@@ -2114,7 +2163,8 @@ function renderInvoiceType(type){
    <td>${money(i.amount)}</td><td>${i.taxable?`<span class="badge b-green">خاضعة ${invoiceVatRate(i)}%</span>`:'<span class="badge">غير خاضعة</span>'}</td>
    <td>${money(invVat(i))}</td><td><b>${money(invTotal(i))}</b></td>
    <td>${i.paid?'<span class="badge b-green">مدفوعة</span>':'<span class="badge b-red">غير مدفوعة</span>'}</td>
-   <td class="noprint"><button class="btn alt small" onclick="printInvoice('${i.id}')">🖨️ طباعة</button>
+   <td class="noprint"><button class="btn alt small" onclick="printInvoice('${i.id}')">🖨️ طباعة / PDF</button>
+   <button class="btn alt small" onclick="exportInvoiceExcel('${i.id}')">📊 Excel</button>
    <button class="btn alt small" onclick="toggleInvoicePaid('${i.id}')">${i.paid?"إلغاء الدفع":"تم الدفع"}</button>
    <button class="btn danger small" onclick="deleteInvoice('${i.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش ${ui.title} في الشهر ده.</p>`;
 }
