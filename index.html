@@ -981,6 +981,19 @@ body:not(:has(>#loginOverlay:not(.hidden))) .wa-float .wa-ic{width:32px;height:3
 @media(max-width:680px){html[data-mode] main .grid>.card{flex-basis:100%}html[data-mode] main .form.journal-line{grid-template-columns:1fr}main .journal-line .btn.danger{grid-column:span 1}}
 @media print{main{padding-bottom:0!important}}
 
+/* 8.4: تحويل الغلاف للإنجليزي — ترتيب طبيعي وبلا عربي باقٍ أو فيض في الذيل */
+#loginOverlay[dir="ltr"] .login-top-controls{order:0;margin-left:auto;margin-right:0;justify-content:flex-end}
+#loginOverlay[dir="ltr"] .login-top-brand{order:-1}
+#loginOverlay[dir="ltr"] .login-links{margin-inline:auto}
+#loginOverlay[dir="ltr"] .login-row{gap:12px}
+#loginOverlay[dir="ltr"] .login-row label,#loginOverlay[dir="ltr"] .forgot-link{white-space:nowrap}
+@media(min-width:861px){
+ #loginOverlay[dir="ltr"] .cover-services li{min-width:0}
+ #loginOverlay[dir="ltr"] .cover-services .svc-txt{min-width:0}
+ #loginOverlay[dir="ltr"] .cover-services .svc-txt b{font-size:12.5px;overflow-wrap:break-word}
+ #loginOverlay[dir="ltr"] .cover-services .svc-txt small{font-size:9.5px;overflow-wrap:break-word}
+}
+
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
 html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
@@ -1057,7 +1070,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 8.3 — للمنشآت فقط
+      الإصدار 8.4 — للمنشآت فقط
     </div>
   </aside>
   <div class="content">
@@ -1854,7 +1867,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.3 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 8.4 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2094,7 +2107,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 8.3</div>
+      <div class="login-foot" style="width:100%">الإصدار 8.4</div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -3941,7 +3954,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 8.3":"Version 8.3",
+"الدولة":"Country","الإصدار 8.4":"Version 8.4",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3975,7 +3988,197 @@ const LOGIN_I18N={
 "🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة":"🎁 Free 14-day trial · Pay after the trial",
 "0 ريال":"SAR 0","99 ريال/شهر":"SAR 99/month","149 ريال/شهر":"SAR 149/month",
 "حتى 25 عاملًا":"Up to 25 employees","حتى 50 عاملًا":"Up to 50 employees",
-"الأساسية ⭐":"Basic ⭐","اضغط لعرض الباقات والمقارنة كاملة":"Tap to see all plans and the full comparison"
+"الأساسية ⭐":"Basic ⭐","اضغط لعرض الباقات والمقارنة كاملة":"Tap to see all plans and the full comparison",
+"الرئيسية":"Home",
+"الحسابات":"Accounting",
+"مسير رواتب وقسائم وبدلات":"Payroll runs, payslips and allowances",
+"إيرادات ومشتريات ومصروفات وضريبة":"Income, purchases, expenses and tax",
+"الدخول بعد كده بالإيميل والرقم السري اللي اخترته، ولو نسيته يوصلك رابط استعادة على إيميلك.":"After that, sign in with your email and the password you chose. If you forget it, a recovery link will be sent to your email.",
+"كل الأقسام مفتوحة 14 يوم: موظفين وحسابات وتقارير":"All sections open for 14 days: employees, accounting and reports",
+"إيرادات ومشتريات ومصروفات وسندات ومخزون وقيود":"Income, purchases, expenses, vouchers, inventory and journals",
+"إقرار ضريبي أربعة أرباع مربوط ببياناتك تلقائيًا":"Four-quarter tax return linked automatically to your data",
+"طباعة وتصدير Excel وPDF ونسخ احتياطي":"Printing, Excel and PDF export, and backup",
+"دعم واتساب ومتابعة أثناء التجربة":"WhatsApp support and follow-up during the trial",
+"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال. بياناتك محفوظة زي ما هي لو اشتركت، والدفع بعد التجربة بس.":"Free for up to 5 employees, then from SAR 99/month depending on employee count. Your data stays as it is if you subscribe, and you only pay after the trial.",
+"اكتب اسم المنشأة والإيميل والجوال والرقم السري":"Enter the establishment name, email, mobile and password",
+"اضغط حفظ وادخل على طول":"Tap Save and go straight in",
+"كمّل بيانات منشأتك وضيف عمالك وحساباتك":"Complete your establishment details and add your employees and accounts",
+"عايز تجرّب فارسلي لمنشأتك، أو تستفسر عن الاشتراك والباقات، أو محتاج مساعدة في حسابك؟ كلّمنا واتساب على طول، أو سيب بياناتك في النموذج وهنرجع لك.":"Want to try Faresly for your establishment, ask about subscriptions and plans, or need help with your account? Message us on WhatsApp, or leave your details in the form and we will get back to you.",
+"اضغط الزر وهيفتح واتساب برسالة جاهزة مكتوبة، كمّل فيها عدد عمالك ودولتك واللي محتاجه وابعتها.":"Tap the button and WhatsApp will open with a ready message — add your employee count, country and what you need, then send it.",
+"اسم المنشأة والدولة":"Establishment name and country",
+"عدد العمال تقريبًا":"Approximate number of employees",
+"اللي محتاجه: تجربة، اشتراك، أو مساعدة في الحساب":"What you need: trial, subscription, or account help",
+"قبل ما تكلمنا":"Before you contact us",
+"لو عايز تجرّب بنفسك الأول، التجربة المجانية 14 يوم بكل الأقسام ومن غير كود تحقق، والدفع بعد التجربة بس لو عجبك النظام.":"If you want to try it yourself first, the free trial is 14 days with all sections and no verification code, and you only pay after the trial if you like the system.",
+"نظام عربي واحد للموارد البشرية والحسابات، معمول للشركات والمؤسسات الصغيرة والمتوسطة في دول الخليج ومصر، عشان شغل المنشأة كله يبقى في مكان واحد بسيط بدل ملفات ودفاتر وبرامج متفرقة.":"One Arabic system for HR and accounting, built for small and medium companies and establishments in the Gulf countries and Egypt, so all your establishment's work is in one simple place instead of scattered files, ledgers and programs.",
+"بنجمع إدارة الموظفين والحسابات في نظام واحد: عمال ووثائق وتنبيهات انتهاء ورواتب وحضور وإجازات وعهد، وحسابات وإيرادات ومشتريات ومصروفات وسندات وموردين وعملاء ومخزون وقيود وإقرار ضريبي وتقارير.":"We bring employee management and accounting together in one system: employees, documents, expiry alerts, payroll, attendance, leave and custody, plus accounts, income, purchases, expenses, vouchers, suppliers, customers, inventory, journals, tax return and reports.",
+"صاحب المنشأة يشوف الصورة كاملة، وكل مستخدم بصلاحياته يشوف شغله بس، وكل حاجة قابلة للطباعة والتصدير.":"The owner sees the full picture, each user sees only their own work through their permissions, and everything can be printed and exported.",
+"مؤسسة أو شركة صغيرة ومتوسطة عندها عمال وحسابات":"A small or medium establishment or company with employees and accounts",
+"صاحب شغل عايز يتابع وثائق ورواتب ومستحقات من مكان واحد":"A business owner who wants to track documents, payroll and dues from one place",
+"محاسب أو موارد بشرية عايز شغل مرتب من غير تعقيد":"An accountant or HR officer who wants organized work without complexity",
+"منشأة في السعودية أو الخليج أو مصر بعملتها وضريبتها":"An establishment in Saudi Arabia, the Gulf or Egypt, with its own currency and tax",
+"🎯 بساطة حقيقية":"🎯 Real simplicity",
+"أقسام واضحة بأسماء مفهومة، من غير مصطلحات معقدة ولا خطوات زيادة.":"Clear sections with understandable names, no complex terms and no extra steps.",
+"إدارة موظفين وحسابات ببطاقتين كبار في الرئيسية":"Employee management and accounting in two large cards on the home page",
+"قوائم مرتبة توصّلك لأي خدمة بسرعة":"Organized menus that get you to any service quickly",
+"🔐 بياناتك أمانة":"🔐 Your data is a trust",
+"حساب لكل منشأة وصلاحيات لكل مستخدم.":"An account for each establishment and permissions for each user.",
+"دخول بالإيميل ورقم سري من اختيارك، من غير أكواد مزعجة":"Sign in with email and a password you choose, no annoying codes",
+"نسخ احتياطي تلقائي وتصدير كامل لبياناتك في أي وقت":"Automatic backup and full export of your data at any time",
+"💬 دعم ومتابعة":"💬 Support and follow-up",
+"مش بنبيع ونختفي، المتابعة والصيانة جزء من الخدمة.":"We do not sell and disappear — follow-up and maintenance are part of the service.",
+"دعم واتساب ورد على الاستفسارات":"WhatsApp support and answers to enquiries",
+"تحديثات وتحسينات مستمرة على النظام":"Continuous updates and improvements to the system",
+"💰 سعر واضح":"💰 Clear pricing",
+"تجربة قبل الدفع وسعر معلن من غير مفاجآت.":"Try before you pay, with a published price and no surprises.",
+"تجربة مجانية 14 يوم بكل الأقسام":"Free 14-day trial with all sections",
+"مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر":"Free for up to 5 employees, then from SAR 99/month",
+"فارسلي نظام واحد للمنشأة: إدارة الموظفين والحسابات مع بعض، من ملف العامل ووثائقه وراتبه، لحد الفواتير والمصروفات والإقرار الضريبي والتقارير. كل قسم تحت مشروح بيعمل إيه بالظبط.":"Faresly is one system for your establishment: employee management and accounting together, from the employee file, documents and salary to invoices, expenses, tax return and reports. Each section below explains exactly what it does.",
+"كل بيانات عمالك ووثائقهم ورواتبهم وإجازاتهم في مكان واحد، بتنبيهات قبل ما أي وثيقة تنتهي.":"All your employees' data, documents, salaries and leave in one place, with alerts before any document expires.",
+"👥 العمال":"👥 Employees",
+"ملف كامل لكل عامل في المنشأة.":"A complete file for every employee in the establishment.",
+"الاسم والمسمى والقسم ورقم الجوال والجنسية":"Name, job title, department, mobile number and nationality",
+"الإقامة والجواز والتأمين الطبي بأرقامهم وتواريخ الإصدار والانتهاء":"Iqama, passport and medical insurance with their numbers and issue and expiry dates",
+"العقد برقمه ونوعه وبدايته ونهايته، والراتب وبدل السكن والآيبان":"Contract number, type, start and end, plus salary, housing allowance and IBAN",
+"استيراد العمال دفعة واحدة من إكسل أو CSV بقالب جاهز":"Import employees in one batch from Excel or CSV with a ready template",
+"📄 الوثائق والتنبيهات":"📄 Documents & alerts",
+"ما تفوتكش وثيقة منتهية تاني.":"Never miss an expired document again.",
+"تنبيه قبل انتهاء الإقامة والجواز والتأمين والعقد بمدة تختارها":"Alerts before iqama, passport, insurance and contract expiry, with a lead time you choose",
+"وثائق المنشأة نفسها: السجل والرخص والملفات الرسمية":"The establishment's own documents: registration, licences and official files",
+"قائمة بالمنتهي والقريب من الانتهاء مرتبة بالأولوية":"A list of expired and soon-to-expire items, ordered by priority",
+"تنبيهات واتساب جاهزة للإرسال من صفحة الوثائق":"WhatsApp alerts ready to send from the documents page",
+"💰 الرواتب":"💰 Payroll",
+"مسير رواتب شهري محسوب وجاهز للطباعة.":"A monthly payroll run, calculated and ready to print.",
+"الأساسي والبدلات والخصومات وصافي الراتب لكل عامل":"Basic salary, allowances, deductions and net pay for every employee",
+"قسيمة راتب لكل موظف وطباعة المسير كامل":"A payslip for each employee and printing of the full payroll run",
+"ترحيل الإضافي من الحضور إلى المسير تلقائيًا":"Overtime carried automatically from attendance to the payroll run",
+"ملف رواتب تجهيزي للبنك":"A preparatory payroll file for the bank",
+"🌴 الإجازات وطلبات الخطابات":"🌴 Leave & letter requests",
+"إجازات وخطابات معتمدة وموثقة من الإدارة.":"Leave and letters approved and documented by management.",
+"تسجيل إجازة العامل واعتمادها أو رفضها وسجل كامل":"Record employee leave, approve or reject it, with a full history",
+"رصيد إجازة كل عامل ومتابعة اللي في إجازة دلوقتي":"Each employee's leave balance and who is on leave now",
+"خطاب تعريف بالراتب وشهادة خبرة بترويسة المنشأة":"Salary introduction letter and experience certificate on establishment letterhead",
+"طباعة الخطاب والشهادة بتوقيع وختم":"Print letters and certificates with signature and stamp",
+"🕘 الحضور والإضافي":"🕘 Attendance & overtime",
+"حضور يومي وإضافي يتحسب لوحده.":"Daily attendance and overtime calculated on its own.",
+"تسجيل حضور وانصراف وغياب لكل عامل":"Record attendance, departure and absence for every employee",
+"ساعات إضافي تتحسب وتترحّل للرواتب":"Overtime hours calculated and carried to payroll",
+"تسجيل موقع الحضور من الجوال مع رابط خريطة":"Record attendance location from mobile with a map link",
+"تقارير حضور شهرية":"Monthly attendance reports",
+"🧰 العهد والأصول":"🧰 Custody & assets",
+"كل عهدة معروف مع مين وترجع إمتى.":"Every custody item is known: who has it and when it returns.",
+"تسجيل العهدة والرقم التسلسلي وقيمتها وتاريخ تسليمها":"Record the item, serial number, value and handover date",
+"متابعة العهد المتأخرة واللي رجعت":"Track overdue custody items and returned ones",
+"ربط كل عهدة بالعامل المسؤول عنها":"Link each item to the employee responsible for it",
+"حسابات المنشأة كاملة: إيرادات ومشتريات ومصروفات وسندات ومخزون وقيود، وكلها مربوطة ببعضها وبالإقرار الضريبي.":"Complete establishment accounting: income, purchases, expenses, vouchers, inventory and journals, all linked together and to the tax return.",
+"🧾 فواتير الإيرادات":"🧾 Revenue invoices",
+"فواتير إيراد المنشأة، إيجار أو بيع أو خدمة.":"Your establishment's revenue invoices — rent, sale or service.",
+"رقم فاتورة تلقائي متسلسل لا يتكرر حتى بعد الحذف":"Automatic sequential invoice numbers that never repeat, even after deletion",
+"خاضعة للضريبة أو غير خاضعة، والضريبة والإجمالي يتحسبوا لوحدهم":"Taxable or non-taxable, with tax and total calculated automatically",
+"متابعة المدفوع والمستحق والمتأخر على كل عميل":"Track paid, due and overdue amounts for every customer",
+"طباعة الفاتورة بترويسة المنشأة وتصديرها Excel أو PDF":"Print invoices on establishment letterhead and export to Excel or PDF",
+"🛒 فواتير المشتريات":"🛒 Purchase invoices",
+"مشتريات المنشأة بفواتيرها الضريبية.":"Your establishment's purchases with their tax invoices.",
+"ترقيم تلقائي مستقل عن فواتير الإيرادات":"Automatic numbering independent of revenue invoices",
+"ضريبة مدخلات محسوبة وتدخل الإقرار الضريبي تلقائيًا":"Input tax calculated and included in the tax return automatically",
+"ربط كل فاتورة بالمورد ورصيده":"Link each invoice to the supplier and their balance",
+"سداد كلي أو جزئي بسند صرف":"Full or partial payment by payment voucher",
+"💸 المصروفات":"💸 Expenses",
+"كل مصاريف التشغيل محصورة في خانة واحدة.":"All operating expenses gathered in one place.",
+"مصروفات خاضعة للضريبة أو غير خاضعة بخيار واضح":"Taxable or non-taxable expenses with a clear option",
+"إيجار وكهرباء وصيانة وبنزين وضيافة وكل بنود التشغيل":"Rent, electricity, maintenance, fuel, hospitality and all operating items",
+"تدخل في إجمالي مصروفات الشهر والإقرار الضريبي":"Included in monthly expense totals and the tax return",
+"من غير تكرار مع فواتير المشتريات":"No duplication with purchase invoices",
+"🏭 الموردين والسندات":"🏭 Suppliers & vouchers",
+"سندات قبض وصرف مربوطة بالفواتير والأرصدة.":"Receipt and payment vouchers linked to invoices and balances.",
+"ملف مورد كامل ورصيد: مشتريات ناقص المدفوع":"Complete supplier file and balance: purchases minus payments",
+"سند قبض من عميل وسند صرف لمورد برقم وطريقة دفع ومرجع":"Receipt voucher from a customer and payment voucher to a supplier, with number, payment method and reference",
+"الدفع الجزئي يعلّم الفاتورة وحذف السند يرجّع حالتها":"Partial payment marks the invoice, and deleting the voucher restores its status",
+"طباعة السند بالمبلغ أرقامًا وحروفًا وكشف سندات الشهر":"Print vouchers with the amount in figures and words, plus a monthly voucher statement",
+"🤝 العملاء":"🤝 Customers",
+"ملفات عملاء وأرصدة ومتابعة تحصيل.":"Customer files, balances and collection follow-up.",
+"رصيد كل عميل من فواتيره وسندات قبضه":"Each customer's balance from their invoices and receipt vouchers",
+"حد ائتمان وتنبيه عند التجاوز والمتأخرات":"Credit limit with alerts on exceeding it and on overdue amounts",
+"كشف حساب عميل لأي فترة وطباعته":"Customer account statement for any period, ready to print",
+"📦 المخزون":"📦 Inventory",
+"أصناف وكميات وقيمة مخزون تحت عينك.":"Items, quantities and stock value under your eye.",
+"صنف بكود وباركود ووحدة ومخزن وتكلفة وسعر بيع":"Item with code, barcode, unit, warehouse, cost and sale price",
+"حركات دخول وخروج وتسوية ومنع خروج يتجاوز المتاح":"In, out and adjustment movements, with outgoing blocked beyond available stock",
+"تنبيه قرب النفاد وانتهاء الصلاحية":"Alerts for low stock and expiry dates",
+"قيمة المخزون بالتكلفة وبسعر البيع وتصدير وطباعة":"Stock value at cost and at sale price, with export and printing",
+"📒 القيود اليومية":"📒 Journal entries",
+"قيود محاسبية متوازنة مدين ودائن.":"Balanced accounting entries, debit and credit.",
+"قيد متعدد السطور بترقيم تلقائي ودليل حسابات ومركز تكلفة":"Multi-line entry with automatic numbering, chart of accounts and cost centre",
+"فرق مباشر ولا حفظ إلا والقيد متوازن":"Live difference, and no saving unless the entry balances",
+"بحث وتصدير وطباعة القيود":"Search, export and print journal entries",
+"🧾 كشف حساب":"🧾 Account statement",
+"كشف لأي عميل أو مورد أو حساب قيود.":"A statement for any customer, supplier or journal account.",
+"فترة تختارها ورصيد افتتاحي وحركات ورصيد ختامي":"A period you choose, opening balance, movements and closing balance",
+"طباعة وتصدير الكشف بترويسة المنشأة":"Print and export statements on establishment letterhead",
+"📊 التقارير":"📊 Reports",
+"صورة المنشأة المالية في أي شهر.":"Your establishment's financial picture in any month.",
+"إيرادات ومصروفات ورواتب وصافي ربح الشهر":"Income, expenses, payroll and net monthly profit",
+"ضريبة الربع وأعمار ديون العملاء والموردين":"Quarterly tax and ageing of customer and supplier debts",
+"تقرير شهر A4 بترويسة المنشأة وحزمة تقارير للمحاسب":"A4 monthly report on establishment letterhead and a report pack for the accountant",
+"تصدير Excel وCSV لكل قسم ولكل البيانات":"Excel and CSV export for every section and all data",
+"🧾 الإقرار الضريبي":"🧾 Tax return",
+"إقرار ضريبة القيمة المضافة أربعة أرباع جاهز بالأرقام.":"VAT return for four quarters, ready with the figures.",
+"مربوط تلقائيًا بالإيرادات والمشتريات والمصروفات":"Linked automatically to income, purchases and expenses",
+"خاضع وغير خاضع وضريبة مخرجات ومدخلات والصافي":"Taxable and non-taxable, output and input tax, and the net",
+"كل ربع لوحده وإجمالي السنة، وطباعة وتصدير":"Each quarter on its own plus the year total, with printing and export",
+"ملخص مبسط يتراجع مع المحاسب قبل التقديم الرسمي":"A simplified summary to review with your accountant before official filing",
+"بيانات منشأتك ومستخدمينك وصلاحياتهم، وحماية لبياناتك ونسخ احتياطي دائم.":"Your establishment data, users and their permissions, with data protection and permanent backup.",
+"🏢 بيانات المنشأة":"🏢 Establishment details",
+"هوية منشأتك الرسمية في كل مطبوعة.":"Your establishment's official identity on every printout.",
+"الشعار والاسم عربي وإنجليزي والسجل والرقم الضريبي والعنوان الوطني":"Logo, Arabic and English name, registration, tax number and national address",
+"الفروع والحسابات البنكية والآيبان المتحقق منه":"Branches, bank accounts and verified IBAN",
+"انتهاءات السجل والرخص تدخل التنبيهات تلقائيًا":"Registration and licence expiries enter alerts automatically",
+"طباعة ملف المنشأة A4":"Print the establishment file in A4",
+"🔐 المستخدمين والصلاحيات":"🔐 Users & permissions",
+"كل مستخدم يشوف شغله بس.":"Each user sees only their own work.",
+"أدوار: مالك ومدير وموارد بشرية ومحاسب ومشاهد":"Roles: owner, manager, HR, accountant and viewer",
+"صلاحيات أقسام قابلة للتعديل لكل مستخدم":"Section permissions adjustable for each user",
+"اعتماد الإجازات والخطابات للمالك والمدير والموارد البشرية":"Leave and letter approval for owner, manager and HR",
+"🎁 عملاء التجربة":"🎁 Trial customers",
+"متابعة من جرّب فارسلي قبل ما تخلص تجربته.":"Follow up with those trying Faresly before their trial ends.",
+"بداية التجربة ونهايتها والمتبقي لكل عميل":"Trial start, end and remaining time for each customer",
+"تنبيه قبل انتهاء التجربة وزر واتساب للمتابعة":"Alert before trial expiry and a WhatsApp follow-up button",
+"🗂️ نسخ احتياطي وتصدير":"🗂️ Backup & export",
+"بياناتك محفوظة وتقدر تاخدها معاك.":"Your data is saved and you can take it with you.",
+"نسخ احتياطي تلقائي واسترجاع بضغطة":"Automatic backup and one-tap restore",
+"تصدير Excel للعمال والفواتير والعملاء والموردين والرواتب والمخزون والقيود والسندات":"Excel export for employees, invoices, customers, suppliers, payroll, inventory, journals and vouchers",
+"ملف كل البيانات بأوراق منفصلة ونسخة JSON للاسترجاع":"All-data file with separate sheets and a JSON copy for restore",
+"طباعة وحفظ PDF للفواتير والتقارير والكشوف":"Print and save invoices, reports and statements as PDF",
+"🌍 دول الخليج ومصر":"🌍 Gulf countries & Egypt",
+"عملة وضريبة كل دولة من اختيارك.":"Each country's currency and tax, as you choose.",
+"السعودية والإمارات والكويت وقطر والبحرين وعُمان ومصر":"Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman and Egypt",
+"نسبة الضريبة تتظبط حسب الدولة وتتحفظ مع كل فاتورة":"Tax rate set by country and saved with each invoice",
+"عربي وإنجليزي في صفحات الدخول والتعريف":"Arabic and English on the sign-in and introduction pages",
+"💬 دعم ومتابعة وصيانة":"💬 Support, follow-up & maintenance",
+"مش هتتساب لوحدك بعد الاشتراك.":"You will not be left alone after subscribing.",
+"دعم واتساب من داخل النظام":"WhatsApp support from inside the system",
+"متابعة وصيانة وتحديثات مستمرة":"Continuous follow-up, maintenance and updates",
+"تنبيهات قبل انتهاء التجربة والوثائق":"Alerts before trial and document expiry",
+"جرّب كل الأقسام مجانًا 14 يوم قبل أي دفع، والدفع بعد التجربة. مجاني حتى 5 عمال، وبعدها من 99 ريال/شهر حسب عدد العمال، ولكل دولة عملتها وسعرها.":"Try all sections free for 14 days before any payment, and pay after the trial. Free for up to 5 employees, then from SAR 99/month depending on employee count, with each country having its own currency and price.",
+"تجربة مجانية 14 يوم":"Free 14-day trial",
+"بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:":"With all sections before any payment, then choose the right plan:",
+"كل الأقسام + فواتير وضريبة":"All sections + invoices and tax",
+"كل الأقسام + مخزون وقيود":"All sections + inventory and journals",
+"دعم ومتابعة أولوية":"Priority support and follow-up",
+"المقارنة":"Comparison",
+"العمال":"Employees",
+"حتى 5":"Up to 5",
+"حتى 25":"Up to 25",
+"حتى 50":"Up to 50",
+"موارد بشرية ورواتب وإجازات":"HR, payroll and leave",
+"حسابات وفواتير وضريبة وتقارير":"Accounting, invoices, tax and reports",
+"مخزون وقيود يومية وكشف حساب":"Inventory, journal entries and account statements",
+"أولوية":"Priority",
+"الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.":"Prices are for Saudi Arabia, and each country has its own currency and price. More than 50 employees? Message us on WhatsApp and we will arrange a suitable price.",
+"اللغة / Language":"Language",
+"تواصل واتساب":"Contact on WhatsApp",
+"خدمات فارسلي السريعة":"Faresly quick services",
+"شعار فارسلي — الحصان":"Faresly logo — the horse"
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
@@ -4002,6 +4205,10 @@ function applyLoginLang(){
     if(!el.dataset.arLabel)el.dataset.arLabel=el.getAttribute("aria-label");
     const ar=el.dataset.arLabel;el.setAttribute("aria-label",loginLang==="en"?(LOGIN_I18N[ar]||ar):ar);
   });
+  ov.querySelectorAll("[alt]").forEach(el=>{if(!el.dataset.arAlt)el.dataset.arAlt=el.getAttribute("alt");const ar=el.dataset.arAlt;el.setAttribute("alt",loginLang==="en"?(LOGIN_I18N[ar]||ar):ar)});
+  document.querySelectorAll(".wa-float .wa-txt").forEach(el=>el.textContent=loginLang==="en"?"WhatsApp":"واتساب");
+  document.querySelectorAll(".wa-float").forEach(el=>el.setAttribute("aria-label",loginLang==="en"?"Contact on WhatsApp":"تواصل واتساب"));
+  document.title=loginLang==="en"?"Faresly — HR & Accounting for any company or establishment":"فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة";
   loginUserLabel.textContent=tLogin("البريد الإلكتروني");
   renderLoginCountry();
 }
