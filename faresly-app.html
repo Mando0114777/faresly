@@ -351,12 +351,20 @@ body.employee-view .nav-submenu{display:block}
 
 /* علامة مائية: حرف F داخل دائرة الشعار، خفيفة ومتكررة في خلفية كل الصفحات */
 :root{--wm:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27190%27%20height%3D%27190%27%20viewBox%3D%270%200%20190%20190%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2795%27%20r%3D%2738%27%20stroke%3D%27%230b5c4a%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M82%20122%20V70%27%20stroke%3D%27%230b5c4a%27%20stroke-width%3D%278%27%2F%3E%3Cpath%20d%3D%27M82%2072%20H114%27%20stroke%3D%27%23b98a1c%27%20stroke-width%3D%278%27%2F%3E%3Cpath%20d%3D%27M82%2096%20H104%27%20stroke%3D%27%23b98a1c%27%20stroke-width%3D%278%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27118%27%20cy%3D%2772%27%20r%3D%274.5%27%20fill%3D%27%230b5c4a%27%2F%3E%3C%2Fsvg%3E")}
-body::before,#loginOverlay::before{content:"";position:fixed;inset:0;background-image:var(--wm);background-repeat:repeat;background-size:190px 190px;opacity:.055;pointer-events:none;z-index:0}
+body::before,#loginOverlay::before{content:"";position:fixed;inset:0;background-image:var(--wm);background-repeat:repeat;background-size:118px 118px;opacity:.07;pointer-events:none;z-index:0}
 .shell{position:relative;z-index:1}
 #loginOverlay>*{position:relative;z-index:1}
 @media print{body::before,#loginOverlay::before{display:none!important}}
 
-/* ===== 4.3 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
+.wa-float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#128c4a;color:#fff!important;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(8,63,51,.35);font-size:15px}
+.wa-float:hover{background:#0b6e3a}
+.trial-alert{border:2px solid #d97706;background:#fff7e6;border-radius:12px;padding:16px 18px;margin-bottom:22px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.price-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.price-table th,.price-table td{padding:10px;border-bottom:1px solid var(--line2);text-align:center}
+.price-table td:first-child,.price-table th:first-child{text-align:start;font-weight:700}
+body[data-page="trials"]{--page:#0b5c4a;--page-soft:#e7f2ec;--page-deep:#083f33}
+
+/* ===== 4.4 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 html[data-mode="app"] .shell{display:block}
 html[data-mode="app"] .sidebar{display:none!important}
@@ -461,11 +469,12 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <div class="nav-submenu" data-submenu="org">
       <button data-tab="settings" data-group="org"><span class="no">18</span><span class="ic">🏢</span> بيانات المنشأة</button>
       <button data-tab="users" data-group="org"><span class="no">19</span><span class="ic">🔐</span> المستخدمين والصلاحيات</button>
+      <button data-tab="trials" data-group="org"><span class="no">20</span><span class="ic">🎁</span> عملاء التجربة</button>
       </div>
     </nav>
     <div class="side-foot">
       مجاني حتى <b>5 عمال</b>، وبعدها اشتراك <b>99–149 ريال/شهر</b>.<br>
-      الإصدار 4.3 — فارسلي أعمال وفارسلي أفراد
+      الإصدار 4.4 — فارسلي أعمال وفارسلي أفراد
     </div>
   </aside>
   <div class="content">
@@ -513,6 +522,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       </div>
     </div>
     <div class="grid" id="stats"></div>
+    <div id="trialAlert"></div>
     <div class="trial-banner noprint"><div><b id="trialTitle">🎁 تجربة مجانية 14 يوم</b><br><span id="trialText">جرّب كل الأقسام الأول، والدفع بعد التجربة.</span></div><button class="btn alt" onclick="whatsappSupport()">💬 دعم واتساب</button></div>
     <div class="card noprint"><h2>💡 كل الأفكار في مكان واحد</h2><div class="idea-grid">
       <div class="idea"><b>🎁 تجربة 14 يوم</b><p>كل الأقسام مفتوحة للتجربة قبل أي دفع.</p></div>
@@ -1236,8 +1246,15 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="card"><h2>المستخدمين</h2><div id="userList" style="overflow-x:auto"></div></div>
     <div class="card"><h2>📋 مصفوفة الأدوار</h2><div id="roleMatrix" style="overflow-x:auto"></div></div>
   </section>
+  <section id="tab-trials" class="hidden">
+    <div class="card"><h2>🎁 لوحة متابعة عملاء التجربة</h2>
+      <p class="muted">كل من سجّل حسابًا أو طلب التواصل، وتاريخ بداية تجربته ونهايتها والمتبقي منها، مع زر واتساب لمتابعته قبل ما تخلص تجربته.</p>
+      <div class="grid" id="trialStats"></div>
+      <div id="trialList" style="overflow-x:auto"></div>
+    </div>
+  </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.3 · فارسلي أعمال وفارسلي أفراد</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 4.4 · فارسلي أعمال وفارسلي أفراد</span></footer>
   </div>
 </div>
 
@@ -1368,15 +1385,24 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
  <div class="login-page hidden" id="loginPagePricing">
         <button type="button" class="back-btn" onclick="closeLoginPage()">→ رجوع لتسجيل الدخول</button>
         <h2>الباقات</h2>
+        <p><b>تجربة مجانية 14 يوم</b> بكل الأقسام قبل أي دفع، وبعدها اختار الباقة المناسبة:</p>
         <div class="price-grid">
-          <div class="price-card"><b>مجانية</b><div class="amount">مجاني</div><span>حتى 5 عمال<br>كل الأقسام للتجربة</span></div>
-          <div class="price-card hot"><b>الأساسية</b><div class="amount">99 ريال</div><span>شهريًا<br>موارد بشرية وحسابات</span></div>
-          <div class="price-card"><b>الشاملة</b><div class="amount">149 ريال</div><span>شهريًا<br>عمال أكثر وحسابات أكبر</span></div>
+          <div class="price-card"><b>مجانية</b><div class="amount">0 ريال</div><span>حتى 5 عمال<br>موارد بشرية وحسابات<br>بوابة موظف وتقارير</span></div>
+          <div class="price-card hot"><b>الأساسية ⭐</b><div class="amount">99 ريال</div><span>شهريًا<br>حتى 25 عاملًا<br>كل الأقسام + فواتير وضريبة<br>دعم واتساب</span></div>
+          <div class="price-card"><b>الشاملة</b><div class="amount">149 ريال</div><span>شهريًا<br>حتى 50 عاملًا<br>كل الأقسام + مخزون وقيود<br>دعم ومتابعة أولوية</span></div>
         </div>
-        <p style="margin-top:12px">السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.</p>
+        <table class="price-table"><tr><th>المقارنة</th><th>مجانية</th><th>الأساسية</th><th>الشاملة</th></tr>
+        <tr><td>العمال</td><td>حتى 5</td><td>حتى 25</td><td>حتى 50</td></tr>
+        <tr><td>موارد بشرية ورواتب وبوابة موظف</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>حسابات وفواتير وضريبة وتقارير</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>مخزون وقيود يومية وكشف حساب</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>دعم واتساب</td><td>—</td><td>✓</td><td>أولوية</td></tr></table>
+        <p style="margin-top:12px">الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 50 عاملًا؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
+        <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 4.3</div>
+      <div class="login-foot" style="width:100%">الإصدار 4.4</div>
 </div>
+<a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬 واتساب</a>
 <div id="printArea" aria-hidden="true"></div>
 <script>
 "use strict";
@@ -1458,9 +1484,9 @@ const money=n=>Number(n||0).toLocaleString("ar-EG",{maximumFractionDigits:2})+" 
 function daysLeft(dateStr){if(!dateStr)return null;const d=new Date(dateStr+"T00:00:00");return Math.round((d-today())/86400000)}
 
 const hashPin=pin=>{let h=5381;const str="mawaridi:"+String(pin);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return "h"+h.toString(36)};
-const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير المبيعات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",settings:"بيانات المنشأة",portal:"بوابة الموظف",users:"المستخدمين والصلاحيات"};
+const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير المبيعات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",settings:"بيانات المنشأة",portal:"بوابة الموظف",users:"المستخدمين والصلاحيات",trials:"عملاء التجربة"};
 const ALL_TABS=Object.keys(TAB_LABELS);
-const TAB_GROUPS={home:"الرئيسية",employees:"إدارة الموظفين",docs:"إدارة الموظفين",payroll:"إدارة الموظفين",leaves:"إدارة الموظفين",attendance:"إدارة الموظفين",custody:"إدارة الموظفين",portal:"إدارة الموظفين",sales:"الحسابات",purchases:"الحسابات",expenses:"الحسابات",suppliers:"الحسابات",customers:"الحسابات",inventory:"الحسابات",journal:"الحسابات",statement:"الحسابات",reports:"الحسابات",settings:"إدارة المنشأة",users:"إدارة المنشأة"};
+const TAB_GROUPS={home:"الرئيسية",employees:"إدارة الموظفين",docs:"إدارة الموظفين",payroll:"إدارة الموظفين",leaves:"إدارة الموظفين",attendance:"إدارة الموظفين",custody:"إدارة الموظفين",portal:"إدارة الموظفين",sales:"الحسابات",purchases:"الحسابات",expenses:"الحسابات",suppliers:"الحسابات",customers:"الحسابات",inventory:"الحسابات",journal:"الحسابات",statement:"الحسابات",reports:"الحسابات",settings:"إدارة المنشأة",users:"إدارة المنشأة",trials:"إدارة المنشأة"};
 const ROLES={
  owner:{label:"مالك / مدير عام",perms:ALL_TABS},
  manager:{label:"مدير",perms:["home","employees","docs","payroll","leaves","attendance","custody","reports","portal"]},
@@ -1637,6 +1663,8 @@ function renderHome(){
   const tt=document.getElementById("trialTitle"),tx=document.getElementById("trialText");
   if(tt)tt.textContent=trialLeft>0?("🎁 باقي "+trialLeft+" يوم في التجربة المجانية"):"🎁 خلصت فترة التجربة المجانية";
   if(tx)tx.textContent=trialLeft>0?"كل الأقسام مفتوحة للتجربة، والدفع بعد التجربة.":"الدفع والاشتراك بعد التجربة، وبياناتك محفوظة زي ما هي.";
+  const ta=document.getElementById("trialAlert");
+  if(ta)ta.innerHTML=trialLeft<=3?`<div class="trial-alert noprint"><div><b>${trialLeft>0?("⏰ تجربتك المجانية هتخلص بعد "+trialLeft+" يوم"):"⏰ خلصت تجربتك المجانية"}</b><br><span class="muted">اشترك عشان تكمل من غير توقف، وبياناتك محفوظة زي ما هي.</span></div><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/966591164545?text=${encodeURIComponent("السلام عليكم، عايز أشترك في فارسلي بعد التجربة لمنشأة "+(db.settings.company||""))}">اشترك واتساب</a></div>`:"";
   document.getElementById("todayLine").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const active=db.employees.filter(e=>e.status!=="ended");
   const docs=allDocs();
@@ -3014,7 +3042,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "الشاملة":"Complete","149 ريال":"SAR 149","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 4.3":"Version 4.3",
+"الدولة":"Country","الإصدار 4.4":"Version 4.4",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -3601,9 +3629,35 @@ function printContractAck(){const e=portalEmployee();if(!e){alert("مفيش عا
    ${e.contractSignature?`<h3>توقيع الموظف الإلكتروني</h3><img class="sig-img" src="${e.contractSignature}" alt="توقيع الموظف">`:`<p class="muted">لسه الموظف ما وقّعش إلكترونيًا من بوابته.</p>`}
    <div class="sign-row"><div>توقيع المنشأة</div><div>توقيع الموظف</div></div>`)}
 
+function trialCustomers(){
+  const rows=new Map();
+  const add=r=>{const key=(r.email||r.phone||r.name||"").toLowerCase();if(!key)return;const old=rows.get(key)||{};rows.set(key,{...old,...Object.fromEntries(Object.entries(r).filter(([,v])=>v))})};
+  try{(JSON.parse(safeGet("mawaridi_contact_requests")||"[]")).forEach(r=>add({name:r.name,email:r.email||"",phone:r.phone||"",type:r.type==="signup"?"تسجيل حساب":"طلب تواصل",at:(r.at||"").slice(0,10)}))}catch(e){}
+  (db.users||[]).filter(u=>u.trialEnds||u.createdAt).forEach(u=>add({name:u.name,email:u.email||u.username,phone:"",type:"تسجيل حساب",at:u.createdAt||"",ends:u.trialEnds||""}));
+  return [...rows.values()].map(r=>{
+    const start=r.at||iso(today());const end=r.ends||(()=>{const d=new Date(start+"T00:00:00");d.setDate(d.getDate()+14);return iso(d)})();
+    return {...r,start,end,left:daysLeft(end)};
+  }).sort((a,b)=>a.left-b.left);
+}
+function renderTrials(){
+  const el=document.getElementById("trialList");if(!el)return;
+  const rows=trialCustomers();
+  const active=rows.filter(r=>r.left>3).length,soon=rows.filter(r=>r.left>=0&&r.left<=3).length,ended=rows.filter(r=>r.left<0).length;
+  document.getElementById("trialStats").innerHTML=`
+    <div class="card"><div class="stat">${rows.length}</div><div class="label">عميل تجربة</div></div>
+    <div class="card"><div class="stat green">${active}</div><div class="label">تجربته شغالة</div></div>
+    <div class="card"><div class="stat orange">${soon}</div><div class="label">هتخلص خلال 3 أيام</div></div>
+    <div class="card"><div class="stat red">${ended}</div><div class="label">خلصت تجربته</div></div>`;
+  el.innerHTML=rows.length?`<table><tr><th>المنشأة / العميل</th><th>الإيميل</th><th>الجوال</th><th>النوع</th><th>بداية التجربة</th><th>نهايتها</th><th>المتبقي</th><th>متابعة</th></tr>${rows.map(r=>{
+    const phone=String(r.phone||"").replace(/[^0-9]/g,"");const wa=phone?("https://wa.me/"+(phone.startsWith("966")||phone.startsWith("20")?phone:"966"+phone.replace(/^0/,""))+"?text="+encodeURIComponent("السلام عليكم "+(r.name||"")+"، معاك فارسلي. تجربتك المجانية "+(r.left>=0?("باقي عليها "+r.left+" يوم"):"خلصت")+"، تحب نكمل الاشتراك؟")):"";
+    const badge=r.left<0?'<span class="badge b-red">خلصت</span>':r.left<=3?'<span class="badge b-orange">باقي '+r.left+' يوم</span>':'<span class="badge b-green">باقي '+r.left+' يوم</span>';
+    return `<tr><td><b>${esc(r.name||"—")}</b></td><td dir="ltr">${esc(r.email||"—")}</td><td dir="ltr">${esc(r.phone||"—")}</td><td>${esc(r.type||"")}</td><td>${esc(r.start)}</td><td>${esc(r.end)}</td><td>${badge}</td><td>${wa?`<a class="btn small" style="text-decoration:none" target="_blank" rel="noopener" href="${wa}">واتساب</a>`:"—"}</td></tr>`}).join("")}</table>`
+    :'<p class="muted">لسه مفيش عملاء تجربة مسجلين على الجهاز ده. أول ما حد يسجل حساب أو يطلب التواصل هيظهر هنا.</p>';
+}
+
 function renderAll(){
   fillEmpSelects();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();
-  renderProfile();renderLetterRequests();renderPortal();renderUsers();applyPermissions();initSignaturePad();renderSavedSignature();renderAutoBackupInfo();
+  renderProfile();renderLetterRequests();renderPortal();renderUsers();renderTrials();applyPermissions();initSignaturePad();renderSavedSignature();renderAutoBackupInfo();
 }
 pMonth.value=iso(today()).slice(0,7);
 incMonth.value=expMonth.value=siMonth.value=piMonth.value=rMonth.value=iso(today()).slice(0,7);
@@ -3639,7 +3693,7 @@ if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(l
 const APP_SHEETS={
  labor:{title:"👥 إدارة الموظفين",items:[["employees","👥","العمال"],["docs","📄","الوثائق والتنبيهات"],["payroll","💰","الرواتب"],["leaves","🌴","الإجازات وطلبات الخطابات"],["attendance","🕘","الحضور والإضافي"],["custody","🧰","العهد والأصول"],["portal","🪪","بوابة الموظف"]]},
  accounts:{title:"🧮 الحسابات",items:[["sales","🧾","فواتير المبيعات"],["purchases","🛒","فواتير المشتريات"],["expenses","💸","المصروفات"],["suppliers","🏭","الموردين والسندات"],["customers","🤝","العملاء"],["inventory","📦","المخزون"],["journal","📒","القيود اليومية"],["statement","🧾","كشف حساب"],["reports","📊","التقارير"]]},
- more:{title:"☰ المزيد",items:[["settings","🏢","بيانات المنشأة"],["users","🔐","المستخدمين والصلاحيات"],["__logout","🚪","تسجيل الخروج"]]}
+ more:{title:"☰ المزيد",items:[["settings","🏢","بيانات المنشأة"],["users","🔐","المستخدمين والصلاحيات"],["trials","🎁","عملاء التجربة"],["__logout","🚪","تسجيل الخروج"]]}
 };
 function appCloseSheet(){document.getElementById("appSheet")?.classList.remove("open");document.getElementById("appScrim")?.classList.remove("open")}
 function appGo(t){appCloseSheet();goTab(t);appSyncNav()}
