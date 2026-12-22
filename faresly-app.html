@@ -2277,7 +2277,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.0 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.1 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2552,7 +2552,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.0</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.1</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -2590,7 +2590,11 @@ const FARESLY_ONLINE={supabaseUrl:"https://vcswqmgjltoupnbzwrtp.supabase.co",sup
 let onlineSession=null,onlineOrgId=null,onlineSaveTimer=null,onlineSaving=false;
 const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAnonKey);
 async function sbFetch(path,opts={}){
-  const r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}});
+  const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=ctl?setTimeout(()=>{try{ctl.abort()}catch(e){}},20000):null;
+  let r;
+  try{r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,...(ctl?{signal:ctl.signal}:{}),headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}})}
+  finally{if(timer)clearTimeout(timer)}
   const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
   if(!r.ok){const e=new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));e.status=r.status;throw e}
   return data;
@@ -2615,7 +2619,7 @@ async function restoreOnlineSession(){
     if(!data||!data.access_token)throw new Error("no_session");
     onlineSession=data;persistOnlineSession(saved.email);
     await onlineLoad();onlineEnter(saved.email);return true;
-  }catch(e){clearOnlineSession();return false}
+  }catch(e){if(!currentUser)clearOnlineSession();return false}
 }
 async function onlineEnsureOrg(name){
   const uidUser=onlineSession.user.id;
@@ -5213,7 +5217,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.0":"Version 12.0",
+"الدولة":"Country","الإصدار 12.1":"Version 12.1",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5616,7 +5620,7 @@ function doLogin(){
   if(loginInFlight)return;
   try{loginBtn.disabled=false;loginBtn.textContent=tLogin("جاري الدخول…");loginError.textContent=""}catch(e){}
   try{
-    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value);
+    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value).trim();
     if(!username||!pin){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
     const localUser=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
     const localMatches=!!(localUser&&localUser.pinHash===hashPin(pin));
@@ -5635,7 +5639,12 @@ function doLogin(){
       }).catch(err=>{
         loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
         const invalid=err&&(err.status===400||err.status===401||/invalid|credentials|password/i.test(String(err.message||"")));
-        if(!invalid&&localMatches&&localUser.role==="owner"){enterLocalUser(localUser,username);return}
+        /* 12.1: كلمة سر المالك المحفوظة على جهازه تدخّله حتى لو الأونلاين رفضها
+           (حساب اتعمل محليًا قبل الأونلاين أو كلمة سره الأونلاين مختلفة) —
+           ده كان سلوك ما قبل 11.9، وبدونه صاحب الجهاز نفسه بيتمنع من الدخول. */
+        if(localMatches&&localUser.role==="owner"){clearOnlineSession();enterLocalUser(localUser,username);return}
+        /* الدخول الأونلاين نجح لكن تحميل بيانات المنشأة وقع: ادخل بالبيانات المحفوظة على الجهاز بدل المنع */
+        if(onlineSession&&localUser&&localUser.role==="owner"){enterLocalUser(localUser,username);return}
         loginFeedback(invalid?tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"):tLogin("ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني"));
         if(invalid)loginPin.select();
       });
