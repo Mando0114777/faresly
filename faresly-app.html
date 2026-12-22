@@ -2057,13 +2057,19 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
   <section id="tab-vat" class="hidden">
     <div class="card noprint"><div class="row"><h2 style="flex:1">🧾 إقرار ضريبة القيمة المضافة — السعودية (أربعة أرباع)</h2>
       <label class="muted">السنة<input type="number" id="vatYear" min="2020" max="2100" onchange="renderVatReturn()"></label>
-      <button class="btn alt small" onclick="printVatReturn('print')">🖨️ طباعة السنة كلها</button>
-      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF السنة كلها</button>
-      <button class="btn alt small" onclick="exportVatExcel()">📊 Excel السنة كلها</button></div>
+      <button class="btn alt small" onclick="printVatReturn('print')">🖨️ طباعة الأربعة مع بعض</button>
+      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF الأربعة مع بعض</button>
+      <button class="btn alt small" onclick="exportVatExcel()">📊 Excel الأربعة مع بعض</button></div>
       <p class="muted">كل ربع ضريبي لوحده تحت: افتحه واطبعه أو طلّعه PDF أو Excel لوحده. المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة في شهور الربع بس: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
     </div>
+    <div class="card noprint" id="vatQuartersHead" style="border:2px solid #d9a441;background:linear-gradient(180deg,#fffaf0,#fff)">
+      <div class="row"><h2 style="flex:1">🧾 الأربعة أرباع — كل ربع لوحده تحت بعض</h2>
+      <button class="btn small" onclick="printVatReturn('print')">🖨️ طباعة الأربعة مع بعض</button>
+      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF الأربعة مع بعض</button></div>
+      <p class="muted">كل بطاقة ربع لوحدها: الأول، الثاني، الثالث، الرابع. من كل بطاقة تقدر تطبع الربع ده لوحده، أو تطبع الأربعة مع بعض من الزر اللي فوق.</p>
+    </div>
+    <div class="grid" id="vatQuarterCards" style="grid-template-columns:minmax(0,1fr)"></div>
     <div class="grid" id="vatStats"></div>
-    <div class="grid" id="vatQuarterCards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
     <div class="card" data-report-card><h2>تفاصيل السنة كلها — الأربعة أرباع جنب بعض</h2><div id="vatReturnList" style="overflow-x:auto"></div></div>
   </section>
 
@@ -2284,7 +2290,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.4 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.5 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2559,7 +2565,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.4</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.5</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -5513,7 +5519,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.4":"Version 12.4",
+"الدولة":"Country","الإصدار 12.5":"Version 12.5",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -6367,6 +6373,24 @@ try{
   restoreOnlineSession();
 }catch(e){}
 if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(le&&!le.textContent)le.textContent=tLogin("ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس")}
+</script>
+<script>
+(function fareslyFreshCheck(){
+  try{
+    if(!/^https?:$/.test(location.protocol))return;
+    const cur=(document.body.innerText.match(/الإصدار\s*([0-9]+\.[0-9]+)/)||[])[1];
+    if(!cur||sessionStorage.getItem('fareslyFreshChecked')===cur)return;
+    sessionStorage.setItem('fareslyFreshChecked',cur);
+    fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+      const next=(t.match(/الإصدار\s*([0-9]+\.[0-9]+)/)||[])[1];
+      const num=v=>v.split('.').reduce((a,x)=>a*100+Number(x),0);
+      if(next&&num(next)>num(cur)&&sessionStorage.getItem('fareslyFreshReload')!==next){
+        sessionStorage.setItem('fareslyFreshReload',next);
+        location.replace(location.pathname+'?v='+next);
+      }
+    }).catch(()=>{});
+  }catch(e){}
+})();
 </script>
 
 <nav class="app-bottomnav hiddenbar noprint" id="appBottomNav" aria-label="تنقل التطبيق">
