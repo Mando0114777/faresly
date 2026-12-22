@@ -2239,7 +2239,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.8 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.9 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2301,7 +2301,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
           <label><input type="checkbox" id="loginRemember"> تذكّرني</label>
           <button type="button" class="forgot-link" onclick="showLoginInfo('forgot')">نسيت كلمة المرور؟</button>
         </div>
-        <button class="btn login-btn" id="loginBtn" type="button">دخول</button>
+        <button class="btn login-btn" id="loginBtn" type="button" onclick="doLogin()">دخول</button>
         <p id="loginError" role="alert"></p>
       </form>
       <div class="login-or">جديد على فارسلي؟</div>
@@ -2326,7 +2326,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p>اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.</p>
         <form id="forgotForm" novalidate onsubmit="event.preventDefault();sendPasswordReset()">
           <div class="field"><label for="forgotEmail">البريد الإلكتروني *</label><input id="forgotEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
-          <button class="btn login-btn" id="forgotBtn" type="button">ابعت رابط الاستعادة</button>
+          <button class="btn login-btn" id="forgotBtn" type="button" onclick="sendPasswordReset()">ابعت رابط الاستعادة</button>
           <p id="forgotDone" role="status"></p>
         </form>
         <p>لو حسابك تابع لمنشأة، اطلب من مالك المنشأة أو الموارد البشرية تعيين كلمة سر جديدة من تبويب «المستخدمون والصلاحيات».</p>
@@ -2336,7 +2336,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p>وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.</p>
         <form id="resetForm" novalidate onsubmit="event.preventDefault();submitNewPassword()">
           <div class="field"><label for="resetPass">كلمة السر الجديدة *</label><input id="resetPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-          <button class="btn login-btn" id="resetBtn" type="button">حفظ كلمة السر الجديدة</button>
+          <button class="btn login-btn" id="resetBtn" type="button" onclick="submitNewPassword()">حفظ كلمة السر الجديدة</button>
           <p id="resetDone" role="status"></p>
         </form>
       </div>
@@ -2352,7 +2352,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
             <div class="field"><label for="signupEmail">البريد الإلكتروني *</label><input id="signupEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
             <div class="field"><label for="signupPhone">رقم الجوال *</label><input id="signupPhone" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left" inputmode="tel" autocomplete="tel"></div>
             <div class="field"><label for="signupPass">الرقم السري *</label><input id="signupPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-            <button class="btn login-btn" id="signupBtn" type="button">حفظ وابدأ التجربة</button>
+            <button class="btn login-btn" id="signupBtn" type="button" onclick="sendSignup()">حفظ وابدأ التجربة</button>
             <p id="signupDone" role="status"></p>
           </form>
           <p class="muted">الدخول بعد كده بالإيميل والرقم السري اللي اخترته، ولو نسيته يوصلك رابط استعادة على إيميلك.</p></div>
@@ -2514,7 +2514,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.8</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.9</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -2554,13 +2554,30 @@ const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAn
 async function sbFetch(path,opts={}){
   const r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}});
   const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
-  if(!r.ok)throw new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));
+  if(!r.ok){const e=new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));e.status=r.status;throw e}
   return data;
 }
+function persistOnlineSession(email){
+  try{
+    if(onlineSession&&onlineSession.refresh_token)safeSet("faresly_online_session",JSON.stringify({email:email||onlineSession.user?.email||"",refresh_token:onlineSession.refresh_token}));
+  }catch(e){}
+}
+function clearOnlineSession(){onlineSession=null;onlineOrgId=null;try{safeRemove("faresly_online_session")}catch(e){}}
 async function onlineAuth(email,pass,signup,meta){
   const data=await sbFetch(signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify(signup?{email,password:pass,data:meta||{}}:{email,password:pass})});
   if(!data||!data.access_token)throw new Error("confirm_email");
-  onlineSession=data;return data;
+  onlineSession=data;persistOnlineSession(email);return data;
+}
+async function restoreOnlineSession(){
+  if(!onlineEnabled()||onlineSession)return false;
+  let saved=null;try{saved=JSON.parse(safeGet("faresly_online_session")||"null")}catch(e){}
+  if(!saved||!saved.refresh_token||!saved.email)return false;
+  try{
+    const data=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:saved.refresh_token})});
+    if(!data||!data.access_token)throw new Error("no_session");
+    onlineSession=data;persistOnlineSession(saved.email);
+    await onlineLoad();onlineEnter(saved.email);return true;
+  }catch(e){clearOnlineSession();return false}
 }
 async function onlineEnsureOrg(name){
   const uidUser=onlineSession.user.id;
@@ -5163,12 +5180,12 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.8":"Version 11.8",
+"الدولة":"Country","الإصدار 11.9":"Version 11.9",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
 
-"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
+"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني":"We could not reach the database — check your connection and try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
 "اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","إظهار أو إخفاء كلمة السر":"Show or hide password","كل شغل منشأتك في مكان واحد":"All your business work in one place","موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة":"HR, accounting and invoices — free 14-day trial, pay after the trial","إدارة الموظفين":"Employee management","عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور":"Employees, documents, expiry alerts, payroll, leave and attendance","وثائق وتنبيهات":"Documents & alerts","إقامة وجواز وتأمين طبي وتنبيه قبل الانتهاء":"Iqama, passport, medical insurance and expiry alerts","تقارير وطباعة":"Reports and printing","تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية":"Reports, statements, PDF and Excel invoices and backup","فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود":"Sales and purchase invoices, suppliers, customers, inventory and journals","عن فارسلي":"About Faresly","موارد بشرية وحسابات":"HR & Accounting","شعار فارسلي":"Faresly logo","العدد الأول":"Issue No. 1","الخليج ومصر":"Gulf & Egypt","كل شغل منشأتك… في مكان واحد":"All your business work… in one place","🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة":"🎁 Free 14-day trial · Pay after the trial","موارد بشرية وحسابات — عمال ورواتب وفواتير وتقارير في نظام واحد":"Employees, payroll, invoices and accounting — your daily business magazine, cover to cover",
 "رواتب":"Payroll","فواتير":"Invoices","وثائق":"Documents","تقارير":"Reports","دعم واتساب":"WhatsApp support",
@@ -5553,36 +5570,41 @@ async function submitNewPassword(){
 }
 function loginFeedback(msg){try{loginError.textContent=msg;loginError.scrollIntoView?.({behavior:"smooth",block:"center"});const sh=document.getElementById("loginShell");sh.classList.remove("shake");void sh.offsetWidth;sh.classList.add("shake")}catch(e){}}
 function signupFeedback(msg,ok){try{signupDone.style.color=ok?"var(--green)":"var(--red)";signupDone.style.background=ok?"#e5f0e9":"";signupDone.textContent=msg;signupDone.scrollIntoView?.({behavior:"smooth",block:"center"})}catch(e){}}
+let loginInFlight=false;
+function enterLocalUser(u,username){
+  if(loginRemember.checked&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username))safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
+  currentUser=u;sessSet("mawaridi_session",u.id);loginPin.value="";loginError.textContent="";
+  document.getElementById("loginOverlay").classList.add("hidden");
+  try{renderAll()}catch(e){}
+  const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
+  try{restoreAutoDraft(true)}catch(e){}
+}
 function doLogin(){
+  if(loginInFlight)return;
   try{loginBtn.disabled=false;loginBtn.textContent=tLogin("جاري الدخول…");loginError.textContent=""}catch(e){}
   try{
-    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value).trim();
+    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value);
     if(!username||!pin){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
     const localUser=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
-    if(localUser&&localUser.pinHash===hashPin(pin)){
-      loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
-      setTimeout(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-        if(loginRemember.checked&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username))safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
-        currentUser=localUser;sessSet("mawaridi_session",localUser.id);loginPin.value="";loginError.textContent="";
-        document.getElementById("loginOverlay").classList.add("hidden");
-        try{renderAll()}catch(e){}
-        const first=userPerms(localUser)[0];if(first)try{goTab(first)}catch(e){}
-        try{restoreAutoDraft(true)}catch(e){}
-      },250);
+    const localMatches=!!(localUser&&localUser.pinHash===hashPin(pin));
+    if(localMatches&&(!onlineEnabled()||localUser.role!=="owner")){
+      loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+      setTimeout(()=>{loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");enterLocalUser(localUser,username)},250);
       return;
     }
-    if(localUser&&localUser.role!=="owner"){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));loginPin.select();return}
     if(onlineEnabled()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد"));loginUser.focus();return}
     if(onlineEnabled()){
-      loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+      loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
       onlineAuth(username,pin,false).then(()=>onlineLoad()).then(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
+        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
         if(loginRemember.checked)safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
         onlineEnter(username);
-      }).catch(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-        loginError.textContent=tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف");
+      }).catch(err=>{
+        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
+        const invalid=err&&(err.status===400||err.status===401||/invalid|credentials|password/i.test(String(err.message||"")));
+        if(!invalid&&localMatches&&localUser.role==="owner"){enterLocalUser(localUser,username);return}
+        loginFeedback(invalid?tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"):tLogin("ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني"));
+        if(invalid)loginPin.select();
       });
       return;
     }
@@ -5592,27 +5614,18 @@ function doLogin(){
       loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));
       loginPin.select();return;
     }
-    loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+    loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
     setTimeout(()=>{
-      loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-      try{
-        if(loginRemember.checked)safeSet("mawaridi_remember_user",username);
-        else safeRemove("mawaridi_remember_user");
-        currentUser=u;sessSet("mawaridi_session",u.id);loginPin.value="";loginError.textContent="";
-        document.getElementById("loginOverlay").classList.add("hidden");
-        try{renderAll()}catch(e){}
-        const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
-        try{restoreAutoDraft(true)}catch(e){}
-      }catch(e){
-        loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
-      }
+      loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
+      try{enterLocalUser(u,username)}catch(e){loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني")}
     },350);
   }catch(e){
+    loginInFlight=false;
     try{loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول")}catch(_){}
     loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
   }
 }
-function logout(){navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
+function logout(){navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;clearOnlineSession();sessRemove("mawaridi_session");checkSession()}
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
@@ -5994,12 +6007,9 @@ try{checkSession()}catch(e){document.getElementById("loginOverlay").classList.re
 try{initAutoSave()}catch(e){}
 try{applyLoginLang()}catch(e){}
 try{
-  document.getElementById("loginBtn")?.addEventListener("click",()=>doLogin());
-  document.getElementById("signupBtn")?.addEventListener("click",()=>sendSignup());
   document.getElementById("signupOpenBtn")?.addEventListener("click",()=>openLoginPage("signup"));
-  document.getElementById("forgotBtn")?.addEventListener("click",()=>sendPasswordReset());
-  document.getElementById("resetBtn")?.addEventListener("click",()=>submitNewPassword());
   handleRecoveryLink();
+  restoreOnlineSession();
 }catch(e){}
 if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(le&&!le.textContent)le.textContent=tLogin("ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس")}
 </script>
