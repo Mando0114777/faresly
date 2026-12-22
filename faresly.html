@@ -1220,6 +1220,46 @@ body:not(:has(>#loginOverlay:not(.hidden))) .wa-float{bottom:92px}
 .open-pages-grid .ic{font-size:21px}
 .open-pages-grid small{display:block;color:var(--muted);font-weight:700;font-size:11.5px}
 @media print{.phone-nav,.open-pages-sheet,.open-pages-scrim{display:none!important}.content{padding-bottom:0}}
+/* 11.4: إصلاح الجوال المكبّر والمقصوص — منع تكبير خط كروم التلقائي، وكل حاجة بعرض الشاشة من غير قص */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:900px){
+ html,body{width:100%;max-width:100%;overflow-x:clip!important}
+ body{font-size:15px}
+ .shell,.content,main,.topbar{width:100%!important;max-width:100%!important;min-width:0!important}
+ footer{width:auto!important;max-width:100%!important;min-width:0!important}
+ .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important}
+ .sidebar{width:100%!important;max-width:100%!important}
+ main{padding:14px 12px 110px!important;margin:0!important}
+ .topbar{padding:12px 14px 10px!important;gap:8px}
+ .topbar h2{font-size:23px!important;line-height:1.3}
+ .topbar .issue{font-size:11px;letter-spacing:1px}
+ .section-entries{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .section-entry{width:100%;max-width:100%;padding:18px!important;border-radius:20px}
+ .section-entry b{font-size:23px!important;line-height:1.35;overflow-wrap:anywhere}
+ .section-entry span{font-size:13.5px!important;line-height:1.8}
+ .section-entry em{font-size:13px;padding:6px 13px}
+ .section-services{padding:14px!important}
+ .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px}
+ .service-grid button{min-width:0;padding:12px 10px!important;font-size:14px!important;overflow-wrap:anywhere}
+ .service-grid .ic{width:40px;height:40px;font-size:19px}
+ .grid,.form,.request-grid,.idea-grid{grid-template-columns:minmax(0,1fr)!important}
+ #tab-home .quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ main .card,main section>.card{width:100%;max-width:100%;padding:16px 14px!important;overflow-wrap:anywhere}
+ .card h2{font-size:20px}
+ img,svg,video,canvas{max-width:100%}
+ input,select,textarea{font-size:16px;max-width:100%}
+ .table-wrap,main .card{overflow-x:auto}
+ table{min-width:0}
+ .wa-float{inset-inline-end:12px;padding:10px 14px;font-size:13.5px}
+ footer{margin:0 12px!important}
+}
+@media(max-width:420px){
+ .service-grid{grid-template-columns:minmax(0,1fr)!important}
+ #stats.side-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .topbar h2{font-size:21px!important}
+ .section-entry b{font-size:21px!important}
+}
+
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -1235,6 +1275,21 @@ html[data-mode="desktop"] .card{padding:22px}
 html[data-mode="desktop"] footer{margin:0 40px}
 html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,html[data-mode="desktop"] .app-scrim{display:none!important}
 @media(max-width:1100px){html[data-mode="desktop"] .shell{grid-template-columns:270px minmax(0,1fr)}html[data-mode="desktop"] main{padding:24px 24px 40px}}
+/* 11.4: نسخة الموقع على الجوال — إلغاء عمود الكمبيوتر صراحة حتى لا تتكبر الصفحة ولا تتقص */
+@media(max-width:900px){
+ html[data-mode="desktop"] .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;width:100%!important;max-width:100%!important}
+ html[data-mode="desktop"] .sidebar{width:100%!important;max-width:100%!important;padding:10px 12px 12px!important}
+ html[data-mode="desktop"] .content{width:100%!important;max-width:100%!important;min-width:0!important}
+ html[data-mode="desktop"] main{width:100%!important;max-width:100%!important;padding:14px 12px 110px!important;margin:0!important}
+ html[data-mode="desktop"] .topbar{width:100%!important;max-width:100%!important;padding:12px 14px 10px!important}
+ html[data-mode="desktop"] .grid,html[data-mode="desktop"] .form{grid-template-columns:minmax(0,1fr)!important}
+ html[data-mode="desktop"] .section-entries{grid-template-columns:minmax(0,1fr)!important}
+ html[data-mode="desktop"] .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ html[data-mode="desktop"] .card{padding:16px 14px!important}
+ html[data-mode="desktop"] footer{margin:0 12px!important}
+}
+@media(max-width:420px){html[data-mode="desktop"] .service-grid{grid-template-columns:minmax(0,1fr)!important}}
+
 
 </style>
 
@@ -2123,7 +2178,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.3 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.4 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2398,7 +2453,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.3</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.4</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -4778,7 +4833,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.3":"Version 11.3",
+"الدولة":"Country","الإصدار 11.4":"Version 11.4",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
