@@ -2262,7 +2262,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.1 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.2 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2537,7 +2537,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.1</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.2</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -2573,38 +2573,95 @@ const KEY="mawaridi_hr_v1";
    لو فاضيين يشتغل الوضع المحلي احتياطيًا. */
 const FARESLY_ONLINE={supabaseUrl:"https://vcswqmgjltoupnbzwrtp.supabase.co",supabaseAnonKey:"sb_publishable_7OYBl_8bvAe30RRdbAzCgA_l1ykPq4O"};
 let onlineSession=null,onlineOrgId=null,onlineSaveTimer=null,onlineSaving=false;
+/* 12.2: جيل المصادقة — أي دخول يدوي أو خروج يلغي نتيجة استعادة جلسة قديمة
+   لسه شغالة في الخلفية، حتى لا تقلب الدخول بعد ما يزبط. */
+let authEpoch=0,restorePromise=null;
 const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAnonKey);
 async function sbFetch(path,opts={}){
   const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
   const timer=ctl?setTimeout(()=>{try{ctl.abort()}catch(e){}},20000):null;
-  let r;
-  try{r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,...(ctl?{signal:ctl.signal}:{}),headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}})}
-  finally{if(timer)clearTimeout(timer)}
-  const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+  let r,txt;
+  try{
+    r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,...(ctl?{signal:ctl.signal}:{}),headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}});
+    txt=await r.text();
+  }finally{if(timer)clearTimeout(timer)}
+  let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
   if(!r.ok){const e=new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));e.status=r.status;throw e}
   return data;
 }
+function isAuthInvalid(e){return !!(e&&(e.status===400||e.status===401||/invalid|credentials|refresh_token|grant/i.test(String(e.message||""))))}
+/* 12.2: اعتماد مالك محلي منفصل عن بيانات المنشأة ولا يتزامن أونلاين.
+   قبل كده تحميل بيانات السحابة كان ممكن يستبدل مستخدم المالك المحلي
+   بمستخدم pinHash="online"، فالدخول المحلي يموت بعد أول دخول أونلاين ناجح
+   ويبقى صاحب الجهاز رهينة كلمة سر السحابة بس — يدخل مرة وبعدين يخرب. */
+const LOCAL_CRED_KEY="faresly_local_owner_cred";
+function localCredMap(){try{const m=JSON.parse(safeGet(LOCAL_CRED_KEY)||"{}");return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}catch(e){return{}}}
+function rememberLocalOwnerCred(email,pinHash){
+  email=String(email||"").trim().toLowerCase();
+  if(!email||!pinHash||pinHash==="online")return;
+  const m=localCredMap();m[email]=pinHash;safeSet(LOCAL_CRED_KEY,JSON.stringify(m));
+}
+function captureLocalOwnerCreds(){
+  try{(db.users||[]).forEach(u=>{if(u&&u.role==="owner"&&u.pinHash&&u.pinHash!=="online")rememberLocalOwnerCred(u.email||u.username,u.pinHash)})}catch(e){}
+}
+function localOwnerCredMatches(email,pin){
+  const m=localCredMap();const h=m[String(email||"").trim().toLowerCase()];
+  return !!(h&&typeof hashPin==="function"&&h===hashPin(pin));
+}
 function persistOnlineSession(email){
   try{
-    if(onlineSession&&onlineSession.refresh_token)safeSet("faresly_online_session",JSON.stringify({email:email||onlineSession.user?.email||"",refresh_token:onlineSession.refresh_token}));
+    if(onlineSession&&onlineSession.refresh_token)safeSet("faresly_online_session",JSON.stringify({
+      email:email||onlineSession.user?.email||"",
+      access_token:onlineSession.access_token||"",
+      refresh_token:onlineSession.refresh_token,
+      expires_at:onlineSession.expires_at||0,
+      user_id:onlineSession.user?.id||""
+    }));
   }catch(e){}
 }
 function clearOnlineSession(){onlineSession=null;onlineOrgId=null;try{safeRemove("faresly_online_session")}catch(e){}}
 async function onlineAuth(email,pass,signup,meta){
   const data=await sbFetch(signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify(signup?{email,password:pass,data:meta||{}}:{email,password:pass})});
+  if(signup&&data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)throw new Error("already_registered");
   if(!data||!data.access_token)throw new Error("confirm_email");
   onlineSession=data;persistOnlineSession(email);return data;
 }
 async function restoreOnlineSession(){
-  if(!onlineEnabled()||onlineSession)return false;
-  let saved=null;try{saved=JSON.parse(safeGet("faresly_online_session")||"null")}catch(e){}
-  if(!saved||!saved.refresh_token||!saved.email)return false;
-  try{
-    const data=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:saved.refresh_token})});
-    if(!data||!data.access_token)throw new Error("no_session");
-    onlineSession=data;persistOnlineSession(saved.email);
-    await onlineLoad();onlineEnter(saved.email);return true;
-  }catch(e){if(!currentUser)clearOnlineSession();return false}
+  if(!onlineEnabled()||onlineSession||currentUser)return false;
+  if(restorePromise)return restorePromise;
+  const epoch=authEpoch;
+  restorePromise=(async()=>{
+    let saved=null;try{saved=JSON.parse(safeGet("faresly_online_session")||"null")}catch(e){}
+    if(!saved||!saved.email||(!saved.refresh_token&&!saved.access_token))return false;
+    const stale=()=>epoch!==authEpoch||!!currentUser;
+    const enterSaved=async()=>{
+      try{await onlineLoad()}catch(e){/* بيانات الجهاز تكفي للدخول، والمزامنة ترجع بعدين */}
+      if(stale())return false;
+      onlineEnter(saved.email);return true;
+    };
+    /* 12.2: استخدم access token المحفوظ طول ما هو صالح بدل تجديد
+       refresh token مع كل تحميل — التجديد المتكرر/المتزامن ممكن يلغي الجلسة. */
+    if(saved.access_token&&saved.user_id&&Number(saved.expires_at||0)*1000>Date.now()+60000){
+      onlineSession={access_token:saved.access_token,refresh_token:saved.refresh_token,expires_at:saved.expires_at,user:{id:saved.user_id,email:saved.email}};
+      return enterSaved();
+    }
+    if(!saved.refresh_token)return false;
+    try{
+      const data=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:saved.refresh_token})});
+      if(!data||!data.access_token)throw new Error("no_session");
+      if(stale())return false;
+      onlineSession=data;persistOnlineSession(saved.email);
+      return enterSaved();
+    }catch(e){
+      if(stale())return false;
+      /* الجلسة تتمسح بس لو السيرفر رفضها فعلًا؛ عطل نت ما يضيّعش الدخول */
+      if(isAuthInvalid(e)){clearOnlineSession();return false}
+      onlineSession={access_token:saved.access_token||"",refresh_token:saved.refresh_token,expires_at:saved.expires_at||0,user:{id:saved.user_id||"",email:saved.email}};
+      if(stale())return false;
+      onlineEnter(saved.email);return true;
+    }
+  })();
+  try{return await restorePromise}finally{restorePromise=null}
 }
 async function onlineEnsureOrg(name){
   const uidUser=onlineSession.user.id;
@@ -2623,11 +2680,22 @@ async function onlineEnsureOrg(name){
   }catch(e){}
   return chosen;
 }
+function dbRecordCount(d){
+  if(!d||typeof d!=="object")return 0;
+  return ["employees","invoices","transactions","suppliers","customers","payroll","docs","vouchers","journal","inventory"].reduce((n,k)=>n+(Array.isArray(d[k])?d[k].length:0),0);
+}
 async function onlineLoad(name){
+  captureLocalOwnerCreds();
+  const localDb=db;
   const org=await onlineEnsureOrg(name);
   const rows=await sbFetch("/rest/v1/faresly_state?org_id=eq."+onlineOrgId+"&select=data,updated_at&limit=1");
-  if(rows.length&&rows[0].data&&typeof rows[0].data==="object"){
+  if(rows.length&&rows[0].data&&typeof rows[0].data==="object"&&!(dbRecordCount(rows[0].data)===0&&dbRecordCount(localDb)>0)){
     db=rows[0].data;normalizeDb();
+    try{safeSet(KEY,JSON.stringify(db));syncCurrentOrg()}catch(e){}
+  }else if(rows.length&&rows[0].data&&dbRecordCount(localDb)>0){
+    /* 12.2: سحابة فاضية وجهاز فيه شغل — الجهاز يكسب ويترفع، ما يتمسحش */
+    db=localDb;normalizeDb();
+    await sbFetch("/rest/v1/faresly_state?org_id=eq."+onlineOrgId,{method:"PATCH",body:JSON.stringify({data:db,updated_at:new Date().toISOString()})});
     try{safeSet(KEY,JSON.stringify(db));syncCurrentOrg()}catch(e){}
   }else{
     if(name)db.settings.company=name;
@@ -2649,9 +2717,16 @@ function onlineFlushSave(){
   clearTimeout(onlineSaveTimer);
   try{fetch(FARESLY_ONLINE.supabaseUrl+"/rest/v1/faresly_state?org_id=eq."+onlineOrgId,{method:"PATCH",keepalive:true,headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json","Authorization":"Bearer "+onlineSession.access_token},body:JSON.stringify({data:db,updated_at:new Date().toISOString()})}).catch(()=>{})}catch(e){}
 }
-function onlineEnter(email,name){
-  let u=(db.users||[]).find(x=>String(x.email||x.username).toLowerCase()===email);
+function onlineEnter(email,name,pin){
+  email=String(email||"").trim().toLowerCase();
+  if(!Array.isArray(db.users))db.users=[];
+  let u=db.users.find(x=>x&&String(x.email||x.username||"").toLowerCase()===email);
   if(!u){u={id:uid(),name:name||db.settings.company||email,username:email,email,pinHash:"online",role:"owner",empId:"",active:true,perms:null};db.users.push(u)}
+  if(!u.username)u.username=email;
+  if(pin&&typeof hashPin==="function")rememberLocalOwnerCred(email,hashPin(pin));
+  captureLocalOwnerCreds();
+  /* احفظ المستخدم على الجهاز حتى لا تضيع الجلسة مع إعادة التحميل */
+  try{safeSet(KEY,JSON.stringify(db));syncCurrentOrg()}catch(e){}
   currentUser=u;sessSet("mawaridi_session",u.id);
   document.getElementById("loginOverlay").classList.add("hidden");
   try{renderAll()}catch(e){}
@@ -2750,8 +2825,8 @@ function normalizeDb(){
   if(!Array.isArray(db.suppliers))delete db.suppliers;
   if(!Array.isArray(db.customers))delete db.customers;
   if(!Array.isArray(db.users))db.users=[];
-  db.users=db.users.filter(u=>u&&typeof u==="object"&&u.username&&u.role!=="employee"&&!(["admin","hr","acc","emp"].includes(String(u.username).toLowerCase())&&u.pinHash===hashPin("1234")));
-  db.users.forEach(u=>{if(!u.id)u.id=uid();if(!u.name)u.name=String(u.username);if(!u.role)u.role="viewer";if(Array.isArray(u.perms)){const mp={income:["sales"],invoices:["sales","purchases"]};u.perms=[...new Set(u.perms.flatMap(t=>mp[t]||[t]))].filter(t=>ALL_TABS.includes(t))}});
+  db.users=db.users.filter(u=>u&&typeof u==="object"&&(u.username||u.email)&&u.role!=="employee"&&!(["admin","hr","acc","emp"].includes(String(u.username).toLowerCase())&&u.pinHash===hashPin("1234")));
+  db.users.forEach(u=>{if(!u.username)u.username=u.email;if(!u.id)u.id=uid();if(!u.name)u.name=String(u.username);if(!u.role)u.role="viewer";if(Array.isArray(u.perms)){const mp={income:["sales"],invoices:["sales","purchases"]};u.perms=[...new Set(u.perms.flatMap(t=>mp[t]||[t]))].filter(t=>ALL_TABS.includes(t))}});
   db.users.forEach(u=>{if(u.role==="hr"||u.role==="accountant")u.perms=[...ROLES[u.role].perms]});
   db.leaves.forEach(l=>{if(l.source==="portal")l.source="manual"});
   if(!COUNTRIES[db.settings.country])db.settings.country="SA";
@@ -5202,7 +5277,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.1":"Version 12.1",
+"الدولة":"Country","الإصدار 12.2":"Version 12.2",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5513,17 +5588,19 @@ function closeLoginPage(){
 }
 function sendSignup(){
  try{
-  const name=signupName.value.trim(),email=normDigits(signupEmail.value).trim().toLowerCase(),pass=normDigits(signupPass.value),phone=normDigits(signupPhone.value).trim();
+  const name=signupName.value.trim(),email=normDigits(signupEmail.value).trim().toLowerCase().replace(/\s+/g,""),pass=normDigits(signupPass.value).trim(),phone=normDigits(signupPhone.value).trim();
   if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||phone.replace(/[^0-9]/g,"").length<9||pass.length<6){signupFeedback(tLogin("اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل"));return}
   if(!onlineEnabled()&&(db.users||[]).some(u=>String(u.username).toLowerCase()===email||String(u.email||"").toLowerCase()===email)){signupFeedback(tLogin("الإيميل ده مسجل قبل كده، سجّل دخولك بيه"));return}
   if(onlineEnabled()){
     signupDone.style.color="var(--green)";signupDone.textContent=tLogin("جاري إنشاء حسابك أونلاين…");
-    onlineAuth(email,pass,true,{company:name,phone}).then(()=>onlineLoad(name)).then(()=>{
+    authEpoch++;
+    onlineAuth(email,pass,true,{company:name,phone}).then(async()=>{
+      try{await onlineLoad(name)}catch(e){/* الحساب اتعمل، والدخول ببيانات الجهاز */}
       db.settings.company=name;db.settings.email=email;if(phone)db.settings.mobile=phone;save();
-      signupPass.value="";closeLoginPage();onlineEnter(email,name);
+      signupPass.value="";closeLoginPage();onlineEnter(email,name,pass);
     }).catch(err=>{
       signupDone.style.color="var(--red)";
-      signupDone.textContent=err.message==="confirm_email"?tLogin("لازم إيقاف تأكيد الإيميل من إعدادات Supabase عشان الدخول يكون من غير كود"):tLogin("ما قدرناش ننشئ الحساب أونلاين، راجع الإيميل وكلمة السر وجرّب تاني");
+      signupDone.textContent=err.message==="already_registered"?tLogin("الإيميل ده مسجل قبل كده، سجّل دخولك بيه"):err.message==="confirm_email"?tLogin("لازم إيقاف تأكيد الإيميل من إعدادات Supabase عشان الدخول يكون من غير كود"):tLogin("ما قدرناش ننشئ الحساب أونلاين، راجع الإيميل وكلمة السر وجرّب تاني");
     });
     return;
   }
@@ -5577,7 +5654,7 @@ function handleRecoveryLink(){
   }catch(e){}
 }
 async function submitNewPassword(){
-  const pass=normDigits(resetPass.value);
+  const pass=normDigits(resetPass.value).trim();
   if(pass.length<6){resetDone.style.color="var(--red)";resetDone.textContent=tLogin("كلمة السر 6 حروف أو أرقام على الأقل");return}
   if(!recoveryToken){resetDone.style.color="var(--red)";resetDone.textContent=tLogin("رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد");return}
   resetBtn.disabled=true;resetDone.style.color="var(--green)";resetDone.textContent=tLogin("جاري حفظ كلمة السر…");
@@ -5594,6 +5671,8 @@ function loginFeedback(msg){try{loginError.textContent=msg;loginError.scrollInto
 function signupFeedback(msg,ok){try{signupDone.style.color=ok?"var(--green)":"var(--red)";signupDone.style.background=ok?"#e5f0e9":"";signupDone.textContent=msg;signupDone.scrollIntoView?.({behavior:"smooth",block:"center"})}catch(e){}}
 let loginInFlight=false;
 function enterLocalUser(u,username){
+  if(u&&u.role==="owner"&&u.pinHash&&u.pinHash!=="online")rememberLocalOwnerCred(username,u.pinHash);
+  if(u&&Array.isArray(db.users)&&!db.users.some(x=>x.id===u.id)){db.users.push(u);try{safeSet(KEY,JSON.stringify(db));syncCurrentOrg()}catch(e){}}
   if(loginRemember.checked&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username))safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
   currentUser=u;sessSet("mawaridi_session",u.id);loginPin.value="";loginError.textContent="";
   document.getElementById("loginOverlay").classList.add("hidden");
@@ -5601,58 +5680,70 @@ function enterLocalUser(u,username){
   const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
   try{restoreAutoDraft(true)}catch(e){}
 }
+let loginAttempt=0;
 function doLogin(){
   if(loginInFlight)return;
+  const attempt=++loginAttempt;
+  authEpoch++;
   try{loginBtn.disabled=false;loginBtn.textContent=tLogin("جاري الدخول…");loginError.textContent=""}catch(e){}
+  const finishBtn=()=>{if(attempt===loginAttempt){loginInFlight=false;try{loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول")}catch(e){}}};
+  /* 12.2: حارس ضد تعليق الدخول — لو أي طلب علّق، الزر يرجع يشتغل */
+  setTimeout(()=>{if(loginInFlight&&attempt===loginAttempt){finishBtn();loginFeedback(tLogin("ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني"))}},25000);
   try{
     const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value).trim();
-    if(!username||!pin){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
-    const localUser=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
-    const localMatches=!!(localUser&&localUser.pinHash===hashPin(pin));
+    if(!username||!pin){finishBtn();loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
+    captureLocalOwnerCreds();
+    let localUser=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
+    const localMatches=!!((localUser&&localUser.pinHash===hashPin(pin))||localOwnerCredMatches(username,pin));
+    if(localMatches&&!localUser){
+      /* بيانات السحابة مسحت مستخدم المالك من الجهاز، والاعتماد المحلي لسه موجود */
+      localUser={id:uid(),name:db.settings.company||username,username,email:username,pinHash:hashPin(pin),role:"owner",empId:"",active:true,perms:null};
+    }
     if(localMatches&&(!onlineEnabled()||localUser.role!=="owner")){
       loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
-      setTimeout(()=>{loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");enterLocalUser(localUser,username)},250);
+      setTimeout(()=>{finishBtn();enterLocalUser(localUser,username)},250);
       return;
     }
-    if(onlineEnabled()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد"));loginUser.focus();return}
+    if(onlineEnabled()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){finishBtn();loginFeedback(tLogin("الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد"));loginUser.focus();return}
     if(onlineEnabled()){
       loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
-      onlineAuth(username,pin,false).then(()=>onlineLoad()).then(()=>{
-        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
+      onlineAuth(username,pin,false).then(async()=>{
+        /* الدخول الأونلاين نجح: تحميل البيانات لو وقع ما يمنعش الدخول */
+        try{await onlineLoad()}catch(e){}
+        finishBtn();loginPin.value="";loginError.textContent="";
         if(loginRemember.checked)safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
-        onlineEnter(username);
+        onlineEnter(username,null,pin);
       }).catch(err=>{
-        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-        const invalid=err&&(err.status===400||err.status===401||/invalid|credentials|password/i.test(String(err.message||"")));
-        /* 12.1: كلمة سر المالك المحفوظة على جهازه تدخّله حتى لو الأونلاين رفضها
-           (حساب اتعمل محليًا قبل الأونلاين أو كلمة سره الأونلاين مختلفة) —
-           ده كان سلوك ما قبل 11.9، وبدونه صاحب الجهاز نفسه بيتمنع من الدخول. */
-        if(localMatches&&localUser.role==="owner"){clearOnlineSession();enterLocalUser(localUser,username);return}
-        /* الدخول الأونلاين نجح لكن تحميل بيانات المنشأة وقع: ادخل بالبيانات المحفوظة على الجهاز بدل المنع */
-        if(onlineSession&&localUser&&localUser.role==="owner"){enterLocalUser(localUser,username);return}
+        finishBtn();
+        const invalid=isAuthInvalid(err);
+        /* كلمة سر المالك المحفوظة على جهازه تدخّله حتى لو الأونلاين رفضها
+           أو النت واقع — صاحب الجهاز ما يتمنعش من شغله. */
+        if(localMatches&&localUser.role==="owner"){
+          if(invalid)clearOnlineSession();
+          enterLocalUser(localUser,username);return;
+        }
         loginFeedback(invalid?tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"):tLogin("ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني"));
         if(invalid)loginPin.select();
       });
       return;
     }
     if(!Array.isArray(db.users)||!db.users.length)normalizeDb();
-    const u=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username).toLowerCase()===username||String(x.email||"").toLowerCase()===username));
+    const u=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
     if(!u||u.pinHash!==hashPin(pin)){
-      loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));
+      finishBtn();loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));
       loginPin.select();return;
     }
     loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
     setTimeout(()=>{
-      loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
+      finishBtn();
       try{enterLocalUser(u,username)}catch(e){loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني")}
     },350);
   }catch(e){
-    loginInFlight=false;
-    try{loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول")}catch(_){}
+    finishBtn();
     loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
   }
 }
-function logout(){navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;clearOnlineSession();sessRemove("mawaridi_session");checkSession()}
+function logout(){authEpoch++;loginInFlight=false;navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;clearOnlineSession();sessRemove("mawaridi_session");checkSession()}
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
@@ -6029,6 +6120,7 @@ pMonth.value=iso(today()).slice(0,7);
 incMonth.value=expMonth.value=siMonth.value=piMonth.value=rMonth.value=iso(today()).slice(0,7);
 incDate.value=expDate.value=siDate.value=piDate.value=aDate.value=cDate.value=vDate.value=mvDate.value=jDate.value=iso(today());aMonth.value=vMonth.value=mvMonth.value=jMonth.value=iso(today()).slice(0,7);stFrom.value=iso(today()).slice(0,8)+"01";stTo.value=iso(today());
 pMonth.onchange=renderPayroll;
+try{captureLocalOwnerCreds()}catch(e){}
 try{renderAll()}catch(e){}
 try{checkSession()}catch(e){document.getElementById("loginOverlay").classList.remove("hidden")}
 try{initAutoSave()}catch(e){}
