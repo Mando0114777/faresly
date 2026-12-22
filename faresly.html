@@ -1308,6 +1308,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sign-row div{border-top:1.5px solid #9b87b8!important;color:#4b3866;font-weight:800}
 @media print{@page{size:A4;margin:12mm}body.printing #printArea{display:block!important;width:100%}body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}.print-doc table{font-size:12px}.print-doc tr{break-inside:avoid}.print-doc h3{break-after:avoid}}
 
+
+/* 12.3: رمز QR زاتكا على فاتورة الإيراد المطبوعة */
+.zatca-qr{display:flex;gap:16px;align-items:center;border:1.5px solid #e9ddc8;border-radius:14px;padding:12px 16px;margin:12px 0;break-inside:avoid;background:#fff}
+.zatca-qr svg{width:150px;height:150px;flex:none;background:#fff}
+.zatca-qr .qr-txt b{color:var(--pp);font-size:15px}
+.zatca-qr .qr-txt p{margin:5px 0 0;color:#5b4a73;font-size:12.5px;line-height:1.9}
 @media print{html[data-mode] body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}body.printing #printArea{display:block!important}.emp-print-section,.emp-hero,.emp-summary{break-inside:avoid}.emp-related{break-inside:auto}}
 
 
@@ -2262,7 +2268,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.2 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.3 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2457,7 +2463,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
 
         <div class="page-sec"><h3>🧮 الحسابات</h3><p>حسابات المنشأة كاملة: إيرادات ومشتريات ومصروفات وسندات ومخزون وقيود، وكلها مربوطة ببعضها وبالإقرار الضريبي.</p>
         <div class="svc-grid full">
-        <div class="svc"><b>🧾 فواتير الإيرادات</b><span>فواتير إيراد المنشأة، إيجار أو بيع أو خدمة.</span><ul><li>رقم فاتورة تلقائي متسلسل لا يتكرر حتى بعد الحذف</li><li>خاضعة للضريبة أو غير خاضعة، والضريبة والإجمالي يتحسبوا لوحدهم</li><li>متابعة المدفوع والمستحق والمتأخر على كل عميل</li><li>طباعة الفاتورة بترويسة المنشأة وتصديرها Excel أو PDF</li></ul></div>
+        <div class="svc"><b>🧾 فواتير الإيرادات</b><span>فواتير إيراد المنشأة، إيجار أو بيع أو خدمة.</span><ul><li>رقم فاتورة تلقائي متسلسل لا يتكرر حتى بعد الحذف</li><li>خاضعة للضريبة أو غير خاضعة، والضريبة والإجمالي يتحسبوا لوحدهم</li><li>متابعة المدفوع والمستحق والمتأخر على كل عميل</li><li>طباعة الفاتورة بترويسة المنشأة مع رمز QR زاتكا وتصديرها Excel أو PDF</li></ul></div>
         <div class="svc"><b>🛒 فواتير المشتريات</b><span>مشتريات المنشأة بفواتيرها الضريبية.</span><ul><li>ترقيم تلقائي مستقل عن فواتير الإيرادات</li><li>ضريبة مدخلات محسوبة وتدخل الإقرار الضريبي تلقائيًا</li><li>ربط كل فاتورة بالمورد ورصيده</li><li>سداد كلي أو جزئي بسند صرف</li></ul></div>
         <div class="svc"><b>💸 المصروفات</b><span>كل مصاريف التشغيل محصورة في خانة واحدة.</span><ul><li>مصروفات خاضعة للضريبة أو غير خاضعة بخيار واضح</li><li>إيجار وكهرباء وصيانة وبنزين وضيافة وكل بنود التشغيل</li><li>تدخل في إجمالي مصروفات الشهر والإقرار الضريبي</li><li>من غير تكرار مع فواتير المشتريات</li></ul></div>
         <div class="svc"><b>🏭 الموردين والسندات</b><span>سندات قبض وصرف مربوطة بالفواتير والأرصدة.</span><ul><li>ملف مورد كامل ورصيد: مشتريات ناقص المدفوع</li><li>سند قبض من عميل وسند صرف لمورد برقم وطريقة دفع ومرجع</li><li>الدفع الجزئي يعلّم الفاتورة وحذف السند يرجّع حالتها</li><li>طباعة السند بالمبلغ أرقامًا وحروفًا وكشف سندات الشهر</li></ul></div>
@@ -2537,7 +2543,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.2</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.3</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -4653,6 +4659,139 @@ function printInvoices(tab){
   printDocument("كشف "+ui.title+" — "+monthLabel(m),
     `<div class="grid">${g("Stats").innerHTML}</div>${summary}${g("List").innerHTML}`);
 }
+
+/* ===== 12.3: رمز QR زاتكا (المرحلة الأولى) لفاتورة الإيراد =====
+   الحمولة TLV بترميز Base64 حسب مواصفة هيئة الزكاة والضريبة والجمارك:
+   1 اسم البائع، 2 الرقم الضريبي، 3 التاريخ والوقت، 4 الإجمالي شامل الضريبة، 5 قيمة الضريبة.
+   مولّد QR مدمج (Byte mode، تصحيح خطأ M، إصدارات 1–10) من غير مكتبات خارجية. */
+function zatcaQrPayload(inv){
+  const st=db.settings||{};
+  const seller=String(st.company||"").trim();
+  const vatNo=String(st.taxNumber||"").replace(/\s+/g,"");
+  if(!seller||!vatNo)return "";
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(inv.date||"")?inv.date:iso(today());
+  const fields=[seller,vatNo,date+"T00:00:00+03:00",
+    invTotal(inv).toFixed(2),invVat(inv).toFixed(2)];
+  const enc=new TextEncoder(),bytes=[];
+  fields.forEach((v,idx)=>{const b=enc.encode(v);if(b.length>255)return;bytes.push(idx+1,b.length,...b)});
+  let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+const QR_M=[null,
+ {t:26,e:10,g:[[1,16]],a:[],r:0},{t:44,e:16,g:[[1,28]],a:[6,18],r:7},
+ {t:70,e:26,g:[[1,44]],a:[6,22],r:7},{t:100,e:18,g:[[2,32]],a:[6,26],r:7},
+ {t:134,e:24,g:[[2,43]],a:[6,30],r:7},{t:172,e:16,g:[[4,27]],a:[6,34],r:7},
+ {t:196,e:18,g:[[4,31]],a:[6,22,38],r:0},{t:242,e:22,g:[[2,38],[2,39]],a:[6,24,42],r:0},
+ {t:292,e:22,g:[[3,36],[2,37]],a:[6,26,46],r:0},{t:346,e:26,g:[[4,43],[1,44]],a:[6,28,50],r:0}];
+const QR_EXP=new Array(512),QR_LOG=new Array(256);
+(()=>{let x=1;for(let i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&256)x^=285}for(let i=255;i<512;i++)QR_EXP[i]=QR_EXP[i-255]})();
+const qrMul=(a,b)=>a&&b?QR_EXP[QR_LOG[a]+QR_LOG[b]]:0;
+function qrRsGen(n){let p=[1];for(let i=0;i<n;i++){const q=new Array(p.length+1).fill(0);for(let j=0;j<p.length;j++){q[j]^=qrMul(p[j],QR_EXP[i]);q[j+1]^=p[j]}p=q}return p}
+function qrEc(data,n){const gen=qrRsGen(n),res=new Array(n).fill(0);
+  for(const b of data){const f=b^res.shift();res.push(0);for(let i=0;i<n;i++)res[i]^=qrMul(gen[n-1-i],f)}return res}
+function qrMatrix(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let ver=0,spec=null;
+  for(let v=1;v<=10;v++){const sp=QR_M[v],dcw=sp.g.reduce((a,[c,n])=>a+c*n,0);
+    if(4+(v<10?8:16)+bytes.length*8<=dcw*8){ver=v;spec=sp;break}}
+  if(!ver)return null;
+  const dcw=spec.g.reduce((a,[c,n])=>a+c*n,0),bits=[];
+  const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1)};
+  push(4,4);push(bytes.length,ver<10?8:16);bytes.forEach(b=>push(b,8));
+  push(0,Math.min(4,dcw*8-bits.length));
+  while(bits.length%8)bits.push(0);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>(a<<1)|b,0));
+  for(let pad=0xec;data.length<dcw;pad^=0xec^0x11)data.push(pad);
+  const blocks=[];let off=0;
+  for(const [cnt,len] of spec.g)for(let k=0;k<cnt;k++){const d=data.slice(off,off+len);off+=len;blocks.push({d,e:qrEc(d,spec.e)})}
+  const stream=[];
+  for(let i=0;i<Math.max(...blocks.map(b=>b.d.length));i++)blocks.forEach(b=>{if(i<b.d.length)stream.push(b.d[i])});
+  for(let i=0;i<spec.e;i++)blocks.forEach(b=>stream.push(b.e[i]));
+  const size=ver*4+17,mod=Array.from({length:size},()=>new Array(size).fill(null));
+  const set=(x,y,v)=>{if(x>=0&&x<size&&y>=0&&y<size)mod[y][x]=v};
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    const d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4?1:0)}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  for(let i=8;i<size-8;i++){set(i,6,i%2?0:1);set(6,i,i%2?0:1)}
+  spec.a.forEach((cy,iy)=>spec.a.forEach((cx,ix)=>{
+    if((ix===0&&iy===0)||(ix===0&&iy===spec.a.length-1)||(ix===spec.a.length-1&&iy===0))return;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0)}));
+  /* حجز مناطق معلومات الصيغة والإصدار */
+  for(let i=0;i<9;i++){if(mod[8][i]===null)mod[8][i]=0;if(mod[i][8]===null)mod[i][8]=0}
+  for(let i=0;i<8;i++){mod[8][size-1-i]=0;mod[size-1-i][8]=0}
+  mod[size-8][8]=1;
+  if(ver>=7)for(let i=0;i<18;i++){mod[Math.floor(i/3)][size-11+i%3]=0;mod[size-11+i%3][Math.floor(i/3)]=0}
+  /* وضع البيانات متعرجًا من أسفل اليمين */
+  const allBits=[];stream.forEach(b=>{for(let i=7;i>=0;i--)allBits.push((b>>i)&1)});
+  for(let i=0;i<spec.r;i++)allBits.push(0);
+  let bi=0,up=true;
+  for(let x=size-1;x>0;x-=2){
+    if(x===6)x=5;
+    for(let k=0;k<size;k++){
+      const y=up?size-1-k:k;
+      for(const xx of [x,x-1])if(mod[y][xx]===null){mod[y][xx]=bi<allBits.length?allBits[bi++]:0}
+    }
+    up=!up;
+  }
+  const masks=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,
+    (x,y)=>(Math.floor(y/2)+Math.floor(x/3))%2===0,(x,y)=>{const p=x*y;return p%2+p%3===0},
+    (x,y)=>{const p=x*y;return (p%2+p%3)%2===0},(x,y)=>((x+y)%2+(x*y)%3)%2===0];
+  const isFunc=(x,y)=>{
+    if(x<9&&y<9||x>=size-8&&y<9||x<9&&y>=size-8)return true;
+    if(x===6||y===6)return true;
+    if(ver>=7&&(x<6&&y>=size-11||y<6&&x>=size-11))return true;
+    return spec.a.some((cy,iy)=>spec.a.some((cx,ix)=>
+      !((ix===0&&iy===0)||(ix===0&&iy===spec.a.length-1)||(ix===spec.a.length-1&&iy===0))&&
+      Math.abs(x-cx)<=2&&Math.abs(y-cy)<=2))};
+  let best=null,bestScore=1e18;
+  for(let m=0;m<8;m++){
+    const cand=mod.map((row,y)=>row.map((v,x)=>!isFunc(x,y)&&masks[m](x,y)?v^1:v));
+    /* معلومات الصيغة: مستوى M = 00 */
+    let fdata=m,rem=fdata;
+    for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>9)&1)*0x537);
+    const fbits=((fdata<<10)|rem)^0x5412;
+    const fbit=i=>(fbits>>i)&1;
+    for(let i=0;i<=5;i++)cand[i][8]=fbit(i);
+    cand[7][8]=fbit(6);cand[8][8]=fbit(7);cand[8][7]=fbit(8);
+    for(let i=9;i<15;i++)cand[8][14-i]=fbit(i);
+    for(let i=0;i<8;i++)cand[8][size-1-i]=fbit(i);
+    for(let i=8;i<15;i++)cand[size-15+i][8]=fbit(i);
+    cand[size-8][8]=1;
+    if(ver>=7){let vrem=ver;for(let i=0;i<12;i++)vrem=(vrem<<1)^(((vrem>>11)&1)*0x1f25);
+      const vbits=(ver<<12)|vrem;
+      for(let i=0;i<18;i++){const b=(vbits>>i)&1;cand[Math.floor(i/3)][size-11+i%3]=b;cand[size-11+i%3][Math.floor(i/3)]=b}}
+    /* تقييم العقوبات لاختيار القناع */
+    let score=0;
+    const lines=[...cand,...cand[0].map((_,x)=>cand.map(r=>r[x]))];
+    for(const line of lines){let run=1;
+      for(let i=1;i<=size;i++){if(i<size&&line[i]===line[i-1])run++;
+        else{if(run>=5)score+=run-2;run=1}}
+      const s=line.join("");
+      for(let i=0;i+11<=size;i++){const w=s.slice(i,i+11);
+        if(w==="10111010000"||w==="00001011101")score+=40}}
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)
+      if(cand[y][x]===cand[y][x+1]&&cand[y][x]===cand[y+1][x]&&cand[y][x]===cand[y+1][x+1])score+=3;
+    const dark=cand.flat().reduce((a,b)=>a+b,0),pct=dark*100/(size*size);
+    score+=Math.floor(Math.abs(pct-50)/5)*10;
+    if(score<bestScore){bestScore=score;best=cand}
+  }
+  return best;
+}
+function zatcaQrHtml(inv){
+  if(inv.type!=="sale")return "";
+  if((db.settings.country||"SA")!=="SA")return "";
+  const payload=zatcaQrPayload(inv);
+  if(!payload)return `<div class="zatca-qr"><div class="qr-txt"><b>رمز QR زاتكا</b>
+    <p>ضيف الرقم الضريبي للمنشأة في «بيانات المنشأة» عشان يظهر رمز QR زاتكا على فاتورة الإيراد.</p></div></div>`;
+  const m=qrMatrix(payload);if(!m)return "";
+  const n=m.length,q=4;let d="";
+  m.forEach((row,y)=>row.forEach((v,x)=>{if(v)d+=`M${x+q} ${y+q}h1v1h-1z`}));
+  return `<div class="zatca-qr">
+    <svg viewBox="0 0 ${n+2*q} ${n+2*q}" role="img" aria-label="رمز QR زاتكا لفاتورة الإيراد"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#111"/></svg>
+    <div class="qr-txt"><b>رمز QR — هيئة الزكاة والضريبة والجمارك (زاتكا)</b>
+    <p>امسح الرمز للتحقق من بيانات الفاتورة: اسم المنشأة والرقم الضريبي وتاريخ الفاتورة والإجمالي شامل الضريبة وقيمة الضريبة.</p></div></div>`;
+}
 function printInvoice(id){
   const i=db.invoices.find(x=>x.id===id);if(!i)return;
   const isSale=i.type==="sale";
@@ -4673,7 +4812,8 @@ function printInvoice(id){
     <tr><td>ضريبة القيمة المضافة ${i.taxable?"("+invoiceVatRate(i)+"%)":"(غير خاضعة للضريبة)"}</td><td>${money(invVat(i))}</td></tr>
     <tr><td><b>الإجمالي شامل الضريبة</b></td><td><b>${money(invTotal(i))}</b></td></tr>
    </table>
-   <p class="muted">نسخة طباعة من بيانات مسجلة في «فارسلي» للمتابعة الداخلية، وليست فوترة إلكترونية معتمدة من هيئة الزكاة والضريبة والجمارك.</p>
+   ${zatcaQrHtml(i)}
+   <p class="muted">نسخة طباعة من بيانات مسجلة في «فارسلي» للمتابعة الداخلية${isSale?"، ورمز QR للتحقق من بيانات الفاتورة (المرحلة الأولى)":""}، وليست فوترة إلكترونية معتمدة من هيئة الزكاة والضريبة والجمارك (المرحلة الثانية).</p>
    <div class="sign-row"><div>توقيع المنشأة</div><div>${isSale?"توقيع العميل / المستلم":"توقيع المورد / المستلم"}</div></div>`);
 }
 
@@ -5277,7 +5417,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.2":"Version 12.2",
+"الدولة":"Country","الإصدار 12.3":"Version 12.3",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
