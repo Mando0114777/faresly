@@ -1518,6 +1518,14 @@ nav#tabs .nav-submenu button.active{font-weight:800}
  .home-dropdown .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:11px}
 }
 @media(max-width:380px){.home-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-dropdown .service-grid{grid-template-columns:minmax(0,1fr)}}
+/* 12.13: أيقونة لكل عقار/مزرعة في صفحة تصنيفه تفتح صفحته الخاصة */
+.prop-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px;margin:0 0 16px}
+.prop-icon-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;padding:13px 8px 11px;background:#fff;border:1px solid #e3e6ea;border-radius:8px;box-shadow:0 1px 3px rgba(52,58,64,.05);font-family:var(--sans);font-size:15px;color:#343a40;cursor:pointer;text-align:center}
+.prop-icon-tile:hover{background:#f4f7f5;border-color:#69b58c}
+.prop-icon-tile .tile-ic{width:40px;height:40px;border-radius:50%;background:#eaf4ee;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.prop-icon-tile b{font-size:15.5px;line-height:1.4}
+.prop-icon-tile small{color:#6c757d;font-size:12.5px;line-height:1.5}
+@media(max-width:900px){.prop-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
@@ -1651,6 +1659,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <button type="button" class="home-icon-tile" data-home-tab="meters" onclick="openMeters('electric')"><span class="tile-ic">⚡</span><span>عدادات الكهربا</span></button>
       <button type="button" class="home-icon-tile" data-home-tab="meters" onclick="openMeters('water')"><span class="tile-ic">💧</span><span>عدادات المية</span></button>
       <button type="button" class="home-icon-tile" data-home-tab="propReport" onclick="goTab('propReport')"><span class="tile-ic">📊</span><span>تقارير العماير</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="camels" onclick="goTab('camels')"><span class="tile-ic">🐪</span><span>الإبل والحلال</span></button>
     </div>
     <div class="home-dropdown" data-section-card="accounts" id="services-accounts">
       <div class="hsb-head"><h3>🧮 الحسابات</h3><p>اختار الخدمة اللي عايزها من قائمة الحسابات.</p></div>
@@ -2411,6 +2420,12 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
   <!-- تقرير عمارة / عقار واحد -->
   <section id="tab-propReport" class="hidden"><div id="propReportPage"></div></section>
 
+  <!-- صفحة العقار / المزرعة الخاصة -->
+  <section id="tab-propDetail" class="hidden"><div id="propDetailPage"></div></section>
+
+  <!-- الإبل والحلال (من مراح) -->
+  <section id="tab-camels" class="hidden"><div id="camelsPage"></div></section>
+
   <section id="tab-settings" class="hidden">
     <div class="card noprint" id="organizationsCard"><h2>🏢 منشآتي</h2>
       <p class="muted">إضافة منشأة، أو اختيار المنشأة اللي هتستخدمها من قائمة منشآتك، واسمها هيظهر في الجنب.</p>
@@ -2627,7 +2642,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.12 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.13 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2911,7 +2926,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.12</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.13</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3119,14 +3134,14 @@ const money=n=>Number(n||0).toLocaleString("ar-EG",{maximumFractionDigits:2})+" 
 function daysLeft(dateStr){if(!dateStr)return null;const d=new Date(dateStr+"T00:00:00");return Math.round((d-today())/86400000)}
 
 const hashPin=pin=>{let h=5381;const str="mawaridi:"+String(pin);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return "h"+h.toString(36)};
-const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير الإيرادات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",vat:"الإقرار الضريبي",propCommercial:"العقارات التجارية",propResidential:"العقارات السكنية",propFarms:"المزارع",properties:"كل العقارات والمزارع",leases:"الإيجارات والدفعات",meters:"عدادات الكهربا والمية",propLabor:"عمالة العقارات والمزارع",propReport:"تقرير عمارة / عقار",settings:"بيانات المنشأة",users:"المستخدمين والصلاحيات",trials:"عملاء التجربة"};
+const TAB_LABELS={home:"الرئيسية",employees:"العمال",docs:"الوثائق والتنبيهات",payroll:"الرواتب",leaves:"الإجازات",attendance:"الحضور والإضافي",custody:"العهد والأصول",sales:"فواتير الإيرادات",purchases:"فواتير المشتريات",expenses:"المصروفات",suppliers:"الموردين والسندات",customers:"العملاء",inventory:"المخزون",journal:"القيود اليومية",statement:"كشف حساب",reports:"التقارير",vat:"الإقرار الضريبي",propCommercial:"العقارات التجارية",propResidential:"العقارات السكنية",propFarms:"المزارع",properties:"كل العقارات والمزارع",leases:"الإيجارات والدفعات",meters:"عدادات الكهربا والمية",propLabor:"عمالة العقارات والمزارع",propReport:"تقرير عمارة / عقار",propDetail:"صفحة العقار الخاصة",camels:"الإبل والحلال",settings:"بيانات المنشأة",users:"المستخدمين والصلاحيات",trials:"عملاء التجربة"};
 const ALL_TABS=Object.keys(TAB_LABELS);
-const TAB_GROUPS={home:"الرئيسية",employees:"إدارة الموظفين",docs:"إدارة الموظفين",payroll:"إدارة الموظفين",leaves:"إدارة الموظفين",attendance:"إدارة الموظفين",custody:"إدارة الموظفين",sales:"الحسابات",purchases:"الحسابات",expenses:"الحسابات",suppliers:"الحسابات",customers:"الحسابات",inventory:"الحسابات",journal:"الحسابات",statement:"الحسابات",reports:"الحسابات",vat:"الحسابات",propCommercial:"المزارع والعقارات",propResidential:"المزارع والعقارات",propFarms:"المزارع والعقارات",properties:"المزارع والعقارات",leases:"المزارع والعقارات",meters:"المزارع والعقارات",propLabor:"المزارع والعقارات",propReport:"المزارع والعقارات",settings:"إدارة المنشأة",users:"إدارة المنشأة",trials:"إدارة المنشأة"};
+const TAB_GROUPS={home:"الرئيسية",employees:"إدارة الموظفين",docs:"إدارة الموظفين",payroll:"إدارة الموظفين",leaves:"إدارة الموظفين",attendance:"إدارة الموظفين",custody:"إدارة الموظفين",sales:"الحسابات",purchases:"الحسابات",expenses:"الحسابات",suppliers:"الحسابات",customers:"الحسابات",inventory:"الحسابات",journal:"الحسابات",statement:"الحسابات",reports:"الحسابات",vat:"الحسابات",propCommercial:"المزارع والعقارات",propResidential:"المزارع والعقارات",propFarms:"المزارع والعقارات",properties:"المزارع والعقارات",leases:"المزارع والعقارات",meters:"المزارع والعقارات",propLabor:"المزارع والعقارات",propReport:"المزارع والعقارات",propDetail:"المزارع والعقارات",camels:"المزارع والعقارات",settings:"إدارة المنشأة",users:"إدارة المنشأة",trials:"إدارة المنشأة"};
 const ROLES={
  owner:{label:"مالك / مدير عام",perms:ALL_TABS},
- manager:{label:"مدير",perms:["home","employees","docs","payroll","leaves","attendance","custody","propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","reports","vat"]},
- hr:{label:"موارد بشرية",perms:["home","employees","docs","payroll","leaves","attendance","custody","propCommercial","propResidential","propFarms","properties","propLabor"]},
- accountant:{label:"محاسب",perms:["home","sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat","propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport"]},
+ manager:{label:"مدير",perms:["home","employees","docs","payroll","leaves","attendance","custody","propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","propDetail","camels","reports","vat"]},
+ hr:{label:"موارد بشرية",perms:["home","employees","docs","payroll","leaves","attendance","custody","propCommercial","propResidential","propFarms","properties","propLabor","propDetail"]},
+ accountant:{label:"محاسب",perms:["home","sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat","propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","propDetail","camels"]},
  viewer:{label:"مشاهد",perms:["home","reports"]}
 };
 function defaultUsers(){return []}
@@ -3138,7 +3153,7 @@ function seed(){
     suppliers:[],customers:[],inventory:[],stockMovements:[],
     journal:[],vouchers:[],attendance:[],custody:[],
     letterRequests:[],leaves:[],
-    properties:[],leases:[],rentPayments:[],meters:[],meterReadings:[],propertyWorkers:[]
+    properties:[],leases:[],rentPayments:[],meters:[],meterReadings:[],propertyWorkers:[],camels:[],camelEvents:[],camelMoney:[]
   };
 }let db;
 try{db=JSON.parse(safeGet(KEY))||seed()}catch(e){db=seed()}
@@ -3192,7 +3207,7 @@ function purgeOldDemoData(){
 function normalizeDb(){
   if(!db||typeof db!=="object"||Array.isArray(db))db=seed();
   if(!db.settings||typeof db.settings!=="object"||Array.isArray(db.settings))db.settings={};
-  ["employees","docs","payroll","leaves","letterRequests","attendance","custody","transactions","invoices","vouchers","inventory","stockMovements","journal","branches","banks","properties","leases","rentPayments","meters","meterReadings","propertyWorkers"].forEach(k=>{
+  ["employees","docs","payroll","leaves","letterRequests","attendance","custody","transactions","invoices","vouchers","inventory","stockMovements","journal","branches","banks","properties","leases","rentPayments","meters","meterReadings","propertyWorkers","camels","camelEvents","camelMoney"].forEach(k=>{
     if(!Array.isArray(db[k]))db[k]=[];
     db[k]=db[k].filter(x=>x&&typeof x==="object");
   });
@@ -3311,7 +3326,7 @@ function save(){try{safeSet(KEY,JSON.stringify(db))}catch(e){}try{syncCurrentOrg
    كلمات السر والملفات وخانات البحث والفلاتر ما بتتحفظش في المسودة. ===== */
 const DRAFT_KEY=KEY+"_drafts";
 let autoSaveTimer=null,autoSaveReady=false,autoSaveRestoring=false;
-const DRAFT_SKIP_IDS=new Set(["orgSelect","sCountry","sVatRate","stFrom","stTo","vatYear","vatQuarter"]);
+const DRAFT_SKIP_IDS=new Set(["orgSelect","sCountry","sVatRate","stFrom","stTo","vatYear","vatQuarter","pd_select","pd_leaseTaxable"]);
 function draftOrgId(){try{loadOrgRegistry();return orgRegistry.activeId||"default"}catch(e){return "default"}}
 function readDrafts(){try{const d=JSON.parse(safeGet(DRAFT_KEY)||"{}");return d&&typeof d==="object"&&!Array.isArray(d)?d:{}}catch(e){return {}}}
 function draftFields(){
@@ -3358,6 +3373,7 @@ function scheduleAutoDraft(){
 function applyDraftFields(draft,settingsAndSelectsOnly){
   if(!draft||!draft.fields)return;
   Object.entries(draft.fields).forEach(([id,val])=>{
+    if(id==="pd_select"||id==="pd_leaseTaxable")return;
     const el=document.getElementById(id);if(!el||!el.closest("main"))return;
     if(settingsAndSelectsOnly&&el.tagName!=="SELECT"&&!el.closest("#tab-settings"))return;
     if(val&&"c" in val)el.checked=!!val.c;
@@ -3433,13 +3449,13 @@ if(!db.suppliers){db.suppliers=[...new Set(db.invoices.filter(i=>i.type==="purch
 if(!db.customers){db.customers=[...new Set(db.invoices.filter(i=>i.type==="sale"&&i.party).map(i=>i.party))].map(name=>({id:uid(),name,contact:"",phone:"",email:"",taxNumber:"",cr:"",opening:0,creditLimit:0,address:"",notes:""}))}
 db.settings={country:"SA",gosiCitizen:9.75,gosiExpat:2,...db.settings};
 db.settings={companyEn:"",legalForm:"",activity:"",founded:"",logo:"",unified:"",cr:"",crIssue:"",crExpiry:"",chamber:"",chamberExpiry:"",municipal:"",municipalExpiry:"",gosiNo:"",region:"",city:"",district:"",street:"",building:"",additional:"",postal:"",poBox:"",shortAddress:"",mapLink:"",phone:"",mobile:"",whatsapp:"",email:"",website:"",contactPerson:"",contactJob:"",...db.settings};
-db.branches=db.branches||[];db.banks=db.banks||[];db.properties=db.properties||[];db.leases=db.leases||[];db.rentPayments=db.rentPayments||[];db.meters=db.meters||[];db.meterReadings=db.meterReadings||[];db.propertyWorkers=db.propertyWorkers||[];if(!db.users||!db.users.length)db.users=defaultUsers();
+db.branches=db.branches||[];db.banks=db.banks||[];db.properties=db.properties||[];db.leases=db.leases||[];db.rentPayments=db.rentPayments||[];db.meters=db.meters||[];db.meterReadings=db.meterReadings||[];db.propertyWorkers=db.propertyWorkers||[];db.camels=db.camels||[];db.camelEvents=db.camelEvents||[];db.camelMoney=db.camelMoney||[];if(!db.users||!db.users.length)db.users=defaultUsers();
 db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active===undefined)u.active=true});
 save();
 let editingEmp=null;
 
 let navHistory=[],navGoingBack=false,currentTab="home",openPages=["home"];
-const TAB_ICONS={home:"🏠",employees:"👥",docs:"📄",payroll:"💰",leaves:"🌴",attendance:"🕘",custody:"🧰",sales:"🧾",purchases:"🛒",expenses:"💸",suppliers:"🏭",customers:"🤝",inventory:"📦",journal:"📒",statement:"🧾",reports:"📊",vat:"🧾",propCommercial:"🏢",propResidential:"🏠",propFarms:"🌾",properties:"🏡",leases:"📜",meters:"⚡",propLabor:"🧑‍🌾",propReport:"📊",settings:"🏢",users:"🔐",trials:"🎁"};
+const TAB_ICONS={home:"🏠",employees:"👥",docs:"📄",payroll:"💰",leaves:"🌴",attendance:"🕘",custody:"🧰",sales:"🧾",purchases:"🛒",expenses:"💸",suppliers:"🏭",customers:"🤝",inventory:"📦",journal:"📒",statement:"🧾",reports:"📊",vat:"🧾",propCommercial:"🏢",propResidential:"🏠",propFarms:"🌾",properties:"🏡",leases:"📜",meters:"⚡",propLabor:"🧑‍🌾",propReport:"📊",propDetail:"🏡",camels:"🐪",settings:"🏢",users:"🔐",trials:"🎁"};
 function syncBackBtn(){
   const btn=document.getElementById("phoneBackBtn");if(btn)btn.disabled=!navHistory.length;
   const home=document.getElementById("phoneHomeBtn");if(home)home.classList.toggle("active",currentTab==="home");
@@ -4115,7 +4131,7 @@ db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active==
   }).catch(()=>alert("الملف ده مش نسخة صحيحة من فارسلي"));
   input.value="";
 }
-function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],counters:{sale:1,purchase:1},transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],properties:[],leases:[],rentPayments:[],meters:[],meterReadings:[],propertyWorkers:[],users:(typeof currentUser!=="undefined"&&currentUser)?[currentUser]:[]};save();renderAll()}}
+function wipeAll(){if(confirm("مسح كل البيانات والبدء من الصفر؟")){db={settings:{company:"منشأتي",country:"SA",alertDays:30,vatRate:15,taxNumber:"",gosiCitizen:9.75,gosiExpat:2},employees:[],docs:[],payroll:[],leaves:[],counters:{sale:1,purchase:1},transactions:[],invoices:[],attendance:[],custody:[],suppliers:[],customers:[],inventory:[],stockMovements:[],journal:[],vouchers:[],branches:[],banks:[],properties:[],leases:[],rentPayments:[],meters:[],meterReadings:[],propertyWorkers:[],camels:[],camelEvents:[],camelMoney:[],users:(typeof currentUser!=="undefined"&&currentUser)?[currentUser]:[]};save();renderAll()}}
 
 
 const inMonth=(d,m)=>!m||String(d||"").startsWith(m);
@@ -5892,7 +5908,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.12":"Version 12.12",
+"الدولة":"Country","الإصدار 12.13":"Version 12.13",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -6376,7 +6392,7 @@ function applyPermissions(){
     currentUserRole.textContent=currentUser?(ROLES[currentUser.role]?.label||currentUser.role):"";
     document.querySelectorAll("#tabs button[data-tab]").forEach(b=>{b.style.display=canSee(b.dataset.tab)?"":"none"});
     document.querySelectorAll("[data-navgroup]").forEach(g=>{const any=[...document.querySelectorAll('#tabs button[data-group="'+g.dataset.navgroup+'"]')].some(b=>b.style.display!=="none");g.style.display=any?"":"none"});
-    const svcGroups={labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"],properties:["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport"]};
+    const svcGroups={labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"],properties:["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","propDetail","camels"]};
     Object.entries(svcGroups).forEach(([g,tabs])=>{const any=tabs.some(t=>canSee(t));const tile=document.querySelector('[data-home-tile="'+g+'"]');if(tile)tile.style.display=any?"":"none";const panel=document.getElementById("services-"+g);if(panel&&!any){panel.classList.remove("open");panel.style.display="none"}else if(panel)panel.style.display=""});
     document.querySelectorAll("[data-home-tab]").forEach(b=>{b.style.display=canSee(b.dataset.homeTab)?"":"none"});
     document.querySelectorAll(".home-dropdown .service-grid button,.quick button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/goTab\('([^']+)'\)/);if(m)b.style.display=canSee(m[1])?"":"none"});
@@ -6821,7 +6837,7 @@ function renderProperties(){
    <div class="card"><div class="stat">${(db.leases||[]).length}</div><div class="label">عقد إيجار</div></div>
    <div class="card"><div class="stat ${overdue>0?"red":"green"}">${money(overdue)}</div><div class="label">إيجارات متأخرة</div></div>
    <div class="card"><div class="stat">${workers}</div><div class="label">عامل مربوط بعقار / مزرعة</div></div>`;
-  propList.innerHTML=(db.properties||[]).length?`<table><tr><th>العقار / المزرعة</th><th>المكان</th><th>المالك / الصك</th><th>المساحة / الوحدات</th><th>الإيجارات والعمالة والعدادات</th><th>الحالة</th><th class="noprint"></th></tr>
+  propList.innerHTML=(db.properties||[]).length?propIconGrid(db.properties)+`<table><tr><th>العقار / المزرعة</th><th>المكان</th><th>المالك / الصك</th><th>المساحة / الوحدات</th><th>الإيجارات والعمالة والعدادات</th><th>الحالة</th><th class="noprint"></th></tr>
    ${db.properties.map(x=>{
      const leases=(db.leases||[]).filter(l=>l.propertyId===x.id);
      const od=leases.reduce((s,l)=>s+leaseCalc(l).overdue,0);
@@ -6833,7 +6849,8 @@ function renderProperties(){
      <td>${x.area?esc(x.area)+" م²":"—"}<div class="muted">${x.units?esc(x.units)+" وحدة":""}</div></td>
      <td>${leases.length} عقد إيجار${od>0?` • <b class="red">متأخر ${money(od)}</b>`:""}<div class="muted">${wk} عامل • ${mt.length} عداد (${mt.filter(m=>m.type!=="water").length} كهربا / ${mt.filter(m=>m.type==="water").length} مية)</div></td>
      <td>${PROP_STATUS[x.status]||""}</td>
-     <td class="noprint"><button class="btn small" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button>
+     <td class="noprint"><button class="btn small" onclick="openPropertyDetail('${x.id}')">🏡 صفحة ${esc(x.name)}</button>
+     <button class="btn alt small" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button>
      <button class="btn alt small" onclick="printProperty('${x.id}')">🖨️ طباعة / PDF</button>
      <button class="btn alt small" onclick="goTab('${PROP_CATS[propCategory(x)].tab}')">صفحة ${esc(PROP_CATS[propCategory(x)].label)}</button>
      <button class="btn danger small" onclick="deleteProperty('${x.id}')">حذف</button></td></tr>`}).join("")}</table>`
@@ -7196,6 +7213,7 @@ function renderCategoryPage(cat){
      <input id="cp_${cat}_notes" placeholder="ملاحظات">
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn" onclick="saveCatProperty('${cat}')">حفظ ${esc(C.one)}</button></div>
+   ${propIconGrid(d.props)}
    ${d.props.length?`<div style="overflow-x:auto"><table><tr><th>${esc(C.one)}</th><th>المكان</th><th>إيجارات محصّلة / متأخرة</th><th>مصاريف</th><th>مشتريات</th><th>عمال</th><th>⚡ كهربا غير مدفوعة</th><th>💧 مية غير مدفوعة</th><th>الحالة</th><th class="noprint"></th></tr>
     ${d.props.map(x=>{
       const ls=d.leases.filter(l=>l.propertyId===x.id);
@@ -7211,7 +7229,7 @@ function renderCategoryPage(cat){
       <td>${money(ex)}</td><td>${money(pu)}</td><td>${wk}</td>
       <td>${eu>0?`<b class="red">${money(eu)}</b>`:money(0)}</td><td>${wu>0?`<b class="red">${money(wu)}</b>`:money(0)}</td>
       <td>${PROP_STATUS[x.status]||""}</td>
-      <td class="noprint"><button class="btn small" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button> <button class="btn alt small" onclick="printProperty('${x.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteProperty('${x.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
+      <td class="noprint"><button class="btn small" onclick="openPropertyDetail('${x.id}')">${C.icon} صفحة ${esc(x.name)}</button> <button class="btn alt small" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button> <button class="btn alt small" onclick="printProperty('${x.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteProperty('${x.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
     :`<p class="muted">مفيش ${esc(C.label)} مسجلة لسه. ضيف أول ${esc(C.one)} من النموذج اللي فوق، وبعدها سجّل إيجاراته ومصاريفه ومشترياته وعماله وكهربته وميته من نفس الصفحة دي.</p>`}
   </div>
 
@@ -7556,9 +7574,476 @@ function exportPropertyReportExcel(){
   ]);
 }
 
+/* ===== 12.13: أيقونة لكل عقار/مزرعة تفتح صفحته الخاصة + صفحة الإبل (من مراح) =====
+   صفحة العقار الخاصة فيها خانات: العقد، قيمة الإيجار، المدفوع، المتأخر،
+   عدادات الكهربا، عدادات المية، فواتير المشتريات، فواتير المصاريف، والعمالة.
+   كل تسجيل منها مربوط بالمكان (propertyId + project) فيظهر في الحسابات
+   والإقرار الضريبي وتقرير العمارة وصفحة التصنيف — ربط شامل من أي صفحة.
+   التجاري والمزارع إيجارهما خاضع للضريبة افتراضيًا، والسكني غير خاضع. */
+let propDetailId="";
+function openPropertyDetail(id){propDetailId=id||"";goTab("propDetail");
+  /* المسودة التلقائية ممكن ترجّع اختيار عقار سابق وخانة ضريبة تصنيف تاني — نثبّتهم على العقار المفتوح */
+  const x=pdProperty();if(!x)return;
+  const sel=document.getElementById("pd_select");if(sel)sel.value=x.id;
+  const tax=document.getElementById("pd_leaseTaxable");if(tax)tax.value=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no";
+}
+const pdv=suffix=>document.getElementById("pd_"+suffix)?.value??"";
+function propIconGrid(props){
+  if(!props.length)return "";
+  return `<div class="prop-icon-grid noprint">${props.map(x=>{
+    const leases=(db.leases||[]).filter(l=>l.propertyId===x.id);
+    const od=leases.reduce((s,l)=>s+leaseCalc(l).overdue,0);
+    const paid=leases.reduce((s,l)=>s+leaseCalc(l).paid,0);
+    return `<button type="button" class="prop-icon-tile" data-prop-icon="${esc(x.id)}" onclick="openPropertyDetail('${x.id}')" title="افتح صفحة ${esc(x.name)} الخاصة">
+      <span class="tile-ic">${PROP_CATS[propCategory(x)].icon}</span><b>${esc(x.name)}</b>
+      <small>${esc(x.kind||PROP_CATS[propCategory(x)].one)}${x.city?" • "+esc(x.city):""}</small>
+      <small>مدفوع: ${money(paid)}${od>0?` • <span class="red">متأخر: ${money(od)}</span>`:""}</small>
+    </button>`}).join("")}</div>`;
+}
+function pdMeterSection(x,type,meters,readings){
+  const isWater=type==="water",icon=isWater?"💧":"⚡",label=isWater?"المية":"الكهربا";
+  const unpaid=readings.filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  const paid=readings.filter(r=>r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  return `<div class="card"><div class="row"><h2 style="flex:1">${icon} عدادات ${label} — ${esc(x.name)}</h2>
+    <span class="muted">مدفوع: <b>${money(paid)}</b> • غير مدفوع: <b class="${unpaid>0?"red":"green"}">${money(unpaid)}</b></span></div>
+   <div class="form noprint">
+     <input id="pd_${type}Number" placeholder="رقم عداد ${label} *">
+     <input id="pd_${type}Account" placeholder="رقم الحساب / الاشتراك">
+     <input id="pd_${type}Provider" placeholder="الشركة / الجهة">
+     <input id="pd_${type}Location" placeholder="مكان العداد / الوحدة">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveMeter('${type}')">حفظ عداد ${label}</button></div>
+   <div class="form noprint">
+     <label class="muted">العداد<select id="pd_${type}Meter">${meters.map(m=>`<option value="${m.id}">${icon} ${esc(m.number)}</option>`).join("")||`<option value="">— ضيف عداد ${label} الأول —</option>`}</select></label>
+     <label class="muted">تاريخ القراءة / الفاتورة<input type="date" id="pd_${type}Date" value="${iso(today())}"></label>
+     <input id="pd_${type}Reading" type="number" min="0" step="0.01" placeholder="القراءة الحالية">
+     <input id="pd_${type}Amount" type="number" min="0" step="0.01" placeholder="قيمة الفاتورة شامل الضريبة">
+     <label class="muted">تاريخ الاستحقاق<input type="date" id="pd_${type}Due"></label>
+     <label class="muted">خاضعة للضريبة؟<select id="pd_${type}Taxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">اتدفعت؟<select id="pd_${type}Paid"><option value="no">لسه ما اتدفعتش</option><option value="yes">اتدفعت</option></select></label>
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveReading('${type}')">حفظ قراءة / فاتورة ${label}</button></div>
+   ${meters.length?`<div style="overflow-x:auto"><table><tr><th>العداد</th><th>الحساب / الشركة</th><th>آخر قراءة</th><th>غير مدفوع</th><th class="noprint"></th></tr>
+    ${meters.map(m=>{const last=lastReading(m.id),un=meterUnpaid(m.id);return `<tr><td><b>${icon} ${esc(m.number)}</b><div class="muted">${esc(m.location||"")}</div></td><td>${esc(m.account||"—")}<div class="muted">${esc(m.provider||"")}</div></td><td>${last?esc(last.reading??"—")+'<div class="muted">'+esc(last.date||"")+"</div>":"—"}</td><td>${un>0?`<b class="red">${money(un)}</b>`:'<span class="badge b-green">مفيش مستحق</span>'}</td>
+    <td class="noprint"><button class="btn small" onclick="printMeter('${m.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteMeter('${m.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
+    :`<p class="muted">مفيش عدادات ${label} على ${esc(x.name)} لسه.</p>`}
+   ${readings.length?`<h3>قراءات وفواتير ${label}</h3><div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>العداد</th><th>القراءة / الاستهلاك</th><th>الفاتورة</th><th>الاستحقاق / الحالة</th><th class="noprint"></th></tr>
+    ${[...readings].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(meterName(r.meterId))}</td><td>${r.reading??"—"}${r.consumption!=null?`<div class="muted">استهلاك: ${esc(r.consumption)}</div>`:""}</td><td><b>${money(r.amount)}</b></td>
+    <td>${esc(r.due||"—")}<div>${r.paid?'<span class="badge b-green">اتدفعت</span>':'<span class="badge b-orange">غير مدفوعة</span>'}</div></td>
+    <td class="noprint"><button class="btn alt small" onclick="toggleMeterPaid('${r.id}')">${r.paid?"رجّعها غير مدفوعة":"علّمها مدفوعة"}</button> <button class="btn danger small" onclick="deleteMeterReading('${r.id}')">حذف</button></td></tr>`).join("")}</table></div>`:""}
+  </div>`;
+}
+function renderPropertyDetail(){
+  const el=document.getElementById("propDetailPage");if(!el)return;
+  const props=db.properties||[];
+  if(!props.some(x=>x.id===propDetailId))propDetailId=props[0]?.id||"";
+  const x=props.find(v=>v.id===propDetailId);
+  if(!x){el.innerHTML=`<div class="card"><h2>🏡 صفحة العقار الخاصة</h2><p class="muted">مفيش عقارات أو مزارع مسجلة لسه. ضيف عقار من صفحة العقارات التجارية أو السكنية أو المزارع، وهيظهر له أيقونة باسمه تضغط عليها تفتح صفحته الخاصة هنا.</p></div>`;return}
+  const cat=propCategory(x),C=PROP_CATS[cat],todayIso=iso(today());
+  const linked=row=>row.propertyId===x.id||(!row.propertyId&&(row.project||"").trim()===x.name);
+  const leases=(db.leases||[]).filter(l=>l.propertyId===x.id);
+  const leaseIds=new Set(leases.map(l=>l.id));
+  const payments=(db.rentPayments||[]).filter(p=>leaseIds.has(p.leaseId)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const rentValue=leases.reduce((s,l)=>s+Number(l.rent||0)*(l.taxable?1+countryVatRate()/100:1),0);
+  const contractTotal=leases.reduce((s,l)=>s+leaseCalc(l).contract,0);
+  const paidTotal=leases.reduce((s,l)=>s+leaseCalc(l).paid,0);
+  const overdue=leases.reduce((s,l)=>s+leaseCalc(l).overdue,0);
+  const remaining=leases.reduce((s,l)=>s+leaseCalc(l).remaining,0);
+  const meterTxIds=new Set((db.meterReadings||[]).map(r=>r.txId).filter(Boolean));
+  const expenses=(db.transactions||[]).filter(t=>t.type==="expense"&&!meterTxIds.has(t.id)&&linked(t)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const purchases=(db.invoices||[]).filter(i=>i.type==="purchase"&&linked(i)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const expTotal=expenses.reduce((s,t)=>s+txTotal(t),0);
+  const purTotal=purchases.reduce((s,i)=>s+invTotal(i),0);
+  const purDue=purchases.filter(i=>!i.paid).reduce((s,i)=>s+invTotal(i),0);
+  const meters=(db.meters||[]).filter(m=>m.propertyId===x.id);
+  const elec=meters.filter(m=>m.type!=="water"),water=meters.filter(m=>m.type==="water");
+  const readingsOf=list=>{const ids=new Set(list.map(m=>m.id));return (db.meterReadings||[]).filter(r=>ids.has(r.meterId))};
+  const elecReadings=readingsOf(elec),waterReadings=readingsOf(water);
+  const elecUnpaid=elecReadings.filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  const waterUnpaid=waterReadings.filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  const workers=(db.propertyWorkers||[]).filter(w=>w.propertyId===x.id);
+  const laborCost=workers.reduce((s,w)=>{const e=db.employees.find(v=>v.id===w.empId)||{};return s+Number(e.salary||0)+Number(e.housing||0)},0);
+  const empOpts=db.employees.filter(e=>e.status!=="ended").map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")||'<option value="">— ضيف عامل الأول من خانة العمال —</option>';
+  el.innerHTML=`
+  <div class="card"><div class="row"><h2 style="flex:1">${C.icon} ${esc(x.name)} — صفحة ${esc(C.one)} الخاصة</h2>
+    <button class="btn alt small noprint" onclick="goTab('${C.tab}')">↩ صفحة ${esc(C.label)}</button>
+    <button class="btn small noprint" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button>
+    <button class="btn alt small noprint" onclick="printPropertyDetail()">🖨️ طباعة / PDF — الصفحة كلها</button></div>
+    <p class="muted">${esc(x.kind||C.one)}${x.city?" • "+esc(x.city):""}${x.district?" — "+esc(x.district):""}${x.address?" • "+esc(x.address):""}${x.owner?" • المالك: "+esc(x.owner):""}${x.deed?" • صك "+esc(x.deed):""}${x.area?" • "+esc(x.area)+" م²":""}${x.units?" • "+esc(x.units)+" وحدة":""} ${PROP_STATUS[x.status]||""}</p>
+    <p class="muted">كل اللي تسجله في الصفحة دي مربوط بـ${esc(x.name)} وبيظهر في الحسابات والإقرار الضريبي وتقرير العمارة وصفحة ${esc(C.label)} — وكل فاتورة اتسجلت من أي صفحة تانية واتربطت بالمكان ده بتظهر هنا. ${cat==="residential"?"الإيجار السكني غير خاضع للضريبة افتراضيًا.":"فواتير الإيجار هنا خاضعة للضريبة افتراضيًا."}</p>
+    <div class="form noprint"><label class="muted">اختيار عقار / مزرعة تانية<select id="pd_select" onchange="openPropertyDetail(this.value)">${props.map(v=>`<option value="${esc(v.id)}" ${v.id===x.id?"selected":""}>${PROP_CATS[propCategory(v)].icon} ${esc(v.name)} (${esc(PROP_CATS[propCategory(v)].one)})</option>`).join("")}</select></label></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="stat">${leases.length}</div><div class="label">📜 عقد إيجار</div></div>
+    <div class="card"><div class="stat">${money(rentValue)}</div><div class="label">💰 قيمة الإيجار (الدفعات شامل الضريبة)</div></div>
+    <div class="card"><div class="stat green">${money(paidTotal)}</div><div class="label">✅ المدفوع من الإيجار</div></div>
+    <div class="card"><div class="stat ${overdue>0?"red":"green"}">${money(overdue)}</div><div class="label">⏰ المتأخر من الإيجار</div></div>
+    <div class="card"><div class="stat">${money(remaining)}</div><div class="label">متبقي من العقود (إجماليها ${money(contractTotal)})</div></div>
+    <div class="card"><div class="stat">${money(expTotal)}</div><div class="label">💸 فواتير المصاريف</div></div>
+    <div class="card"><div class="stat">${money(purTotal)}</div><div class="label">🛒 فواتير المشتريات${purDue>0?" (غير مدفوع "+money(purDue)+")":""}</div></div>
+    <div class="card"><div class="stat ${elecUnpaid>0?"red":"green"}">${money(elecUnpaid)}</div><div class="label">⚡ كهربا غير مدفوعة (${elec.length} عداد)</div></div>
+    <div class="card"><div class="stat ${waterUnpaid>0?"red":"green"}">${money(waterUnpaid)}</div><div class="label">💧 مية غير مدفوعة (${water.length} عداد)</div></div>
+    <div class="card"><div class="stat">${workers.length}</div><div class="label">🧑‍🌾 عامل — تكلفة شهرية ${money(laborCost)}</div></div>
+  </div>
+
+  <div class="card"><h2>📜 خانة العقد والإيجار — ${esc(x.name)}</h2>
+   <div class="form noprint">
+     <input id="pd_unit" placeholder="الوحدة / الشقة / المحل">
+     <input id="pd_tenant" placeholder="اسم المستأجر *">
+     <input id="pd_phone" placeholder="جوال المستأجر">
+     <label class="muted">بداية العقد<input type="date" id="pd_leaseStart" value="${todayIso}"></label>
+     <label class="muted">نهاية العقد<input type="date" id="pd_leaseEnd"></label>
+     <input id="pd_rent" type="number" min="0" step="0.01" placeholder="قيمة الإيجار (الدفعة قبل الضريبة) *">
+     <label class="muted">الدفع كل<select id="pd_freq"><option value="monthly">شهر</option><option value="quarterly">3 شهور</option><option value="semi">6 شهور</option><option value="annual">سنة</option></select></label>
+     <input id="pd_deposit" type="number" min="0" step="0.01" placeholder="التأمين / العربون">
+     <label class="muted">الإيجار خاضع للضريبة؟<select id="pd_leaseTaxable"><option value="yes" ${C.taxableDefault?"selected":""}>خاضع للضريبة</option><option value="no" ${C.taxableDefault?"":"selected"}>غير خاضع للضريبة</option></select></label>
+     <input id="pd_leaseNotes" placeholder="ملاحظات العقد">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveLease()">حفظ عقد الإيجار</button></div>
+   <div class="form noprint">
+     <label class="muted">عقد الإيجار<select id="pd_payLease">${leases.map(l=>`<option value="${l.id}">${esc(leaseName(l.id))}</option>`).join("")||'<option value="">— ضيف عقد إيجار الأول —</option>'}</select></label>
+     <label class="muted">تاريخ الدفع<input type="date" id="pd_payDate" value="${todayIso}"></label>
+     <input id="pd_payAmount" type="number" min="0" step="0.01" placeholder="المدفوع شامل الضريبة (فاضي = الدفعة الجاية)">
+     <label class="muted">طريقة الدفع<select id="pd_payMethod"><option>تحويل بنكي</option><option>نقدي</option><option>شبكة / مدى</option><option>شيك</option></select></label>
+     <input id="pd_payRef" placeholder="رقم المرجع / الحوالة">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveRentPayment()">حفظ المدفوع</button></div>
+   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة</th><th>المستأجر</th><th>مدة العقد</th><th>قيمة الإيجار</th><th>المدفوع</th><th>المتأخر</th><th>المتبقي</th><th>الدفعة الجاية</th><th class="noprint"></th></tr>
+    ${leases.map(l=>{const c=leaseCalc(l);return `<tr><td><b>${esc(l.unit||"—")}</b></td><td><b>${esc(l.tenant)}</b><div class="muted">${esc(l.phone||"")}</div></td>
+    <td>${esc(l.start||"—")} — ${esc(l.end||"—")}<div>${l.end?badgeFor(l.end):""}</div></td>
+    <td><b>${money(Number(l.rent)*(l.taxable?1+countryVatRate()/100:1))}</b><div class="muted">كل ${FREQ_LABEL[l.freq]||""} • ${l.taxable?"خاضع للضريبة":"غير خاضع"}${l.deposit?" • تأمين "+money(l.deposit):""}</div></td>
+    <td><b class="green">${money(c.paid)}</b></td>
+    <td>${c.overdue>0?`<b class="red">${money(c.overdue)}</b>`:"مفيش متأخر"}</td>
+    <td>${money(c.remaining)}<div class="muted">من ${money(c.contract)}</div></td>
+    <td>${c.nextDue?esc(c.nextDue):'<span class="badge b-green">خلصت الدفعات</span>'}</td>
+    <td class="noprint"><button class="btn small" onclick="printLease('${l.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteLease('${l.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
+    :`<p class="muted">مفيش عقود إيجار على ${esc(x.name)} لسه.</p>`}
+   ${payments.length?`<h3>دفعات الإيجار المدفوعة</h3><div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>العقد</th><th>المدفوع</th><th>طريقة الدفع / المرجع</th><th class="noprint"></th></tr>
+    ${payments.slice(0,30).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(leaseName(p.leaseId))}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.method||"")}<div class="muted">${esc(p.ref||"")}</div></td>
+    <td class="noprint"><button class="btn danger small" onclick="deleteRentPayment('${p.id}')">حذف</button></td></tr>`).join("")}</table></div>`:""}
+  </div>
+
+  ${pdMeterSection(x,"electric",elec,elecReadings)}
+  ${pdMeterSection(x,"water",water,waterReadings)}
+
+  <div class="card"><h2>🛒 خانة فواتير المشتريات — ${esc(x.name)}</h2>
+   <div class="form noprint">
+     <label class="muted">التاريخ<input type="date" id="pd_purDate" value="${todayIso}"></label>
+     <input id="pd_purParty" placeholder="المورد *">
+     <input id="pd_purCategory" placeholder="البند / الصنف المشترى">
+     <input id="pd_purAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
+     <label class="muted">خاضعة للضريبة؟<select id="pd_purTaxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">تاريخ الاستحقاق<input type="date" id="pd_purDue"></label>
+     <label class="muted">الحالة<select id="pd_purPaid"><option value="paid">مدفوعة</option><option value="unpaid">غير مدفوعة</option></select></label>
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSavePurchase()">حفظ فاتورة الشراء</button></div>
+   ${purchases.length?`<div style="overflow-x:auto"><table><tr><th>الفاتورة</th><th>المورد</th><th>البند</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th>الحالة</th><th class="noprint"></th></tr>
+    ${purchases.map(i=>`<tr><td><b>${esc(i.number||"—")}</b><div class="muted">${esc(i.date)}${i.due?" • استحقاق "+esc(i.due):""}</div></td><td><b>${esc(i.party)}</b></td><td>${esc(i.category||"—")}</td><td>${money(i.amount)}</td><td>${money(invVat(i))}</td><td><b>${money(invTotal(i))}</b></td>
+    <td>${i.paid?'<span class="badge b-green">مدفوعة</span>':'<span class="badge b-red">غير مدفوعة</span>'}</td>
+    <td class="noprint"><button class="btn small" onclick="printInvoice('${i.id}')">🖨️ طباعة / PDF</button> <button class="btn alt small" onclick="toggleInvoicePaid('${i.id}')">${i.paid?"إلغاء الدفع":"تم الدفع"}</button> <button class="btn danger small" onclick="deleteInvoice('${i.id}')">حذف</button></td></tr>`).join("")}
+    <tr><td colspan="5"><b>إجمالي فواتير مشتريات ${esc(x.name)}</b></td><td><b>${money(purTotal)}</b></td><td></td><td class="noprint"></td></tr></table></div>`
+    :`<p class="muted">مفيش فواتير مشتريات على ${esc(x.name)} لسه. اللي تسجله هنا بيظهر في فواتير المشتريات والإقرار الضريبي مربوطًا بالمكان.</p>`}
+  </div>
+
+  <div class="card"><h2>💸 خانة فواتير المصاريف — ${esc(x.name)}</h2>
+   <div class="form noprint">
+     <label class="muted">التاريخ<input type="date" id="pd_expDate" value="${todayIso}"></label>
+     <input id="pd_expCategory" placeholder="بند المصروف (صيانة، نظافة، حراسة...) *">
+     <input id="pd_expParty" placeholder="الجهة / المستفيد">
+     <input id="pd_expAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
+     <label class="muted">خاضع للضريبة؟<select id="pd_expTaxable"><option value="yes">خاضع للضريبة</option><option value="no">غير خاضع للضريبة</option></select></label>
+     <label class="muted">طريقة الدفع<select id="pd_expMethod"><option>تحويل بنكي</option><option>نقدي</option><option>شبكة / مدى</option><option>شيك</option></select></label>
+     <input id="pd_expNotes" placeholder="ملاحظات">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveExpense()">حفظ المصروف</button></div>
+   ${expenses.length?`<div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>البند</th><th>الجهة</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th class="noprint"></th></tr>
+    ${expenses.map(t=>`<tr><td>${esc(t.date)}</td><td><b>${esc(t.category||"—")}</b><div class="muted">${esc(t.notes||"")}</div></td><td>${esc(t.party||"—")}</td><td>${money(t.amount)}</td><td>${money(txVat(t))}</td><td><b>${money(txTotal(t))}</b></td>
+    <td class="noprint"><button class="btn danger small" onclick="deleteTx('${t.id}')">حذف</button></td></tr>`).join("")}
+    <tr><td colspan="5"><b>إجمالي فواتير مصاريف ${esc(x.name)}</b></td><td><b>${money(expTotal)}</b></td><td class="noprint"></td></tr></table></div>`
+    :`<p class="muted">مفيش فواتير مصاريف على ${esc(x.name)} لسه. اللي تسجله هنا بيظهر في مصروفات الحسابات والإقرار الضريبي مربوطًا بالمكان، وفواتير العدادات المدفوعة مش بتتكرر هنا.</p>`}
+  </div>
+
+  <div class="card"><h2>🧑‍🌾 عمالة ${esc(x.name)}</h2>
+   <div class="form noprint">
+     <label class="muted">العامل<select id="pd_workerEmp">${empOpts}</select></label>
+     <input id="pd_workerRole" placeholder="شغله هناك (حارس، عامل مزرعة، مشرف...)">
+     <label class="muted">من تاريخ<input type="date" id="pd_workerStart" value="${todayIso}"></label>
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveWorker()">حفظ ربط العامل</button></div>
+   ${workers.length?`<div style="overflow-x:auto"><table><tr><th>العامل</th><th>شغله هناك</th><th>من تاريخ</th><th>الراتب + بدل السكن</th><th class="noprint"></th></tr>
+    ${workers.map(w=>{const e=db.employees.find(v=>v.id===w.empId)||{};return `<tr><td><b>${esc(empName(w.empId))}</b><div class="muted">${esc(e.job||"")}${e.phone?" • "+esc(e.phone):""}</div></td><td>${esc(w.role||"—")}</td><td>${esc(w.start||"—")}</td><td><b>${money(Number(e.salary||0)+Number(e.housing||0))}</b></td>
+    <td class="noprint"><button class="btn danger small" onclick="deletePropWorker('${w.id}')">فك الربط</button></td></tr>`}).join("")}
+    <tr><td colspan="3"><b>تكلفة عمالة ${esc(x.name)} الشهرية</b></td><td><b>${money(laborCost)}</b></td><td class="noprint"></td></tr></table></div>`
+    :`<p class="muted">مفيش عمال مربوطين بـ${esc(x.name)} لسه.</p>`}
+  </div>`;
+}
+function pdProperty(){return (db.properties||[]).find(x=>x.id===propDetailId)}
+function pdSaveLease(){
+  const x=pdProperty();if(!x)return;
+  const tenant=pdv("tenant").trim(),rent=Number(pdv("rent")||0),start=pdv("leaseStart"),end=pdv("leaseEnd");
+  if(!tenant||rent<=0||!start){alert("اكتب المستأجر وقيمة الإيجار وتاريخ بداية العقد");return}
+  if(end&&end<=start){alert("نهاية العقد لازم تكون بعد بدايته");return}
+  db.leases.push({id:uid(),propertyId:x.id,unit:pdv("unit").trim(),tenant,phone:pdv("phone").trim(),start,end,rent,freq:pdv("freq"),deposit:Number(pdv("deposit")||0),taxable:pdv("leaseTaxable")==="yes",notes:pdv("leaseNotes").trim()});
+  save();renderAll();
+}
+function pdSaveRentPayment(){
+  const l=(db.leases||[]).find(v=>v.id===pdv("payLease"));
+  const date=pdv("payDate");let amount=Number(pdv("payAmount")||0);
+  if(!l||!date){alert("اختار عقد الإيجار واكتب تاريخ الدفع");return}
+  if(amount<=0){const c=leaseCalc(l);const next=c.inst.find(i=>i.due===c.nextDue);amount=next?next.amount:0}
+  if(amount<=0){alert("اكتب المدفوع");return}
+  const rate=l.taxable?countryVatRate():0;
+  const before=rate?amount/(1+rate/100):amount;
+  const tx={id:uid(),type:"income",date,category:"إيجارات عقارات ومزارع",party:l.tenant,project:propName(l.propertyId),propertyId:l.propertyId,amount:before,taxable:!!rate,vatRate:rate,method:pdv("payMethod"),notes:"دفعة إيجار "+leaseName(l.id)+(pdv("payRef").trim()?" — مرجع "+pdv("payRef").trim():"")};
+  db.transactions.push(tx);
+  db.rentPayments.push({id:uid(),leaseId:l.id,date,amount,method:pdv("payMethod"),ref:pdv("payRef").trim(),notes:"",txId:tx.id});
+  save();renderAll();
+}
+function pdSaveMeter(type){
+  const x=pdProperty();if(!x)return;
+  const number=pdv(type+"Number").trim();
+  if(!number){alert("اكتب رقم العداد");return}
+  db.meters.push({id:uid(),propertyId:x.id,type,number,account:pdv(type+"Account").trim(),provider:pdv(type+"Provider").trim(),location:pdv(type+"Location").trim(),notes:""});
+  save();renderAll();
+}
+function pdSaveReading(type){
+  const m=(db.meters||[]).find(v=>v.id===pdv(type+"Meter"));
+  const date=pdv(type+"Date");
+  if(!m||!date){alert("اختار العداد واكتب تاريخ القراءة / الفاتورة");return}
+  const readingRaw=pdv(type+"Reading");
+  const reading=readingRaw===""?null:Number(readingRaw);
+  const prev=lastReading(m.id);
+  const consumption=(reading!=null&&prev&&prev.reading!=null&&reading>=Number(prev.reading))?Math.round((reading-Number(prev.reading))*100)/100:null;
+  const r={id:uid(),meterId:m.id,date,reading,consumption,amount:Number(pdv(type+"Amount")||0),due:pdv(type+"Due"),taxable:pdv(type+"Taxable")==="yes",paid:pdv(type+"Paid")==="yes",notes:"",txId:""};
+  if(r.paid&&r.amount>0){const tx=meterTxFor(r);tx.propertyId=m.propertyId;db.transactions.push(tx);r.txId=tx.id}
+  db.meterReadings.push(r);
+  save();renderAll();
+}
+function pdSavePurchase(){
+  const x=pdProperty();if(!x)return;
+  const date=pdv("purDate"),party=pdv("purParty").trim(),amount=Number(pdv("purAmount")||0);
+  if(!date||!party||amount<=0){alert("اكتب التاريخ والمورد والمبلغ قبل الضريبة");return}
+  let sup=db.suppliers.find(v=>v.name===party);
+  if(!sup){sup={id:uid(),name:party,contact:"",phone:"",email:"",taxNumber:"",cr:"",iban:"",opening:0,address:"",notes:""};db.suppliers.push(sup)}
+  const taxable=pdv("purTaxable")==="yes";
+  const seq=claimInvoiceNumber("purchase");
+  db.invoices.push({id:uid(),supplierId:sup.id,customerId:"",type:"purchase",date,due:pdv("purDue"),seq,number:String(seq),party,category:pdv("purCategory").trim(),project:x.name,propertyId:x.id,amount,taxable,vatRate:taxable?countryVatRate():0,paid:pdv("purPaid")==="paid"});
+  save();renderAll();
+}
+function pdSaveExpense(){
+  const x=pdProperty();if(!x)return;
+  const date=pdv("expDate"),category=pdv("expCategory").trim(),amount=Number(pdv("expAmount")||0);
+  if(!date||!category||amount<=0){alert("اكتب التاريخ وبند المصروف والمبلغ قبل الضريبة");return}
+  const taxable=pdv("expTaxable")==="yes";
+  db.transactions.push({id:uid(),type:"expense",date,category,party:pdv("expParty").trim(),project:x.name,propertyId:x.id,amount,taxable,vatRate:taxable?countryVatRate():0,method:pdv("expMethod"),notes:pdv("expNotes").trim()});
+  save();renderAll();
+}
+function pdSaveWorker(){
+  const x=pdProperty();if(!x)return;
+  const empId=pdv("workerEmp");
+  if(!empId){alert("ضيف عامل الأول من خانة العمال");return}
+  if((db.propertyWorkers||[]).some(w=>w.propertyId===x.id&&w.empId===empId)){alert("العامل ده مربوط بالمكان ده أصلًا");return}
+  db.propertyWorkers.push({id:uid(),propertyId:x.id,empId,role:pdv("workerRole").trim(),start:pdv("workerStart"),notes:""});
+  save();renderAll();
+}
+function printPropertyDetail(){
+  renderPropertyDetail();
+  const x=pdProperty(),el=document.getElementById("propDetailPage");
+  printDocument("صفحة "+(x?x.name:"العقار")+" الخاصة — عقد وإيجار ومدفوع ومتأخر وعدادات وفواتير",el?el.innerHTML:"");
+}
+
+/* ===== 12.13: صفحة الإبل — من مراح (متابعة الحلال) =====
+   إبل وأغنام وماعز: ملف كل رأس (سلالة، جنس، ميلاد، شريحة، وسم، حالة،
+   مزرعة/مكان)، وأحداث (تطعيم، علاج، تلقيح، ولادة، علف، بيع، شراء...)
+   مع توقع الولادة من التلقيح (إبل 390 يوم، أغنام وماعز 150)،
+   ومصروفات وإيرادات الحلال تترحّل للحسابات والإقرار الضريبي. */
+const CAMEL_SPECIES={
+ "إبل":{icon:"🐪",gest:390,breeds:["وضحى","شقح","مجاهيم","حمر","صفر","زرق","مغاتير","دهم","شعل","ملح","عفر","عمانية","مهرية","حرة","سودانية","صومالية","مغربية","بلدية","أخرى"]},
+ "أغنام":{icon:"🐑",gest:150,breeds:["نجدي","نعيمي","حري","سواكني","عواسي","بربري","رفيدي","حبصي","عماني","رحماني","أوسيمي","برقي","بلدي","دوربر","سافولك","أخرى"]},
+ "ماعز":{icon:"🐐",gest:150,breeds:["عارضي","شامي","حجازي","بيشي","تهامي","عماني","ظفاري","بور","زريبي","بلدي","برقي","سانين","ألبين","أخرى"]}
+};
+const camelSpeciesOf=c=>c&&CAMEL_SPECIES[c.species]?c.species:"إبل";
+const camelName=id=>{const c=(db.camels||[]).find(v=>v.id===id);return c?(c.name||("رأس "+String(c.chip||c.tag||"").slice(-4)||"")):"—"};
+let camelEditId="",camelFilter={q:"",species:"",status:""};
+function camelAge(birth){
+  if(!birth)return "—";
+  const d=new Date(birth+"T00:00:00");if(isNaN(d))return "—";
+  let months=(today().getFullYear()-d.getFullYear())*12+(today().getMonth()-d.getMonth());
+  if(today().getDate()<d.getDate())months--;
+  if(months<0)return "—";
+  const y=Math.floor(months/12),m=months%12;
+  return y?y+" سنة"+(m?" و"+m+" شهر":""):m+" شهر";
+}
+function camelExpectedBirth(c){
+  const evs=(db.camelEvents||[]).filter(e=>e.camelId===c.id&&e.type==="تلقيح").sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!evs.length||c.gender!=="أنثى"||c.status!=="حي")return "";
+  const d=new Date(evs[0].date+"T00:00:00");if(isNaN(d))return "";
+  d.setDate(d.getDate()+CAMEL_SPECIES[camelSpeciesOf(c)].gest);
+  const exp=iso(d);
+  const born=(db.camelEvents||[]).some(e=>e.camelId===c.id&&e.type==="ولادة"&&e.date>=evs[0].date);
+  return born?"":exp;
+}
+function renderCamels(){
+  const el=document.getElementById("camelsPage");if(!el)return;
+  db.camels=db.camels||[];db.camelEvents=db.camelEvents||[];db.camelMoney=db.camelMoney||[];
+  const alive=db.camels.filter(c=>c.status==="حي");
+  const bySpecies=sp=>alive.filter(c=>camelSpeciesOf(c)===sp).length;
+  const birthsSoon=alive.map(c=>camelExpectedBirth(c)).filter(d=>d&&daysLeft(d)>=0&&daysLeft(d)<=60).length;
+  const moneyIn=db.camelMoney.filter(m=>m.type==="income").reduce((s,m)=>s+Number(m.amount||0),0);
+  const moneyOut=db.camelMoney.filter(m=>m.type==="expense").reduce((s,m)=>s+Number(m.amount||0),0);
+  const list=db.camels.filter(c=>
+    (!camelFilter.species||camelSpeciesOf(c)===camelFilter.species)&&
+    (!camelFilter.status||c.status===camelFilter.status)&&
+    (!camelFilter.q||[c.name,c.chip,c.tag,c.breed,c.place].join(" ").includes(camelFilter.q)));
+  const farmOpts=(db.properties||[]).filter(x=>propCategory(x)==="farms").map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("");
+  const editing=db.camels.find(c=>c.id===camelEditId)||{};
+  const sp0=editing.species||"إبل";
+  const events=[...db.camelEvents].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
+  const moneyRows=[...db.camelMoney].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
+  el.innerHTML=`
+  <div class="grid">
+    <div class="card"><div class="stat">${alive.length}</div><div class="label">🐪 رأس حي (الكل ${db.camels.length})</div></div>
+    <div class="card"><div class="stat">🐪 ${bySpecies("إبل")}</div><div class="label">إبل حية</div></div>
+    <div class="card"><div class="stat">🐑 ${bySpecies("أغنام")}</div><div class="label">أغنام حية</div></div>
+    <div class="card"><div class="stat">🐐 ${bySpecies("ماعز")}</div><div class="label">ماعز حية</div></div>
+    <div class="card"><div class="stat orange">${birthsSoon}</div><div class="label">ولادة متوقعة خلال 60 يوم</div></div>
+    <div class="card"><div class="stat green">${money(moneyIn)}</div><div class="label">إيرادات الحلال</div></div>
+    <div class="card"><div class="stat red">${money(moneyOut)}</div><div class="label">مصروفات الحلال (علف وعلاج...)</div></div>
+    <div class="card"><div class="stat ${moneyIn-moneyOut>=0?"green":"red"}">${money(moneyIn-moneyOut)}</div><div class="label">صافي الحلال</div></div>
+  </div>
+  <div class="row noprint" style="margin:0 0 14px">
+    <button class="btn" onclick="printCamels()">🖨️ طباعة / PDF — كشف الإبل والحلال</button>
+    <button class="btn alt" onclick="exportCamelsCSV()">تصدير Excel/CSV</button>
+  </div>
+  <div class="card noprint"><h2>${camelEditId?"✏️ تعديل رأس":"➕ إضافة رأس (إبل / أغنام / ماعز)"}</h2>
+   <div class="form">
+     <input id="cm_name" placeholder="الاسم / الكنية" value="${esc(editing.name||"")}">
+     <label class="muted">النوع<select id="cm_species" onchange="camelBreedOptions()">${Object.keys(CAMEL_SPECIES).map(s=>`<option ${s===sp0?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">السلالة / اللون<select id="cm_breed">${CAMEL_SPECIES[sp0].breeds.map(b=>`<option ${b===editing.breed?"selected":""}>${b}</option>`).join("")}</select></label>
+     <label class="muted">الجنس<select id="cm_gender"><option ${editing.gender!=="ذكر"?"selected":""}>أنثى</option><option ${editing.gender==="ذكر"?"selected":""}>ذكر</option></select></label>
+     <label class="muted">تاريخ الميلاد<input type="date" id="cm_birth" value="${esc(editing.birth||"")}"></label>
+     <input id="cm_chip" placeholder="رقم الشريحة (الباركود)" inputmode="numeric" value="${esc(editing.chip||"")}">
+     <input id="cm_tag" placeholder="رقم الوسم / العلامة" value="${esc(editing.tag||"")}">
+     <label class="muted">الحالة<select id="cm_status">${["حي","مباع","نافق","أخرى"].map(s=>`<option ${(editing.status||"حي")===s?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">المزرعة / المكان<input id="cm_place" list="cm_farms" placeholder="اسم المزرعة أو المكان" value="${esc(editing.place||"")}"><datalist id="cm_farms">${farmOpts}</datalist></label>
+     <input id="cm_mother" placeholder="الأم" value="${esc(editing.mother||"")}">
+     <input id="cm_father" placeholder="الأب / الفحل" value="${esc(editing.father||"")}">
+     <input id="cm_notes" placeholder="ملاحظات" value="${esc(editing.notes||"")}">
+   </div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="saveCamel()">${camelEditId?"حفظ التعديل":"حفظ الرأس"}</button>
+   ${camelEditId?'<button class="btn alt" onclick="camelEditId=\'\';renderCamels()">إلغاء التعديل</button>':""}</div>
+   <p class="muted">صفحة الإبل دي من تطبيق مراح — متابعة الحلال، وبقت جوه فارسلي عشان كل شغلك في مكان واحد: الإبل والأغنام والماعز، وبيعها وعلفها وعلاجها بيترحّل لحسابات فارسلي.</p>
+  </div>
+  <div class="card"><div class="row"><h2 style="flex:1">🐪 القطيع</h2></div>
+   <div class="form noprint">
+     <input id="cm_q" placeholder="ابحث بالاسم أو الشريحة أو الوسم أو السلالة" value="${esc(camelFilter.q)}" oninput="camelFilter.q=this.value.trim();renderCamels();const q=document.getElementById('cm_q');q.focus();q.setSelectionRange(q.value.length,q.value.length)">
+     <label class="muted">النوع<select onchange="camelFilter.species=this.value;renderCamels()"><option value="">الكل</option>${Object.keys(CAMEL_SPECIES).map(s=>`<option ${camelFilter.species===s?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">الحالة<select onchange="camelFilter.status=this.value;renderCamels()"><option value="">الكل</option>${["حي","مباع","نافق","أخرى"].map(s=>`<option ${camelFilter.status===s?"selected":""}>${s}</option>`).join("")}</select></label>
+   </div>
+   ${list.length?`<div style="overflow-x:auto"><table><tr><th>الرأس</th><th>النوع / السلالة</th><th>الجنس / العمر</th><th>الشريحة / الوسم</th><th>المكان</th><th>الحالة</th><th>ولادة متوقعة</th><th class="noprint"></th></tr>
+    ${list.map(c=>{const exp=camelExpectedBirth(c);return `<tr><td><b>${CAMEL_SPECIES[camelSpeciesOf(c)].icon} ${esc(c.name||"بدون اسم")}</b><div class="muted">${esc(c.notes||"")}</div></td>
+    <td>${esc(camelSpeciesOf(c))}<div class="muted">${esc(c.breed||"")}</div></td>
+    <td>${esc(c.gender||"")}<div class="muted">${camelAge(c.birth)}${c.birth?" • ميلاد "+esc(c.birth):""}</div></td>
+    <td>${esc(c.chip||"—")}<div class="muted">${esc(c.tag||"")}</div></td>
+    <td>${esc(c.place||"—")}</td>
+    <td>${c.status==="حي"?'<span class="badge b-green">حي</span>':c.status==="مباع"?'<span class="badge b-orange">مباع</span>':`<span class="badge">${esc(c.status||"")}</span>`}</td>
+    <td>${exp?esc(exp)+"<div>"+badgeFor(exp)+"</div>":"—"}</td>
+    <td class="noprint"><button class="btn alt small" onclick="editCamel('${c.id}')">تعديل</button> <button class="btn danger small" onclick="deleteCamel('${c.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
+    :`<p class="muted">مفيش رؤوس مطابقة. ضيف أول رأس من النموذج اللي فوق.</p>`}
+  </div>
+  <div class="card"><h2>🗓️ أحداث الحلال (تطعيم / علاج / تلقيح / ولادة / علف...)</h2>
+   <div class="form noprint">
+     <label class="muted">الرأس<select id="ce_camel">${db.camels.map(c=>`<option value="${c.id}">${CAMEL_SPECIES[camelSpeciesOf(c)].icon} ${esc(c.name||c.chip||c.tag||"رأس")} — ${esc(camelSpeciesOf(c))}</option>`).join("")||'<option value="">— ضيف رأس الأول —</option>'}</select></label>
+     <label class="muted">الحدث<select id="ce_type">${["تطعيم","علاج","تلقيح","ولادة","علف","وزن","جز / قص","بيع","شراء","نفوق","أخرى"].map(t=>`<option>${t}</option>`).join("")}</select></label>
+     <label class="muted">التاريخ<input type="date" id="ce_date" value="${iso(today())}"></label>
+     <input id="ce_notes" placeholder="تفاصيل الحدث">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="saveCamelEvent()">حفظ الحدث</button></div>
+   <p class="muted">حدث التلقيح بيحسب الولادة المتوقعة لوحده: الإبل بعد 390 يوم، والأغنام والماعز بعد 150 يوم.</p>
+   ${events.length?`<div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>الرأس</th><th>الحدث</th><th>التفاصيل</th><th class="noprint"></th></tr>
+    ${events.map(e=>`<tr><td>${esc(e.date)}</td><td><b>${esc(camelName(e.camelId))}</b></td><td>${esc(e.type)}</td><td>${esc(e.notes||"")}</td>
+    <td class="noprint"><button class="btn danger small" onclick="deleteCamelEvent('${e.id}')">حذف</button></td></tr>`).join("")}</table></div>`
+    :`<p class="muted">مفيش أحداث مسجلة لسه.</p>`}
+  </div>
+  <div class="card"><h2>💵 مصروفات وإيرادات الحلال</h2>
+   <div class="form noprint">
+     <label class="muted">النوع<select id="cmo_type"><option value="expense">مصروف (علف / علاج / نقل...)</option><option value="income">إيراد (بيع / حليب...)</option></select></label>
+     <label class="muted">التاريخ<input type="date" id="cmo_date" value="${iso(today())}"></label>
+     <input id="cmo_category" placeholder="البند (علف، علاج، بيع رأس...) *">
+     <input id="cmo_amount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
+     <label class="muted">خاضع للضريبة؟<select id="cmo_taxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
+     <label class="muted">الرأس (اختياري)<select id="cmo_camel"><option value="">— القطيع كله —</option>${db.camels.map(c=>`<option value="${c.id}">${esc(c.name||c.chip||"رأس")} — ${esc(camelSpeciesOf(c))}</option>`).join("")}</select></label>
+     <input id="cmo_notes" placeholder="ملاحظات">
+   </div>
+   <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="saveCamelMoney()">حفظ وترحيل للحسابات</button></div>
+   <p class="muted">المصروف والإيراد بيترحّلوا تلقائيًا لحسابات فارسلي والإقرار الضريبي تحت مشروع «الإبل والحلال»، وحذفهم بيشيل الترحيل.</p>
+   ${moneyRows.length?`<div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>النوع / البند</th><th>الرأس</th><th>المبلغ</th><th class="noprint"></th></tr>
+    ${moneyRows.map(m=>`<tr><td>${esc(m.date)}</td><td><b>${m.type==="income"?"إيراد":"مصروف"} — ${esc(m.category||"")}</b><div class="muted">${esc(m.notes||"")}</div></td><td>${m.camelId?esc(camelName(m.camelId)):"القطيع كله"}</td><td><b class="${m.type==="income"?"green":"red"}">${money(m.amount)}</b></td>
+    <td class="noprint"><button class="btn danger small" onclick="deleteCamelMoney('${m.id}')">حذف</button></td></tr>`).join("")}</table></div>`
+    :`<p class="muted">مفيش مصروفات أو إيرادات حلال مسجلة لسه.</p>`}
+  </div>`;
+}
+const cmv=id=>document.getElementById(id)?.value??"";
+function camelBreedOptions(){
+  const sp=cmv("cm_species")||"إبل",el=document.getElementById("cm_breed");
+  if(el)el.innerHTML=CAMEL_SPECIES[sp].breeds.map(b=>`<option>${b}</option>`).join("");
+}
+function saveCamel(){
+  db.camels=db.camels||[];
+  const chip=cmv("cm_chip").trim();
+  if(chip&&db.camels.some(c=>c.id!==camelEditId&&String(c.chip||"").trim()===chip)){alert("رقم الشريحة ده مسجل لرأس تانية");return}
+  const data={name:cmv("cm_name").trim(),species:cmv("cm_species"),breed:cmv("cm_breed"),gender:cmv("cm_gender"),birth:cmv("cm_birth"),chip,tag:cmv("cm_tag").trim(),status:cmv("cm_status"),place:cmv("cm_place").trim(),mother:cmv("cm_mother").trim(),father:cmv("cm_father").trim(),notes:cmv("cm_notes").trim()};
+  if(camelEditId){const c=db.camels.find(v=>v.id===camelEditId);if(c)Object.assign(c,data);camelEditId=""}
+  else db.camels.push({id:uid(),...data});
+  save();renderAll();
+}
+function editCamel(id){camelEditId=id;renderCamels();scrollToData("camelsPage")}
+function deleteCamel(id){
+  if(!confirm("حذف الرأس وأحداثها؟"))return;
+  db.camelEvents=(db.camelEvents||[]).filter(e=>e.camelId!==id);
+  db.camels=(db.camels||[]).filter(c=>c.id!==id);
+  if(camelEditId===id)camelEditId="";
+  save();renderAll();
+}
+function saveCamelEvent(){
+  const camelId=cmv("ce_camel"),date=cmv("ce_date");
+  if(!camelId||!date){alert("اختار الرأس واكتب تاريخ الحدث");return}
+  db.camelEvents=db.camelEvents||[];
+  db.camelEvents.push({id:uid(),camelId,type:cmv("ce_type"),date,notes:cmv("ce_notes").trim()});
+  save();renderAll();
+}
+function deleteCamelEvent(id){if(!confirm("حذف الحدث؟"))return;db.camelEvents=(db.camelEvents||[]).filter(e=>e.id!==id);save();renderAll()}
+function saveCamelMoney(){
+  const type=cmv("cmo_type"),date=cmv("cmo_date"),category=cmv("cmo_category").trim(),amount=Number(cmv("cmo_amount")||0);
+  if(!date||!category||amount<=0){alert("اكتب التاريخ والبند والمبلغ قبل الضريبة");return}
+  const taxable=cmv("cmo_taxable")==="yes";
+  const tx={id:uid(),type,date,category:(type==="income"?"إيرادات حلال — ":"مصروفات حلال — ")+category,party:"",project:"الإبل والحلال",amount,taxable,vatRate:taxable?countryVatRate():0,method:"تحويل بنكي",notes:cmv("cmo_notes").trim()};
+  db.transactions.push(tx);
+  db.camelMoney=db.camelMoney||[];
+  db.camelMoney.push({id:uid(),type,date,category,amount,taxable,camelId:cmv("cmo_camel"),notes:cmv("cmo_notes").trim(),txId:tx.id});
+  save();renderAll();
+}
+function deleteCamelMoney(id){
+  if(!confirm("حذف السجل وترحيله من الحسابات؟"))return;
+  const m=(db.camelMoney||[]).find(v=>v.id===id);
+  if(m&&m.txId)db.transactions=db.transactions.filter(t=>t.id!==m.txId);
+  db.camelMoney=(db.camelMoney||[]).filter(v=>v.id!==id);
+  save();renderAll();
+}
+function exportCamelsCSV(){
+  downloadCSV("الإبل-والحلال.csv",[["الاسم","النوع","السلالة","الجنس","الميلاد","العمر","الشريحة","الوسم","الحالة","المكان","الأم","الأب","ولادة متوقعة","ملاحظات"],
+   ...(db.camels||[]).map(c=>[c.name,camelSpeciesOf(c),c.breed,c.gender,c.birth,camelAge(c.birth),c.chip,c.tag,c.status,c.place,c.mother,c.father,camelExpectedBirth(c),c.notes])]);
+}
+function printCamels(){
+  renderCamels();
+  const el=document.getElementById("camelsPage");
+  printDocument("كشف الإبل والحلال — قطيع وأحداث ومصروفات وإيرادات",el?el.innerHTML:"");
+}
+
+
 function renderAll(){
   fillEmpSelects();fillProjectList();renderHome();renderEmployees();renderDocs();renderPayroll();renderLeaves();renderAttendance();renderCustody();renderIncome();renderExpenses();renderInvoices();renderSuppliers();renderCustomers();renderInventory();renderJournal();renderStatement();renderReports();renderVatReturn();
-  renderProperties();renderLeases();renderMeters();renderPropLabor();renderCategoryPages();renderPropertyReport();renderProfile();renderLetterRequests();renderUsers();renderTrials();applyPermissions();renderAutoBackupInfo();
+  renderProperties();renderLeases();renderMeters();renderPropLabor();renderCategoryPages();renderPropertyReport();renderPropertyDetail();renderCamels();renderProfile();renderLetterRequests();renderUsers();renderTrials();applyPermissions();renderAutoBackupInfo();
   try{reapplyAutoDraftAfterRender()}catch(e){}
 }
 pMonth.value=iso(today()).slice(0,7);
@@ -7621,7 +8106,7 @@ if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(l
 const APP_SHEETS={
  labor:{title:"👥 إدارة الموظفين",items:[["employees","👥","العمال"],["docs","📄","الوثائق والتنبيهات"],["payroll","💰","الرواتب"],["leaves","🌴","الإجازات وطلبات الخطابات"],["attendance","🕘","الحضور والإضافي"],["custody","🧰","العهد والأصول"]]},
  accounts:{title:"🧮 الحسابات",items:[["sales","🧾","فواتير الإيرادات"],["purchases","🛒","فواتير المشتريات"],["expenses","💸","المصروفات"],["suppliers","🏭","الموردين والسندات"],["customers","🤝","العملاء"],["inventory","📦","المخزون"],["journal","📒","القيود اليومية"],["statement","🧾","كشف حساب"],["reports","📊","التقارير"],["vat","🧾","الإقرار الضريبي"]]},
- properties:{title:"🏡 المزارع والعقارات",items:[["propCommercial","🏢","العقارات التجارية"],["propResidential","🏠","العقارات السكنية"],["propFarms","🌾","المزارع"],["properties","🏡","كل العقارات والمزارع"],["leases","📜","الإيجارات والدفعات"],["meters","⚡","عدادات الكهربا والمية"],["propLabor","🧑‍🌾","عمالة العقارات والمزارع"],["propReport","📊","تقرير عمارة / عقار"]]},
+ properties:{title:"🏡 المزارع والعقارات",items:[["propCommercial","🏢","العقارات التجارية"],["propResidential","🏠","العقارات السكنية"],["propFarms","🌾","المزارع"],["properties","🏡","كل العقارات والمزارع"],["leases","📜","الإيجارات والدفعات"],["meters","⚡","عدادات الكهربا والمية"],["propLabor","🧑‍🌾","عمالة العقارات والمزارع"],["propReport","📊","تقرير عمارة / عقار"],["camels","🐪","الإبل والحلال"]]},
  more:{title:"☰ المزيد",items:[["settings","🏢","بيانات المنشأة"],["users","🔐","المستخدمين والصلاحيات"],["trials","🎁","عملاء التجربة"]]}
 };
 function appCloseSheet(){document.getElementById("appSheet")?.classList.remove("open");document.getElementById("appScrim")?.classList.remove("open")}
@@ -7639,7 +8124,7 @@ function appSyncNav(){
   const nav=document.getElementById("appBottomNav");if(!nav)return;
   const logged=typeof currentUser!=="undefined"&&!!currentUser;
   nav.classList.toggle("hiddenbar",!logged);
-  const groups={home:["home"],labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"],properties:["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor"],more:["settings","users","trials"]};
+  const groups={home:["home"],labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"],properties:["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","propDetail","camels"],more:["settings","users","trials"]};
   nav.querySelectorAll("[data-appnav]").forEach(b=>{
     const k=b.dataset.appnav;
     b.style.display=(logged&&groups[k].some(t=>typeof canSee==="function"&&canSee(t)))?"":"none";
