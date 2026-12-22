@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة: عمال ووثائق ورواتب وإجازات، وإيرادات ومشتريات ومصروفات وفواتير وضريبة وتقارير، بالعربي والإنجليزي لدول الخليج ومصر. تجربة مجانية 14 يوم.">
 <meta name="theme-color" content="#3b0764">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="فارسلي">
 <meta property="og:title" content="فارسلي — موارد بشرية وحسابات">
@@ -2579,7 +2582,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.10 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.11 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2863,7 +2866,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.10</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.11</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -5834,7 +5837,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.10":"Version 12.10",
+"الدولة":"Country","الإصدار 12.11":"Version 12.11",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -7511,18 +7514,27 @@ try{
 if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(le&&!le.textContent)le.textContent=tLogin("ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس")}
 </script>
 <script>
+/* 12.11: فحص تحديث كل مرة تفتح الصفحة — من غير حارس جلسة يوقف الفحص بعد أول مرة */
 (function fareslyFreshCheck(){
   try{
     if(!/^https?:$/.test(location.protocol))return;
     const cur=(document.body.innerText.match(/الإصدار\s*([0-9]+\.[0-9]+)/)||[])[1];
-    if(!cur||sessionStorage.getItem('fareslyFreshChecked')===cur)return;
-    sessionStorage.setItem('fareslyFreshChecked',cur);
-    fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+    if(!cur)return;
+    fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'}}).then(r=>r.text()).then(t=>{
       const next=(t.match(/الإصدار\s*([0-9]+\.[0-9]+)/)||[])[1];
-      const num=v=>v.split('.').reduce((a,x)=>a*100+Number(x),0);
-      if(next&&num(next)>num(cur)&&sessionStorage.getItem('fareslyFreshReload')!==next){
-        sessionStorage.setItem('fareslyFreshReload',next);
-        location.replace(location.pathname+'?v='+next);
+      const num=v=>v.split('.').reduce((a,x)=>a*1000+Number(x),0);
+      if(next&&num(next)>num(cur)){
+        let tries=0;try{tries=Number(sessionStorage.getItem('fareslyFreshTries_'+next)||0)}catch(e){}
+        if(tries<3){
+          try{sessionStorage.setItem('fareslyFreshTries_'+next,String(tries+1))}catch(e){}
+          location.replace(location.pathname+'?v='+next+'&t='+Date.now());
+        }else{
+          const b=document.createElement('button');
+          b.textContent='🔄 في نسخة جديدة '+next+' — اضغط هنا للتحديث';
+          b.style.cssText='position:fixed;inset-inline:12px;bottom:86px;z-index:9999;padding:14px;border:0;border-radius:12px;background:#0b5c4a;color:#fff;font-size:16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+          b.onclick=()=>location.replace(location.pathname+'?v='+next+'&t='+Date.now());
+          document.body.appendChild(b);
+        }
       }
     }).catch(()=>{});
   }catch(e){}
