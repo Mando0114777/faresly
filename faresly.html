@@ -1260,6 +1260,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .section-entry b{font-size:21px!important}
 }
 
+/* 11.8: طباعة كل خدمة عامل + سجل حضور وانصراف وخصم غياب */
+.daily-att-table select,.daily-att-table input{min-width:104px;padding:9px 10px}
+.daily-att-table input[type=time]{min-width:112px}.daily-att-table input[type=number]{min-width:82px}
+.att-deduct{color:#b91c1c;font-weight:900}.att-present{color:#15803d;font-weight:900}
+.print-sign3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:34px;text-align:center}
+.print-sign3 div{border-top:1px solid #9a7b2d;padding-top:8px;color:#43305f;font-weight:800}
+@media(max-width:640px){.print-sign3{grid-template-columns:1fr;gap:28px}}
 /* 11.5: ملف بيانات عامل كامل للطباعة وPDF بتصميم فارسلي */
 .emp-print{--ep:#3b0764;--ep2:#6d28d9;--eg:#d9a441;color:#24163f}
 .emp-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1496,7 +1503,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
     <div class="card">
       <div id="empFilterBar"></div>
-      <div class="row noprint"><input id="eSearch" placeholder="ابحث بالاسم أو المسمى أو رقم الإقامة أو الجواز أو وثيقة التأمين..." oninput="renderEmployees()" style="flex:1"></div>
+      <div class="row noprint"><button class="btn alt small" onclick="printEmployeesList()">🖨️ طباعة / PDF — كشف العمال</button><input id="eSearch" placeholder="ابحث بالاسم أو المسمى أو رقم الإقامة أو الجواز أو وثيقة التأمين..." oninput="renderEmployees()" style="flex:1"></div>
       <div id="empList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -1513,7 +1520,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveDoc()">حفظ الوثيقة</button><button class="btn alt" onclick="whatsappDocAlerts()">💬 تنبيهات الانتهاء واتساب</button></div>
       <p class="muted">وثائق المنشأة نفسها (سجل تجاري، رخصة بلدية) اختر لها «المنشأة» من قائمة العمال.</p>
     </div>
-    <div class="card"><h2 id="docListTitle">📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><div id="docFilterBar"></div><div id="docList" style="overflow-x:auto;margin-top:10px"></div></div>
+    <div class="card"><div class="row"><h2 id="docListTitle" style="flex:1">📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><button class="btn alt small noprint" onclick="printDocs()">🖨️ طباعة / PDF — كشف الوثائق</button></div><div id="docFilterBar"></div><div id="docList" style="overflow-x:auto;margin-top:10px"></div></div>
   </section>
 
   <!-- الرواتب -->
@@ -1526,13 +1533,13 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <input id="pDeduct" type="number" min="0" placeholder="خصومات (ريال)">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="savePayroll()">حفظ في المسير</button></div>
-      <p class="muted">الأساسي بييجي من ملف العامل تلقائيًا. الصافي = الأساسي + البدلات − الخصومات.</p>
+      <p class="muted">الأساسي بييجي من ملف العامل تلقائيًا. الصافي = الأساسي + البدلات + الإضافي − الخصومات − خصم أيام الغياب. خصم يوم الغياب = الراتب الأساسي ÷ 30، وبيتحسب من سجل الحضور والانصراف ويترحّل هنا تلقائيًا.</p>
     </div>
     <div class="card">
       <div class="row"><h2 style="flex:1">مسير الرواتب</h2>
         <button class="btn alt small noprint" onclick="exportPayrollCSV()">تصدير Excel/CSV</button>
         <button class="btn alt small noprint" onclick="exportWPSCSV()">ملف رواتب جاهز للبنك/WPS</button>
-        <button class="btn alt small noprint" onclick="window.print()">طباعة</button></div>
+        <button class="btn alt small noprint" onclick="printPayroll()">🖨️ طباعة / PDF — مسير الرواتب</button></div>
       <div id="payList" style="overflow-x:auto"></div>
     </div>
   </section>
@@ -1566,14 +1573,14 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div id="pendingLetterList"></div>
       <div id="letterHistoryList" style="margin-top:14px"></div>
     </div>
-    <div class="card"><h2>سجل الإجازات</h2><div id="leaveList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">سجل الإجازات</h2><button class="btn alt small noprint" onclick="printLeaves()">🖨️ طباعة / PDF — سجل الإجازات</button></div><div id="leaveList" style="overflow-x:auto"></div></div>
   </section>
 
 
   <!-- الحضور -->
   <section id="tab-attendance" class="hidden">
     <div class="grid" id="attStats"></div>
-    <div class="card noprint"><h2>🕘 تسجيل حضور / إضافي</h2>
+    <div class="card noprint"><h2>🕘 تسجيل حضور وانصراف / إضافي</h2>
       <div class="form">
         <select id="aEmp"></select>
         <label class="muted">التاريخ<input type="date" id="aDate"></label>
@@ -1584,12 +1591,22 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <input id="aLocation" placeholder="موقع الحضور (اختياري)" readonly>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveAttendance()">حفظ الحضور</button>
-      <button class="btn alt" onclick="postOvertimeToPayroll()">ترحيل إضافي الشهر إلى المسير</button>
+      <button class="btn alt" onclick="postAttendanceToPayroll()">ترحيل الإضافي وخصم الغياب إلى المسير</button>
       <button class="btn alt" onclick="captureAttendanceLocation()">📍 التقاط موقع الحضور</button></div>
-      <p class="muted">قيمة الإضافي تقديرية: أجر الساعة (الأساسي ÷ 30 ÷ 8) × 1.5 × الساعات، وتتراجع حسب نظام الدولة والعقد.</p>
+      <p class="muted">الغياب بيخصم من الراتب تلقائيًا: خصم اليوم = الراتب الأساسي ÷ 30. وقيمة الإضافي تقديرية: أجر الساعة (الأساسي ÷ 30 ÷ 8) × 1.5 × الساعات، وتتراجع حسب نظام الدولة والعقد.</p>
     </div>
-    <div class="card"><div class="row"><h2 style="flex:1">سجل الحضور</h2>
+    <div class="card"><div class="row"><h2 style="flex:1">📋 سجل الحضور والانصراف اليومي</h2>
+      <button class="btn alt small noprint" onclick="prepareDailyAttendance()">تحضير كل العمال لليوم</button>
+      <button class="btn small noprint" onclick="saveDailyAttendance()">حفظ سجل اليوم</button>
+      <button class="btn alt small noprint" onclick="printAttendanceDay()">🖨️ طباعة / PDF — سجل اليوم</button></div>
+      <p class="muted">اختار التاريخ من نموذج التسجيل فوق، وعلّم كل عامل حاضر أو غائب أو متأخر أو إجازة، واكتب وقت الدخول والانصراف. الغائب بيتحسب خصمه من راتبه وبيظهر في مسير الشهر.</p>
+      <div id="dailyAttList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">ملخص الحضور والغياب بالشهر</h2>
+      <button class="btn alt small noprint" onclick="printAttendanceMonth()">🖨️ طباعة / PDF — سجل الشهر</button></div>
+      <div id="attSummaryList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">سجل الحضور والانصراف</h2>
       <label class="muted noprint">الشهر<input type="month" id="aMonth" onchange="renderAttendance()"></label>
+      <button class="btn alt small noprint" onclick="printAttendanceMonth()">🖨️ طباعة / PDF</button>
       <button class="btn alt small noprint" onclick="exportAttendanceCSV()">تصدير Excel/CSV</button></div>
       <div id="attList" style="overflow-x:auto"></div></div>
   </section>
@@ -1608,7 +1625,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveCustody()">حفظ العهدة</button></div>
     </div>
-    <div class="card"><h2>العهد والأصول</h2><div id="custList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">العهد والأصول</h2><button class="btn alt small noprint" onclick="printCustody()">🖨️ طباعة / PDF — كشف العهد</button></div><div id="custList" style="overflow-x:auto"></div></div>
   </section>
 
 
@@ -2222,7 +2239,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.7 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.8 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2409,9 +2426,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <div class="svc-grid full">
         <div class="svc"><b>👥 العمال</b><span>ملف كامل لكل عامل في المنشأة.</span><ul><li>الاسم والمسمى والقسم ورقم الجوال والجنسية</li><li>الإقامة والجواز والتأمين الطبي بأرقامهم وتواريخ الإصدار والانتهاء</li><li>العقد برقمه ونوعه وبدايته ونهايته، والراتب وبدل السكن والآيبان</li><li>استيراد العمال دفعة واحدة من إكسل أو CSV بقالب جاهز</li></ul></div>
         <div class="svc"><b>📄 الوثائق والتنبيهات</b><span>ما تفوتكش وثيقة منتهية تاني.</span><ul><li>تنبيه قبل انتهاء الإقامة والجواز والتأمين والعقد بمدة تختارها</li><li>وثائق المنشأة نفسها: السجل والرخص والملفات الرسمية</li><li>قائمة بالمنتهي والقريب من الانتهاء مرتبة بالأولوية</li><li>تنبيهات واتساب جاهزة للإرسال من صفحة الوثائق</li></ul></div>
-        <div class="svc"><b>💰 الرواتب</b><span>مسير رواتب شهري محسوب وجاهز للطباعة.</span><ul><li>الأساسي والبدلات والخصومات وصافي الراتب لكل عامل</li><li>قسيمة راتب لكل موظف وطباعة المسير كامل</li><li>ترحيل الإضافي من الحضور إلى المسير تلقائيًا</li><li>ملف رواتب تجهيزي للبنك</li></ul></div>
+        <div class="svc"><b>💰 الرواتب</b><span>مسير رواتب شهري محسوب وجاهز للطباعة.</span><ul><li>الأساسي والبدلات والخصومات وصافي الراتب لكل عامل</li><li>قسيمة راتب لكل موظف وطباعة المسير كامل، وكل خدمة عامل لها طباعة/PDF</li><li>ترحيل الإضافي من الحضور إلى المسير تلقائيًا</li><li>ملف رواتب تجهيزي للبنك</li></ul></div>
         <div class="svc"><b>🌴 الإجازات وطلبات الخطابات</b><span>إجازات وخطابات معتمدة وموثقة من الإدارة.</span><ul><li>تسجيل إجازة العامل واعتمادها أو رفضها وسجل كامل</li><li>رصيد إجازة كل عامل ومتابعة اللي في إجازة دلوقتي</li><li>خطاب تعريف بالراتب وشهادة خبرة بترويسة المنشأة</li><li>طباعة الخطاب والشهادة بتوقيع وختم</li></ul></div>
-        <div class="svc"><b>🕘 الحضور والإضافي</b><span>حضور يومي وإضافي يتحسب لوحده.</span><ul><li>تسجيل حضور وانصراف وغياب لكل عامل</li><li>ساعات إضافي تتحسب وتترحّل للرواتب</li><li>تسجيل موقع الحضور من الجوال مع رابط خريطة</li><li>تقارير حضور شهرية</li></ul></div>
+        <div class="svc"><b>🕘 الحضور والإضافي</b><span>حضور يومي وإضافي يتحسب لوحده.</span><ul><li>سجل حضور وانصراف يومي لكل العمال: حاضر وغائب ومتأخر وإجازة</li><li>الغياب بيخصم من الراتب تلقائيًا (الأساسي ÷ 30 لليوم)</li><li>ساعات إضافي تتحسب وتترحّل للرواتب</li><li>تسجيل موقع الحضور من الجوال مع رابط خريطة</li><li>تقارير حضور شهرية</li></ul></div>
         <div class="svc"><b>🧰 العهد والأصول</b><span>كل عهدة معروف مع مين وترجع إمتى.</span><ul><li>تسجيل العهدة والرقم التسلسلي وقيمتها وتاريخ تسليمها</li><li>متابعة العهد المتأخرة واللي رجعت</li><li>ربط كل عهدة بالعامل المسؤول عنها</li></ul></div>
         </div></div>
 
@@ -2497,7 +2514,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.7</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.8</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3209,7 +3226,7 @@ function renderDocs(){
   document.getElementById("docList").innerHTML=docs.length?`<table><tr><th>الوثيقة</th><th>صاحبها</th><th>الرقم</th><th>الانتهاء</th><th>الحالة</th><th class="noprint"></th></tr>
     ${docs.map(d=>`<tr><td><b>${esc(d.type)}</b></td><td>${esc(empName(d.empId))}</td><td>${esc(d.number||"—")}</td>
       <td>${esc(d.exp)}</td><td>${badgeFor(d.exp)}</td>
-      <td class="noprint">${d.auto?'<span class="muted">من ملف العامل</span>':`<button class="btn danger small" onclick="deleteDoc('${d.id}')">حذف</button>`}</td></tr>`).join("")}</table>`
+      <td class="noprint"><button class="btn alt small" onclick="printDoc('${d.id}')">🖨️ طباعة / PDF</button>${d.auto?' <span class="muted">من ملف العامل</span>':` <button class="btn danger small" onclick="deleteDoc('${d.id}')">حذف</button>`}</td></tr>`).join("")}</table>`
     :`<p class="muted">${docStatusFilter==="expired"?"مفيش وثائق منتهية. 🎉":docStatusFilter==="soon"?`مفيش وثائق تنتهي خلال ${db.settings.alertDays} يوم. 🎉`:"مفيش وثائق لسه."}</p>`;
 }
 function saveDoc(){
@@ -3223,13 +3240,14 @@ function renderPayroll(){
   const month=pMonth.value;
   const rows=db.payroll.filter(p=>!month||p.month===month);
   const total=rows.reduce((s,p)=>s+p.net,0);
-  document.getElementById("payList").innerHTML=rows.length?`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>خصومات</th><th>الصافي</th><th>الحالة</th><th class="noprint"></th></tr>
+  document.getElementById("payList").innerHTML=rows.length?`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>إضافي</th><th>خصومات</th><th>خصم غياب</th><th>الصافي</th><th>الحالة</th><th class="noprint"></th></tr>
     ${rows.map(p=>`<tr><td><b>${esc(empName(p.empId))}</b><div class="muted">${esc(p.month)}</div></td>
-      <td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.deduct)}</td><td><b>${money(p.net)}</b></td>
+      <td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.overtimeAllow||0)}</td><td>${money(p.deduct)}</td><td class="att-deduct">${money(p.absenceDeduct||0)}${p.absentDays?`<div class="muted">${p.absentDays} يوم غياب</div>`:""}</td><td><b>${money(p.net)}</b></td>
       <td>${p.paid?'<span class="badge b-green">اتصرف</span>':'<span class="badge b-orange">لسه</span>'}</td>
-      <td class="noprint"><button class="btn alt small" onclick="togglePaid('${p.id}')">${p.paid?"إلغاء الصرف":"تم الصرف"}</button>
+      <td class="noprint"><button class="btn small" onclick="printPayrollSlip('${p.id}')">🖨️ قسيمة راتب / PDF</button>
+      <button class="btn alt small" onclick="togglePaid('${p.id}')">${p.paid?"إلغاء الصرف":"تم الصرف"}</button>
       <button class="btn danger small" onclick="deletePayroll('${p.id}')">حذف</button></td></tr>`).join("")}
-    <tr><td colspan="4"><b>الإجمالي</b></td><td><b>${money(total)}</b></td><td colspan="2"></td></tr></table>`
+    <tr><td colspan="6"><b>الإجمالي</b></td><td><b>${money(total)}</b></td><td colspan="2"></td></tr></table>`
     :`<p class="muted">مفيش رواتب مسجلة للشهر ده لسه.</p>`;
 }
 function savePayroll(){
@@ -3238,15 +3256,16 @@ function savePayroll(){
   if(!pMonth.value){alert("اختار الشهر");return}
   const basic=Number(emp.salary||0),allow=Number(pAllow.value||0),deduct=Number(pDeduct.value||0);
   const existing=db.payroll.find(p=>p.empId===emp.id&&p.month===pMonth.value);
-  const data={empId:emp.id,month:pMonth.value,basic,allow,deduct,net:basic+allow-deduct};
+  const overtimeAllow=Number(existing?.overtimeAllow||0),absenceDeduct=Number(existing?.absenceDeduct||0);
+  const data={empId:emp.id,month:pMonth.value,basic,allow,deduct,overtimeAllow,absenceDeduct,absentDays:Number(existing?.absentDays||0),net:basic+allow+overtimeAllow-deduct-absenceDeduct};
   if(existing)Object.assign(existing,data);else db.payroll.push({id:uid(),paid:false,...data});
   pAllow.value="";pDeduct.value="";save();renderAll();
 }
 function togglePaid(id){const p=db.payroll.find(x=>x.id===id);p.paid=!p.paid;save();renderAll()}
 function deletePayroll(id){if(confirm("حذف سطر الراتب؟")){db.payroll=db.payroll.filter(p=>p.id!==id);save();renderAll()}}
 function exportPayrollCSV(){
-  const rows=[["العامل","الشهر","الأساسي","بدلات","خصومات","الصافي","الحالة"],
-    ...db.payroll.map(p=>[empName(p.empId),p.month,p.basic,p.allow,p.deduct,p.net,p.paid?"اتصرف":"لسه"])];
+  const rows=[["العامل","الشهر","الأساسي","بدلات","إضافي","خصومات","أيام الغياب","خصم الغياب","الصافي","الحالة"],
+    ...db.payroll.map(p=>[empName(p.empId),p.month,p.basic,p.allow,p.overtimeAllow||0,p.deduct,p.absentDays||0,p.absenceDeduct||0,p.net,p.paid?"اتصرف":"لسه"])];
   download("مسير-الرواتب.csv","\uFEFF"+rows.map(r=>r.join(",")).join("\n"),"text/csv");
 }
 
@@ -3282,6 +3301,7 @@ function renderLeaveRequests(){
       ${canApproveLeaves()?`<div class="request-actions noprint">
         <button class="btn" onclick="setLeave('${l.id}','approved')">✅ اعتماد</button>
         <button class="btn danger" onclick="setLeave('${l.id}','rejected')">❌ رفض</button>
+        <button class="btn alt" onclick="printLeave('${l.id}')">🖨️ طباعة / PDF</button>
       </div>`:`<p class="muted" style="margin:0">الاعتماد أو الرفض للمالك أو المدير أو موظف الموارد البشرية بس.</p>`}
     </article>`}).join("")}</div>`;
 }
@@ -3296,6 +3316,7 @@ function renderLeaves(){
       <td>${st[l.status]||""}</td>
       <td class="noprint">${l.status==="pending"&&canApproveLeaves()?`<button class="btn alt small" onclick="setLeave('${l.id}','approved')">اعتماد</button>
         <button class="btn danger small" onclick="setLeave('${l.id}','rejected')">رفض</button>`:""}
+        <button class="btn small" onclick="printLeave('${l.id}')">🖨️ طباعة / PDF</button>
         <button class="btn danger small" onclick="deleteLeave('${l.id}')">حذف</button></td></tr>`}).join("")}</table>`
     :`<p class="muted">مفيش إجازات لسه.</p>`;
 }
@@ -4194,33 +4215,241 @@ function renderInsights(){
    <p class="muted">نهاية الخدمة والتأمينات تقديرات إدارية للمتابعة، وتتراجع مع نظام الدولة والمحاسب قبل الاعتماد أو الصرف.</p>`;
 }
 const _renderHome=renderHome;renderHome=function(){_renderHome();renderInsights()};
+
+/* ===== 11.8 سجل حضور وانصراف وغياب يخصم من الراتب + طباعة كل خدمة عامل ===== */
+const ATT_LABEL={present:"حاضر",late:"متأخر",absent:"غائب",leave:"إجازة"};
+function absenceDayPay(e){return Math.round(Number(e?.salary||0)/30*100)/100}
+function absenceDeductFor(a){if(!a||a.status!=="absent")return 0;const e=db.employees.find(x=>x.id===a.empId);return e?absenceDayPay(e):0}
+function attendanceSummary(empId,m){
+  const rows=db.attendance.filter(a=>a.empId===empId&&inMonth(a.date,m));
+  const e=db.employees.find(x=>x.id===empId)||{};
+  const absent=rows.filter(a=>a.status==="absent").length;
+  return {rows,present:rows.filter(a=>a.status==="present").length,late:rows.filter(a=>a.status==="late").length,
+    absent,leave:rows.filter(a=>a.status==="leave").length,
+    overtime:rows.reduce((s,a)=>s+Number(a.overtime||0),0),
+    overtimePay:Math.round(rows.reduce((s,a)=>s+overtimePay(a),0)*100)/100,
+    absenceDeduct:Math.round(absent*absenceDayPay(e)*100)/100};
+}
+function syncAttendancePayroll(m){
+  let changed=0,skippedPaid=0;
+  db.employees.filter(e=>e.status!=="ended").forEach(e=>{
+    const sum=attendanceSummary(e.id,m);
+    let row=db.payroll.find(p=>p.empId===e.id&&p.month===m);
+    if(!row&&(sum.absenceDeduct>0||sum.overtimePay>0)){
+      row={id:uid(),empId:e.id,month:m,basic:Number(e.salary||0),allow:0,deduct:0,overtimeAllow:0,absenceDeduct:0,absentDays:0,net:Number(e.salary||0),paid:false};
+      db.payroll.push(row);
+    }
+    if(!row)return;
+    if(row.paid){if(Number(row.overtimeAllow||0)!==sum.overtimePay||Number(row.absenceDeduct||0)!==sum.absenceDeduct)skippedPaid++;return}
+    row.basic=Number(e.salary||0);row.overtimeAllow=sum.overtimePay;row.absenceDeduct=sum.absenceDeduct;row.absentDays=sum.absent;
+    row.net=Number(row.basic||0)+Number(row.allow||0)+row.overtimeAllow-Number(row.deduct||0)-row.absenceDeduct;
+    changed++;
+  });
+  return {changed,skippedPaid};
+}
+function renderDailyAttendance(){
+  const box=document.getElementById("dailyAttList");if(!box)return;
+  const date=(document.getElementById("aDate")?.value)||iso(today());
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  if(!emps.length){box.innerHTML=`<p class="muted">ضيف عمال الأول عشان يظهر سجل الحضور والانصراف اليومي.</p>`;return}
+  box.innerHTML=`<table class="daily-att-table"><tr><th>العامل</th><th>الحالة في ${esc(date)}</th><th>الدخول</th><th>الانصراف</th><th>ساعات إضافي</th><th>خصم الغياب</th></tr>
+   ${emps.map(e=>{const a=db.attendance.find(x=>x.empId===e.id&&x.date===date)||{};
+     const st=a.status||(e.status==="leave"?"leave":"present");
+     return `<tr data-daily-emp="${e.id}"><td><b>${esc(e.name)}</b><div class="muted">${esc([e.job,e.dept].filter(Boolean).join(" · "))}</div></td>
+      <td><select class="daily-status">${Object.entries(ATT_LABEL).map(([k,v])=>`<option value="${k}" ${st===k?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><input type="time" class="daily-in" value="${esc(a.in||"")}"></td>
+      <td><input type="time" class="daily-out" value="${esc(a.out||"")}"></td>
+      <td><input type="number" class="daily-overtime" min="0" step="0.25" value="${Number(a.overtime||0)||""}" placeholder="0"></td>
+      <td class="att-deduct">${st==="absent"?money(absenceDayPay(e)):"—"}<div class="muted">اليوم = الأساسي ÷ 30</div></td></tr>`}).join("")}</table>`;
+}
+function prepareDailyAttendance(){
+  const date=aDate.value||iso(today());let n=0;
+  db.employees.filter(e=>e.status!=="ended").forEach(e=>{
+    if(db.attendance.some(a=>a.empId===e.id&&a.date===date))return;
+    db.attendance.push({id:uid(),empId:e.id,date,status:e.status==="leave"?"leave":"present",in:"",out:"",overtime:0,location:""});n++;
+  });
+  syncAttendancePayroll(date.slice(0,7));save();renderAll();
+  alert(n?`اتحضّر ${n} عامل في سجل ${date}، علّم الغائب واحفظ سجل اليوم`:"كل العمال موجودين أصلًا في سجل اليوم ده");
+}
+function saveDailyAttendance(){
+  const date=aDate.value||iso(today());let n=0;
+  document.querySelectorAll("[data-daily-emp]").forEach(tr=>{
+    const empId=tr.dataset.dailyEmp,status=tr.querySelector(".daily-status").value;
+    const data={empId,date,status,
+      in:status==="absent"||status==="leave"?"":tr.querySelector(".daily-in").value,
+      out:status==="absent"||status==="leave"?"":tr.querySelector(".daily-out").value,
+      overtime:status==="absent"||status==="leave"?0:Number(tr.querySelector(".daily-overtime").value||0)};
+    const ex=db.attendance.find(a=>a.empId===empId&&a.date===date);
+    if(ex)Object.assign(ex,data);else db.attendance.push({id:uid(),location:"",...data});
+    n++;
+  });
+  const r=syncAttendancePayroll(date.slice(0,7));save();renderAll();
+  alert(`اتحفظ سجل الحضور والانصراف ليوم ${date} (${n} عامل)، وخصم الغياب والإضافي اترحّلوا لمسير الشهر${r.skippedPaid?" — ما عدا راتب اتصرف أصلًا، راجعه يدويًا":""}`);
+}
 function renderAttendance(){
   const m=aMonth.value||iso(today()).slice(0,7);
   const rows=db.attendance.filter(a=>inMonth(a.date,m)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const ot=rows.reduce((s,a)=>s+Number(a.overtime||0),0),otPay=rows.reduce((s,a)=>s+overtimePay(a),0);
+  const absentDeduct=rows.reduce((s,a)=>s+absenceDeductFor(a),0);
   attStats.innerHTML=`<div class="card"><div class="stat">${rows.filter(a=>a.status==="present").length}</div><div class="label">حضور ${m}</div></div>
-   <div class="card"><div class="stat red">${rows.filter(a=>a.status==="absent").length}</div><div class="label">غياب</div></div>
+   <div class="card"><div class="stat red">${rows.filter(a=>a.status==="absent").length}</div><div class="label">غياب — خصمه ${money(absentDeduct)}</div></div>
    <div class="card"><div class="stat orange">${rows.filter(a=>a.status==="late").length}</div><div class="label">تأخير</div></div>
    <div class="card"><div class="stat">${ot}</div><div class="label">ساعات إضافي • ${money(otPay)}</div></div>`;
+  renderDailyAttendance();
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  const sumBox=document.getElementById("attSummaryList");
+  if(sumBox)sumBox.innerHTML=emps.length?`<table><tr><th>العامل</th><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>إضافي</th><th>خصم الغياب من الراتب</th><th class="noprint"></th></tr>
+   ${emps.map(e=>{const x=attendanceSummary(e.id,m);return `<tr><td><b>${esc(e.name)}</b><div class="muted">أجر اليوم ${money(absenceDayPay(e))}</div></td>
+    <td class="att-present">${x.present}</td><td>${x.late}</td><td class="att-deduct">${x.absent}</td><td>${x.leave}</td>
+    <td>${x.overtime} ساعة<div class="muted">${money(x.overtimePay)}</div></td><td class="att-deduct">${money(x.absenceDeduct)}</td>
+    <td class="noprint"><button class="btn alt small" onclick="printAttendanceEmployee('${e.id}')">🖨️ طباعة / PDF</button></td></tr>`}).join("")}</table>`
+   :`<p class="muted">مفيش عمال لسه.</p>`;
   const st={present:'<span class="badge b-green">حاضر</span>',late:'<span class="badge b-orange">متأخر</span>',absent:'<span class="badge b-red">غائب</span>',leave:'<span class="badge b-gray">إجازة</span>'};
-  attList.innerHTML=rows.length?`<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>دخول — خروج</th><th>الموقع</th><th>إضافي</th><th>قيمته</th><th class="noprint"></th></tr>
-   ${rows.map(a=>`<tr><td><b>${esc(empName(a.empId))}</b></td><td>${esc(a.date)}</td><td>${st[a.status]||""}</td><td>${esc(a.in||"—")} — ${esc(a.out||"—")}</td><td>${a.location?`<a href="https://maps.google.com/?q=${encodeURIComponent(a.location)}" target="_blank" rel="noopener">📍 ${esc(a.location)}</a>`:"—"}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td>
-   <td class="noprint"><button class="btn danger small" onclick="deleteAttendance('${a.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش حضور مسجل في الشهر ده.</p>`;
+  attList.innerHTML=rows.length?`<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>دخول — انصراف</th><th>الموقع</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th><th class="noprint"></th></tr>
+   ${rows.map(a=>`<tr><td><b>${esc(empName(a.empId))}</b></td><td>${esc(a.date)}</td><td>${st[a.status]||""}</td><td>${esc(a.in||"—")} — ${esc(a.out||"—")}</td><td>${a.location?`<a href="https://maps.google.com/?q=${encodeURIComponent(a.location)}" target="_blank" rel="noopener">📍 ${esc(a.location)}</a>`:"—"}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td><td class="att-deduct">${a.status==="absent"?money(absenceDeductFor(a)):"—"}</td>
+   <td class="noprint"><button class="btn alt small" onclick="printAttendanceEmployee('${a.empId}')">🖨️ طباعة / PDF</button>
+   <button class="btn danger small" onclick="deleteAttendance('${a.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش حضور مسجل في الشهر ده.</p>`;
 }
 function saveAttendance(){if(!aEmp.value||!aDate.value){alert("اختر العامل والتاريخ");return}
   const ex=db.attendance.find(a=>a.empId===aEmp.value&&a.date===aDate.value);
-  const data={empId:aEmp.value,date:aDate.value,status:aStatus.value,in:aIn.value,out:aOut.value,overtime:Number(aOvertime.value||0),location:(document.getElementById("aLocation")?.value||"")};
+  const status=aStatus.value;
+  const data={empId:aEmp.value,date:aDate.value,status,
+    in:status==="absent"||status==="leave"?"":aIn.value,
+    out:status==="absent"||status==="leave"?"":aOut.value,
+    overtime:status==="absent"||status==="leave"?0:Number(aOvertime.value||0),
+    location:(document.getElementById("aLocation")?.value||"")};
   if(ex)Object.assign(ex,data);else db.attendance.push({id:uid(),...data});
+  syncAttendancePayroll(aDate.value.slice(0,7));
   aOvertime.value="";if(document.getElementById("aLocation"))aLocation.value="";save();renderAll()}
-function deleteAttendance(id){if(confirm("حذف سجل الحضور؟")){db.attendance=db.attendance.filter(a=>a.id!==id);save();renderAll()}}
-function postOvertimeToPayroll(){const m=aMonth.value||iso(today()).slice(0,7);let n=0;
-  db.employees.forEach(e=>{const pay=db.attendance.filter(a=>a.empId===e.id&&inMonth(a.date,m)).reduce((s,a)=>s+overtimePay(a),0);if(pay<=0)return;
-    let row=db.payroll.find(p=>p.empId===e.id&&p.month===m);
-    if(!row){row={id:uid(),empId:e.id,month:m,basic:Number(e.salary||0),allow:0,deduct:0,net:Number(e.salary||0),paid:false};db.payroll.push(row)}
-    row.allow=Number(row.allow||0)+Math.round(pay*100)/100;row.net=row.basic+row.allow-row.deduct;n++});
-  save();renderAll();alert(n?`اترحل الإضافي لـ ${n} عامل في مسير ${m}`:"مفيش إضافي في الشهر ده")}
-function exportAttendanceCSV(){const rows=[["العامل","التاريخ","الحالة","دخول","خروج","ساعات إضافي","قيمة الإضافي"],...db.attendance.map(a=>[empName(a.empId),a.date,a.status,a.in,a.out,a.overtime,overtimePay(a).toFixed(2)])];
-  download("الحضور-والإضافي.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv")}
+function deleteAttendance(id){const a=db.attendance.find(x=>x.id===id);if(confirm("حذف سجل الحضور؟")){db.attendance=db.attendance.filter(x=>x.id!==id);if(a)syncAttendancePayroll(String(a.date).slice(0,7));save();renderAll()}}
+function postAttendanceToPayroll(){const m=aMonth.value||iso(today()).slice(0,7);
+  const r=syncAttendancePayroll(m);save();renderAll();
+  alert(`اترحّل الإضافي وخصم الغياب لمسير ${m} لـ ${r.changed} عامل${r.skippedPaid?`، و${r.skippedPaid} راتب اتصرف أصلًا فما اتغيّرش — راجعه يدويًا`:""}`)}
+function postOvertimeToPayroll(){postAttendanceToPayroll()}
+function exportAttendanceCSV(){const rows=[["العامل","التاريخ","الحالة","دخول","انصراف","ساعات إضافي","قيمة الإضافي","خصم الغياب"],...db.attendance.map(a=>[empName(a.empId),a.date,ATT_LABEL[a.status]||a.status,a.in,a.out,a.overtime,overtimePay(a).toFixed(2),absenceDeductFor(a).toFixed(2)])];
+  download("سجل-الحضور-والانصراف.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv")}
+
+/* طباعة كل خدمة عامل: كشف وقسيمة/سجل لكل عامل */
+const hrSign=()=>`<div class="print-sign3"><div>توقيع العامل</div><div>الموارد البشرية</div><div>مدير المنشأة / الختم</div></div>`;
+const hrVal=x=>esc(x===undefined||x===null||x===""?"—":x);
+function printEmployeesList(){
+  const rows=db.employees.filter(e=>e.status!=="ended");
+  printDocument("كشف العمال",`<table><tr><th>العامل</th><th>المسمى / القسم</th><th>الجوال</th><th>الإقامة</th><th>انتهاء الإقامة</th><th>الراتب الأساسي</th><th>الحالة</th></tr>
+   ${rows.map(e=>`<tr><td><b>${hrVal(e.name)}</b></td><td>${hrVal(e.job)}<div class="muted">${hrVal(e.dept)}</div></td><td>${hrVal(e.phone)}</td><td>${hrVal(e.iqama)}</td><td>${hrVal(e.iqamaExp)}</td><td>${money(e.salary)}</td><td>${{active:"على رأس العمل",leave:"في إجازة",ended:"منتهي"}[e.status]||hrVal(e.status)}</td></tr>`).join("")}</table>
+   <p class="muted">إجمالي العمال: ${rows.length}. ملف كل عامل لوحده من زر «طباعة / PDF» جنب اسمه في قائمة العمال.</p>${hrSign()}`);
+}
+function printDocs(){
+  const rows=allDocs();
+  printDocument("كشف وثائق العمال والمنشأة",`<table><tr><th>الوثيقة</th><th>صاحبها</th><th>الرقم</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr>
+   ${rows.map(d=>{const n=daysLeft(d.exp);return `<tr><td><b>${hrVal(d.type)}</b></td><td>${hrVal(empName(d.empId))}</td><td>${hrVal(d.number)}</td><td>${hrVal(d.exp)}</td><td>${n===null?"—":n<0?"منتهية من "+Math.abs(n)+" يوم":"باقي "+n+" يوم"}</td></tr>`}).join("")}</table>${hrSign()}`);
+}
+function printDoc(id){
+  const d=allDocs().find(x=>x.id===id);if(!d){alert("الوثيقة مش موجودة");return}
+  const n=daysLeft(d.exp);
+  printDocument("بيانات وثيقة — "+d.type,`<table>
+   <tr><th style="width:30%">الوثيقة</th><td><b>${hrVal(d.type)}</b></td></tr>
+   <tr><th>صاحبها</th><td>${hrVal(empName(d.empId))}</td></tr>
+   <tr><th>رقم الوثيقة</th><td>${hrVal(d.number)}</td></tr>
+   <tr><th>تاريخ الانتهاء</th><td>${hrVal(d.exp)}</td></tr>
+   <tr><th>الحالة</th><td>${n===null?"—":n<0?"منتهية من "+Math.abs(n)+" يوم":"سارية — باقي "+n+" يوم"}</td></tr></table>${hrSign()}`);
+}
+function printPayroll(){
+  const m=pMonth.value||iso(today()).slice(0,7);
+  const rows=db.payroll.filter(p=>p.month===m);
+  const total=rows.reduce((s,p)=>s+Number(p.net||0),0);
+  printDocument("مسير الرواتب — "+monthLabel(m),`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>إضافي</th><th>خصومات</th><th>خصم غياب</th><th>الصافي</th><th>الحالة</th></tr>
+   ${rows.map(p=>`<tr><td><b>${hrVal(empName(p.empId))}</b></td><td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.overtimeAllow||0)}</td><td>${money(p.deduct)}</td><td>${money(p.absenceDeduct||0)}${p.absentDays?` (${p.absentDays} يوم)`:""}</td><td><b>${money(p.net)}</b></td><td>${p.paid?"اتصرف":"لسه"}</td></tr>`).join("")}
+   <tr><td colspan="6"><b>إجمالي الصافي</b></td><td><b>${money(total)}</b></td><td></td></tr></table>
+   <p class="muted">خصم يوم الغياب = الراتب الأساسي ÷ 30، من سجل الحضور والانصراف. قسيمة كل عامل لوحده من زر «قسيمة راتب / PDF» جنب اسمه.</p>${hrSign()}`);
+}
+function printPayrollSlip(id){
+  const p=db.payroll.find(x=>x.id===id);if(!p){alert("سطر الراتب مش موجود");return}
+  const e=db.employees.find(x=>x.id===p.empId)||{};
+  const att=attendanceSummary(p.empId,p.month);
+  printDocument("قسيمة راتب — "+empName(p.empId)+" — "+monthLabel(p.month),`
+   <table><tr><th style="width:30%">العامل</th><td><b>${hrVal(e.name||empName(p.empId))}</b></td><th>المسمى / القسم</th><td>${hrVal(e.job)} ${e.dept?"· "+hrVal(e.dept):""}</td></tr>
+   <tr><th>رقم الإقامة</th><td>${hrVal(e.iqama)}</td><th>الشهر</th><td>${hrVal(p.month)}</td></tr>
+   <tr><th>الآيبان</th><td colspan="3"><span class="mono">${hrVal(e.iban)}</span></td></tr></table>
+   <h3>تفاصيل الراتب</h3><table>
+   <tr><td>الراتب الأساسي</td><td>${money(p.basic)}</td></tr>
+   <tr><td>بدلات</td><td>${money(p.allow)}</td></tr>
+   <tr><td>ساعات إضافي (${att.overtime} ساعة)</td><td>${money(p.overtimeAllow||0)}</td></tr>
+   <tr><td>خصومات</td><td>− ${money(p.deduct)}</td></tr>
+   <tr><td>خصم الغياب (${p.absentDays||att.absent} يوم × ${money(absenceDayPay(e))})</td><td>− ${money(p.absenceDeduct||0)}</td></tr>
+   <tr><td><b>صافي الراتب</b></td><td><b>${money(p.net)}</b></td></tr>
+   <tr><td>حالة الصرف</td><td>${p.paid?"اتصرف":"لسه ما اتصرفش"}</td></tr></table>
+   <h3>الحضور والانصراف في الشهر</h3>
+   <table><tr><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>ساعات إضافي</th></tr>
+   <tr><td>${att.present}</td><td>${att.late}</td><td>${att.absent}</td><td>${att.leave}</td><td>${att.overtime}</td></tr></table>${hrSign()}`);
+}
+function printLeaves(){
+  const rows=[...db.leaves].sort((a,b)=>String(b.from).localeCompare(String(a.from)));
+  printDocument("سجل الإجازات",`<table><tr><th>العامل</th><th>النوع</th><th>من</th><th>إلى</th><th>الأيام</th><th>الحالة</th><th>القرار</th></tr>
+   ${rows.map(l=>`<tr><td><b>${hrVal(empName(l.empId))}</b></td><td>${hrVal(l.type)}</td><td>${hrVal(l.from)}</td><td>${hrVal(l.to)}</td><td>${leaveDaysCount(l)}</td><td>${{pending:"بانتظار الاعتماد",approved:"معتمدة",rejected:"مرفوضة"}[l.status]||hrVal(l.status)}</td><td>${hrVal(l.decidedBy)}</td></tr>`).join("")}</table>${hrSign()}`);
+}
+function printLeave(id){
+  const l=db.leaves.find(x=>x.id===id);if(!l){alert("الإجازة مش موجودة");return}
+  const e=db.employees.find(x=>x.id===l.empId)||{};
+  printDocument("طلب إجازة — "+empName(l.empId),`<table>
+   <tr><th style="width:30%">العامل</th><td><b>${hrVal(empName(l.empId))}</b></td><th>المسمى / القسم</th><td>${hrVal(e.job)} ${e.dept?"· "+hrVal(e.dept):""}</td></tr>
+   <tr><th>نوع الإجازة</th><td>${hrVal(l.type)}</td><th>عدد الأيام</th><td>${leaveDaysCount(l)} يوم</td></tr>
+   <tr><th>من</th><td>${hrVal(l.from)}</td><th>إلى</th><td>${hrVal(l.to)}</td></tr>
+   <tr><th>رصيد السنوية المتبقي</th><td>${e.id?leaveBalance(e):"—"} يوم</td><th>الحالة</th><td>${{pending:"بانتظار الاعتماد",approved:"معتمدة",rejected:"مرفوضة"}[l.status]||hrVal(l.status)}</td></tr>
+   ${l.notes?`<tr><th>ملاحظة</th><td colspan="3">${hrVal(l.notes)}</td></tr>`:""}
+   ${l.decidedBy?`<tr><th>القرار</th><td colspan="3">${hrVal(l.decidedBy)}${l.decidedAt?" · "+hrVal(l.decidedAt):""}</td></tr>`:""}</table>${hrSign()}`);
+}
+function attendancePrintTable(rows){
+  return `<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>الدخول</th><th>الانصراف</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th></tr>
+   ${rows.map(a=>`<tr><td><b>${hrVal(empName(a.empId))}</b></td><td>${hrVal(a.date)}</td><td>${ATT_LABEL[a.status]||hrVal(a.status)}</td><td>${hrVal(a.in)}</td><td>${hrVal(a.out)}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td><td>${a.status==="absent"?money(absenceDeductFor(a)):"—"}</td></tr>`).join("")}</table>`;
+}
+function printAttendanceMonth(){
+  const m=aMonth.value||iso(today()).slice(0,7);
+  const rows=db.attendance.filter(a=>inMonth(a.date,m)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||empName(a.empId).localeCompare(empName(b.empId)));
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  printDocument("سجل الحضور والانصراف — "+monthLabel(m),`
+   <h3>ملخص كل عامل وخصم الغياب من الراتب</h3>
+   <table><tr><th>العامل</th><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th></tr>
+   ${emps.map(e=>{const x=attendanceSummary(e.id,m);return `<tr><td><b>${hrVal(e.name)}</b></td><td>${x.present}</td><td>${x.late}</td><td>${x.absent}</td><td>${x.leave}</td><td>${x.overtime} ساعة</td><td>${money(x.overtimePay)}</td><td><b>${money(x.absenceDeduct)}</b></td></tr>`}).join("")}</table>
+   <p class="muted">خصم يوم الغياب = الراتب الأساسي ÷ 30 لكل عامل، وبيترحّل تلقائيًا لمسير رواتب الشهر.</p>
+   <h3>تفاصيل السجل</h3>${attendancePrintTable(rows)}${hrSign()}`);
+}
+function printAttendanceDay(){
+  const date=aDate.value||iso(today());
+  const rows=db.attendance.filter(a=>a.date===date).sort((a,b)=>empName(a.empId).localeCompare(empName(b.empId)));
+  printDocument("سجل الحضور والانصراف اليومي — "+date,`
+   ${rows.length?attendancePrintTable(rows):`<p class="muted">مفيش سجل حضور محفوظ لليوم ده لسه. اضغط «تحضير كل العمال لليوم» وبعدين «حفظ سجل اليوم».</p>`}
+   <p class="muted">الغائب في اليوم ده بيتحسب خصمه (الأساسي ÷ 30) من راتب الشهر.</p>${hrSign()}`);
+}
+function printAttendanceEmployee(empId){
+  const m=aMonth.value||iso(today()).slice(0,7);
+  const e=db.employees.find(x=>x.id===empId)||{};
+  const x=attendanceSummary(empId,m);
+  const rows=[...x.rows].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  printDocument("سجل حضور وانصراف — "+empName(empId)+" — "+monthLabel(m),`
+   <table><tr><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>ساعات إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب من الراتب</th></tr>
+   <tr><td>${x.present}</td><td>${x.late}</td><td>${x.absent}</td><td>${x.leave}</td><td>${x.overtime}</td><td>${money(x.overtimePay)}</td><td><b>${money(x.absenceDeduct)}</b></td></tr></table>
+   <p class="muted">أجر يوم الغياب للعامل: ${money(absenceDayPay(e))} (الراتب الأساسي ÷ 30).</p>
+   ${attendancePrintTable(rows)}${hrSign()}`);
+}
+function printCustody(){
+  const rows=db.custody;
+  printDocument("كشف العهد والأصول",`<table><tr><th>العهدة</th><th>مع مين</th><th>التسلسلي</th><th>القيمة</th><th>الاستلام</th><th>موعد الإرجاع</th><th>الحالة</th></tr>
+   ${rows.map(c=>`<tr><td><b>${hrVal(c.item)}</b></td><td>${hrVal(empName(c.empId))}</td><td>${hrVal(c.serial)}</td><td>${money(c.value)}</td><td>${hrVal(c.date)}</td><td>${hrVal(c.due)}</td><td>${c.returned?"رجعت":"مفتوحة"}</td></tr>`).join("")}</table>
+   <p class="muted">قيمة العهد المفتوحة: ${money(rows.filter(c=>!c.returned).reduce((s,c)=>s+Number(c.value||0),0))}</p>${hrSign()}`);
+}
+function printCustodyItem(id){
+  const c=db.custody.find(x=>x.id===id);if(!c){alert("العهدة مش موجودة");return}
+  printDocument("إقرار استلام عهدة — "+c.item,`
+   <p>أقر أنا <b>${hrVal(empName(c.empId))}</b> باستلام العهدة الموضحة تحت من المنشأة، وأتعهد بالمحافظة عليها وإرجاعها في الموعد المحدد أو عند طلب المنشأة.</p>
+   <table><tr><th style="width:30%">العهدة</th><td><b>${hrVal(c.item)}</b></td></tr>
+   <tr><th>المستلم</th><td>${hrVal(empName(c.empId))}</td></tr>
+   <tr><th>الرقم التسلسلي / اللوحة</th><td>${hrVal(c.serial)}</td></tr>
+   <tr><th>القيمة</th><td>${money(c.value)}</td></tr>
+   <tr><th>تاريخ الاستلام</th><td>${hrVal(c.date)}</td></tr>
+   <tr><th>موعد الإرجاع / الصيانة</th><td>${hrVal(c.due)}</td></tr>
+   <tr><th>الحالة</th><td>${c.returned?"رجعت":"مفتوحة مع المستلم"}</td></tr></table>${hrSign()}`);
+}
+
 function exportWPSCSV(){const m=pMonth.value;const rows=[["اسم العامل","رقم الإقامة/الهوية","الآيبان","الشهر","الصافي","جاهزية التحويل"],
   ...db.payroll.filter(p=>!m||p.month===m).map(p=>{const e=db.employees.find(x=>x.id===p.empId)||{};return [e.name||"",e.iqama||"",e.iban||"",p.month,p.net,e.iban?"جاهز":"ناقص آيبان"]})];
   download("رواتب-جاهزة-للبنك-WPS.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv");
@@ -4234,7 +4463,8 @@ function renderCustody(){
    ${db.custody.map(c=>`<tr><td><b>${esc(c.item)}</b></td><td>${esc(empName(c.empId))}</td><td>${esc(c.serial||"—")}</td><td>${money(c.value)}</td>
    <td>${esc(c.date||"—")} — ${esc(c.due||"—")}<div>${c.due?badgeFor(c.due):""}</div></td>
    <td>${c.returned?'<span class="badge b-green">رجعت</span>':'<span class="badge b-orange">مفتوحة</span>'}</td>
-   <td class="noprint"><button class="btn alt small" onclick="toggleCustody('${c.id}')">${c.returned?"إعادة فتح":"تم الإرجاع"}</button>
+   <td class="noprint"><button class="btn small" onclick="printCustodyItem('${c.id}')">🖨️ طباعة / PDF</button>
+   <button class="btn alt small" onclick="toggleCustody('${c.id}')">${c.returned?"إعادة فتح":"تم الإرجاع"}</button>
    <button class="btn danger small" onclick="deleteCustody('${c.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش عهد لسه.</p>`;
 }
 function saveCustody(){if(!cItem.value.trim()){alert("اكتب اسم العهدة");return}
@@ -4933,7 +5163,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.7":"Version 11.7",
+"الدولة":"Country","الإصدار 11.8":"Version 11.8",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5506,7 +5736,9 @@ function printPayslip(empId){
    <tr><td>الموظف</td><td><b>${esc(e.name)}</b> — ${esc(e.job||"")} · ${esc(e.dept||"")}</td></tr>
    <tr><td>الراتب الأساسي</td><td>${money(p.basic)}</td></tr>
    <tr><td>بدلات</td><td>${money(p.allow)}</td></tr>
+   <tr><td>ساعات إضافي</td><td>${money(p.overtimeAllow||0)}</td></tr>
    <tr><td>خصومات</td><td>${money(p.deduct)}</td></tr>
+   <tr><td>خصم الغياب (${p.absentDays||0} يوم)</td><td>${money(p.absenceDeduct||0)}</td></tr>
    <tr><td><b>الصافي</b></td><td><b>${money(p.net)}</b></td></tr></table>
    <div class="sign-row"><div>توقيع المنشأة</div><div>توقيع الموظف بالاستلام</div></div>`);
 }
