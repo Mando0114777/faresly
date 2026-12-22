@@ -1492,6 +1492,34 @@ nav#tabs .nav-submenu button.active{font-weight:800}
 .home-service-box.collapsed .hsb-toggle{border-bottom:0}
 @media(max-width:900px){nav#tabs button.nav-group.labor,nav#tabs button.nav-group.accounts{flex:1 1 auto;width:auto!important;text-align:center}nav#tabs .nav-submenu button{padding-inline-start:10px}}
 
+/* ===== 12.12: الرئيسية أيقونات جنب بعض — القوائم مقفولة وتظهر بالضغط بس ===== */
+.home-icon-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.home-icon-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:104px;padding:14px 8px 12px;background:#fff;border:1px solid #e3e6ea;border-radius:8px;box-shadow:0 1px 3px rgba(52,58,64,.05);font-family:var(--sans);font-size:15px;font-weight:800;line-height:1.45;color:#343a40;cursor:pointer;text-align:center}
+.home-icon-tile:hover{background:#f4f7f5;border-color:#b9cdc2}
+.home-icon-tile .tile-ic{width:42px;height:42px;border-radius:50%;background:#eef1f4;display:inline-flex;align-items:center;justify-content:center;font-size:21px;line-height:1}
+.home-icon-tile:nth-child(5n+2) .tile-ic{background:#eaf4ee}
+.home-icon-tile:nth-child(5n+3) .tile-ic{background:#f7f0dd}
+.home-icon-tile:nth-child(5n+4) .tile-ic{background:#eaf0f5}
+.home-icon-tile:nth-child(5n) .tile-ic{background:#f3eef7}
+.home-icon-tile .tile-chev{position:absolute;top:7px;inset-inline-end:9px;width:22px;height:22px;border-radius:50%;background:#eef1f4;color:#495057;display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:transform .2s}
+.home-icon-tile.open{border-color:#69b58c;background:#eef6f1}
+.home-icon-tile.open .tile-chev{transform:rotate(180deg);background:#d9ecdf}
+.home-dropdown{display:none;background:#fff;border:1px solid #e3e6ea;border-radius:8px;box-shadow:0 1px 3px rgba(52,58,64,.05);margin-bottom:14px;overflow:hidden}
+.home-dropdown.open{display:block}
+.home-dropdown .hsb-head{border-bottom:1px solid #e9ecef}
+.home-dropdown .service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;padding:14px}
+.meter-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.meter-filter button{font-family:var(--sans);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid #ced4da;background:#fff;color:#495057;cursor:pointer}
+.meter-filter button.active{background:#35705a;border-color:#35705a;color:#fff}
+@media(max-width:900px){
+ .home-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .home-icon-tile{min-height:92px;font-size:13.5px;padding:11px 5px 9px}
+ .home-icon-tile .tile-ic{width:36px;height:36px;font-size:18px}
+ .home-dropdown .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:11px}
+}
+@media(max-width:380px){.home-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-dropdown .service-grid{grid-template-columns:minmax(0,1fr)}}
+
+
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 html[data-mode="app"] .shell{display:block}
@@ -1612,20 +1640,20 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
 <main>
   <!-- الرئيسية -->
   <section id="tab-home">
-    <div class="home-service-boxes noprint">
-    <div class="home-service-box labor" data-section-card="labor" id="services-labor">
-      <button type="button" class="hsb-head hsb-toggle" data-home-toggle="labor" aria-expanded="true" onclick="toggleHomeServices('labor')"><span class="hsb-head-text"><h3>👥 خدمات إدارة الموظفين</h3><p>العمال والوثائق والتنبيهات والرواتب والإجازات والحضور والعهد — اضغط عشان تفتح أو تقفل القائمة، واختار الخدمة اللي عايزها.</p></span><span class="hsb-chev" aria-hidden="true">▾</span></button>
-      <div class="service-grid">
-        <button onclick="goTab('employees')"><span class="ic">👥</span> العمال</button>
-        <button onclick="goTab('docs')"><span class="ic">📄</span> الوثائق والتنبيهات</button>
-        <button onclick="goTab('payroll')"><span class="ic">💰</span> الرواتب</button>
-        <button onclick="goTab('leaves')"><span class="ic">🌴</span> الإجازات وطلبات الخطابات <span class="nav-count hidden" id="leaveNavCount" title="طلبات إجازة بانتظار الاعتماد">0</span> <span class="nav-count hidden" id="letterNavCount" title="طلبات خطابات وشهادات بانتظار الاعتماد">0</span></button>
-        <button onclick="goTab('attendance')"><span class="ic">🕘</span> الحضور والإضافي</button>
-        <button onclick="goTab('custody')"><span class="ic">🧰</span> العهد والأصول</button>
-      </div>
+    <div class="home-icon-grid noprint" id="homeIconGrid">
+      <button type="button" class="home-icon-tile" data-home-tile="accounts" aria-expanded="false" aria-haspopup="true" onclick="toggleHomeServices('accounts')"><span class="tile-chev" aria-hidden="true">▾</span><span class="tile-ic">🧮</span><span>الحسابات</span></button>
+      <button type="button" class="home-icon-tile" data-home-tile="labor" aria-expanded="false" aria-haspopup="true" onclick="toggleHomeServices('labor')"><span class="tile-chev" aria-hidden="true">▾</span><span class="tile-ic">👥</span><span>إدارة الموظفين</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="propResidential" onclick="goTab('propResidential')"><span class="tile-ic">🏠</span><span>العقارات السكنية</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="propCommercial" onclick="goTab('propCommercial')"><span class="tile-ic">🏢</span><span>العقارات التجارية</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="propFarms" onclick="goTab('propFarms')"><span class="tile-ic">🌾</span><span>المزارع</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="properties" onclick="goTab('properties')"><span class="tile-ic">🏡</span><span>كل العقارات والمزارع</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="leases" onclick="goTab('leases')"><span class="tile-ic">📜</span><span>الإيجارات</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="meters" onclick="openMeters('electric')"><span class="tile-ic">⚡</span><span>عدادات الكهربا</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="meters" onclick="openMeters('water')"><span class="tile-ic">💧</span><span>عدادات المية</span></button>
+      <button type="button" class="home-icon-tile" data-home-tab="propReport" onclick="goTab('propReport')"><span class="tile-ic">📊</span><span>تقارير العماير</span></button>
     </div>
-    <div class="home-service-box accounts" data-section-card="accounts" id="services-accounts">
-      <button type="button" class="hsb-head hsb-toggle" data-home-toggle="accounts" aria-expanded="true" onclick="toggleHomeServices('accounts')"><span class="hsb-head-text"><h3>🧮 خدمات الحسابات</h3><p>الإيرادات والمشتريات والمصروفات والسندات والمخزون والقيود والتقارير — اضغط عشان تفتح أو تقفل القائمة، واختار الخدمة اللي عايزها.</p></span><span class="hsb-chev" aria-hidden="true">▾</span></button>
+    <div class="home-dropdown" data-section-card="accounts" id="services-accounts">
+      <div class="hsb-head"><h3>🧮 الحسابات</h3><p>اختار الخدمة اللي عايزها من قائمة الحسابات.</p></div>
       <div class="service-grid">
         <button onclick="goTab('sales')"><span class="ic">🧾</span> فواتير الإيرادات</button>
         <button onclick="goTab('purchases')"><span class="ic">🛒</span> فواتير المشتريات</button>
@@ -1639,20 +1667,17 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button onclick="goTab('vat')"><span class="ic">🧾</span> الإقرار الضريبي</button>
       </div>
     </div>
-
-    <div class="home-service-box properties" data-section-card="properties" id="services-properties">
-      <div class="hsb-head"><h3>🏡 المزارع والعقارات</h3><p>العقارات التجارية صفحة لوحدها، والعقارات السكنية صفحة لوحدها، والمزارع صفحة لوحدها — وكل صفحة فيها إيجاراتها ومصاريفها ومشترياتها وعمالها وكهربتها وميتها.</p></div>
+    <div class="home-dropdown" data-section-card="labor" id="services-labor">
+      <div class="hsb-head"><h3>👥 إدارة الموظفين</h3><p>اختار الخدمة اللي عايزها من قائمة إدارة الموظفين.</p></div>
       <div class="service-grid">
-        <button onclick="goTab('propCommercial')"><span class="ic">🏢</span> العقارات التجارية</button>
-        <button onclick="goTab('propResidential')"><span class="ic">🏠</span> العقارات السكنية</button>
-        <button onclick="goTab('propFarms')"><span class="ic">🌾</span> المزارع</button>
-        <button onclick="goTab('properties')"><span class="ic">🏡</span> كل العقارات والمزارع</button>
-        <button onclick="goTab('leases')"><span class="ic">📜</span> الإيجارات والدفعات</button>
-        <button onclick="goTab('meters')"><span class="ic">⚡</span> عدادات الكهربا والمية</button>
+        <button onclick="goTab('employees')"><span class="ic">👥</span> العمال</button>
+        <button onclick="goTab('docs')"><span class="ic">📄</span> الوثائق والتنبيهات</button>
+        <button onclick="goTab('payroll')"><span class="ic">💰</span> الرواتب</button>
+        <button onclick="goTab('leaves')"><span class="ic">🌴</span> الإجازات وطلبات الخطابات <span class="nav-count hidden" id="leaveNavCount" title="طلبات إجازة بانتظار الاعتماد">0</span> <span class="nav-count hidden" id="letterNavCount" title="طلبات خطابات وشهادات بانتظار الاعتماد">0</span></button>
+        <button onclick="goTab('attendance')"><span class="ic">🕘</span> الحضور والإضافي</button>
+        <button onclick="goTab('custody')"><span class="ic">🧰</span> العهد والأصول</button>
         <button onclick="goTab('propLabor')"><span class="ic">🧑‍🌾</span> عمالة العقارات والمزارع</button>
-        <button onclick="goTab('propReport')"><span class="ic">📊</span> تقرير عمارة / عقار</button>
       </div>
-    </div>
     </div>
     <div id="homeLeaveRequests"></div>
     <div class="home-trial-end">
@@ -2351,9 +2376,14 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveMeterReading()">حفظ القراءة / الفاتورة</button></div>
       <p class="muted">الاستهلاك بيتحسب من الفرق بين القراءة دي واللي قبلها. الفاتورة المدفوعة بتترحّل لمصروفات الكهربا والمية والإقرار الضريبي، وغير المدفوعة بتظهر في التنبيهات قبل استحقاقها.</p>
     </div>
-    <div class="card"><div class="row"><h2 style="flex:1">⚡ عدادات الكهربا والمية</h2>
+    <div class="card"><div class="row"><h2 style="flex:1" id="metersTitle">⚡ عدادات الكهربا والمية</h2>
       <button class="btn alt small noprint" onclick="exportMetersCSV()">تصدير Excel/CSV</button>
       <button class="btn alt small noprint" onclick="printMeters()">🖨️ طباعة / PDF — كشف العدادات</button></div>
+      <div class="meter-filter noprint" id="meterFilter">
+        <button type="button" data-meter-filter="all" onclick="setMeterFilter('all')">الكل</button>
+        <button type="button" data-meter-filter="electric" onclick="setMeterFilter('electric')">⚡ كهربا</button>
+        <button type="button" data-meter-filter="water" onclick="setMeterFilter('water')">💧 مية</button>
+      </div>
       <div id="meterList" style="overflow-x:auto"></div>
       <h3>آخر القراءات والفواتير</h3><div id="meterReadList" style="overflow-x:auto"></div></div>
   </section>
@@ -2597,7 +2627,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.11 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.12 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2881,7 +2911,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.11</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.12</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3438,7 +3468,7 @@ function showTab(t){
   if(!ALL_TABS.includes(t))return;
   if(!canSee(t)){alert("القسم ده مش ضمن صلاحياتك");return}
   if(!navGoingBack&&currentTab&&currentTab!==t){navHistory.push(currentTab);if(navHistory.length>50)navHistory.shift()}
-  currentTab=t;document.body.dataset.page=t;
+  currentTab=t;document.body.dataset.page=t;if(t==="home"&&typeof closeHomeDropdowns==="function")closeHomeDropdowns();
   openPages=[t,...openPages.filter(x=>x!==t)];
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
@@ -3491,12 +3521,22 @@ function toggleNavGroup(g){
     const h=document.querySelector('[data-navgroup="'+g+'"]');if(h){h.classList.remove("open");h.setAttribute("aria-expanded","false")}
   }else openNavGroup(g);
 }
-/* 12.10: مربعا إدارة الموظفين والحسابات في الرئيسية قائمتان منسدلتان تفتح وتقفل بالضغط على العنوان */
+/* 12.12: الرئيسية أيقونات جنب بعض — قائمتا الحسابات وإدارة الموظفين مقفولتان وتظهران بالضغط على الأيقونة بس */
 function toggleHomeServices(g){
-  const box=document.getElementById("services-"+g);if(!box)return;
-  const collapsed=box.classList.toggle("collapsed");
-  const head=box.querySelector("[data-home-toggle]");
-  if(head)head.setAttribute("aria-expanded",collapsed?"false":"true");
+  const panel=document.getElementById("services-"+g);if(!panel)return;
+  const willOpen=!panel.classList.contains("open");
+  document.querySelectorAll(".home-dropdown").forEach(x=>x.classList.remove("open"));
+  document.querySelectorAll("[data-home-tile]").forEach(t=>{t.classList.remove("open");t.setAttribute("aria-expanded","false")});
+  if(willOpen){
+    panel.classList.add("open");
+    const tile=document.querySelector('[data-home-tile="'+g+'"]');
+    if(tile){tile.classList.add("open");tile.setAttribute("aria-expanded","true")}
+    setTimeout(()=>panel.scrollIntoView({behavior:"smooth",block:"nearest"}),60);
+  }
+}
+function closeHomeDropdowns(){
+  document.querySelectorAll(".home-dropdown").forEach(x=>x.classList.remove("open"));
+  document.querySelectorAll("[data-home-tile]").forEach(t=>{t.classList.remove("open");t.setAttribute("aria-expanded","false")});
 }
 function openSectionServices(g){
   const panel=document.getElementById("services-"+g);
@@ -5852,7 +5892,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.11":"Version 12.11",
+"الدولة":"Country","الإصدار 12.12":"Version 12.12",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -6337,8 +6377,9 @@ function applyPermissions(){
     document.querySelectorAll("#tabs button[data-tab]").forEach(b=>{b.style.display=canSee(b.dataset.tab)?"":"none"});
     document.querySelectorAll("[data-navgroup]").forEach(g=>{const any=[...document.querySelectorAll('#tabs button[data-group="'+g.dataset.navgroup+'"]')].some(b=>b.style.display!=="none");g.style.display=any?"":"none"});
     const svcGroups={labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"],properties:["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport"]};
-    Object.entries(svcGroups).forEach(([g,tabs])=>{const any=tabs.some(t=>canSee(t));const card=document.querySelector('[data-section-card="'+g+'"]');if(card)card.style.display=any?"":"none";const panel=document.getElementById("services-"+g);if(panel)panel.style.display=any?"":"none"});
-    document.querySelectorAll(".home-service-box .service-grid button,.quick button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/goTab\('([^']+)'\)/);if(m)b.style.display=canSee(m[1])?"":"none"});
+    Object.entries(svcGroups).forEach(([g,tabs])=>{const any=tabs.some(t=>canSee(t));const tile=document.querySelector('[data-home-tile="'+g+'"]');if(tile)tile.style.display=any?"":"none";const panel=document.getElementById("services-"+g);if(panel&&!any){panel.classList.remove("open");panel.style.display="none"}else if(panel)panel.style.display=""});
+    document.querySelectorAll("[data-home-tab]").forEach(b=>{b.style.display=canSee(b.dataset.homeTab)?"":"none"});
+    document.querySelectorAll(".home-dropdown .service-grid button,.quick button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/goTab\('([^']+)'\)/);if(m)b.style.display=canSee(m[1])?"":"none"});
     if(currentUser&&!canSee(currentTab)){const first=userPerms(currentUser)[0];if(first){applyingPerms=false;goTab(first);return}}
   }finally{applyingPerms=false}
 }
@@ -6887,24 +6928,32 @@ function deleteRentPayment(id){
   db.rentPayments=db.rentPayments.filter(v=>v.id!==id);
   save();renderAll();
 }
+let meterTypeFilter="all";
+function setMeterFilter(t){meterTypeFilter=t||"all";const mt=document.getElementById("mtType");if(mt&&(t==="electric"||t==="water"))mt.value=t;renderMeters()}
+function openMeters(t){meterTypeFilter=t||"all";const mt=document.getElementById("mtType");if(mt&&(t==="electric"||t==="water"))mt.value=t;goTab("meters")}
 function renderMeters(){
   fillPropertySelects();
+  const shownMeters=(db.meters||[]).filter(m=>meterTypeFilter==="all"||(meterTypeFilter==="water"?m.type==="water":m.type!=="water"));
+  const shownIds=new Set(shownMeters.map(m=>m.id));
+  const shownReadings=(db.meterReadings||[]).filter(r=>shownIds.has(r.meterId));
+  document.querySelectorAll("[data-meter-filter]").forEach(b=>b.classList.toggle("active",b.dataset.meterFilter===meterTypeFilter));
+  const mTitle=document.getElementById("metersTitle");if(mTitle)mTitle.textContent=meterTypeFilter==="water"?"💧 عدادات المية":meterTypeFilter==="electric"?"⚡ عدادات الكهربا":"⚡ عدادات الكهربا والمية";
   const elec=(db.meters||[]).filter(m=>m.type!=="water").length,water=(db.meters||[]).filter(m=>m.type==="water").length;
-  const unpaid=(db.meterReadings||[]).filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
-  const paidTotal=(db.meterReadings||[]).filter(r=>r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  const unpaid=shownReadings.filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
+  const paidTotal=shownReadings.filter(r=>r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
   meterStats.innerHTML=`<div class="card"><div class="stat">${elec}</div><div class="label">⚡ عداد كهربا</div></div>
    <div class="card"><div class="stat">${water}</div><div class="label">💧 عداد مية</div></div>
    <div class="card"><div class="stat ${unpaid>0?"red":"green"}">${money(unpaid)}</div><div class="label">فواتير عدادات غير مدفوعة</div></div>
    <div class="card"><div class="stat">${money(paidTotal)}</div><div class="label">فواتير عدادات مدفوعة</div></div>`;
-  meterList.innerHTML=(db.meters||[]).length?`<table><tr><th>العداد</th><th>العقار / المزرعة</th><th>الحساب / الشركة</th><th>آخر قراءة</th><th>غير مدفوع</th><th class="noprint"></th></tr>
-   ${db.meters.map(m=>{const last=lastReading(m.id);const un=meterUnpaid(m.id);return `<tr><td><b>${m.type==="water"?"💧 مية":"⚡ كهربا"} ${esc(m.number)}</b><div class="muted">${esc(m.location||"")}${m.notes?" • "+esc(m.notes):""}</div></td>
+  meterList.innerHTML=shownMeters.length?`<table><tr><th>العداد</th><th>العقار / المزرعة</th><th>الحساب / الشركة</th><th>آخر قراءة</th><th>غير مدفوع</th><th class="noprint"></th></tr>
+   ${shownMeters.map(m=>{const last=lastReading(m.id);const un=meterUnpaid(m.id);return `<tr><td><b>${m.type==="water"?"💧 مية":"⚡ كهربا"} ${esc(m.number)}</b><div class="muted">${esc(m.location||"")}${m.notes?" • "+esc(m.notes):""}</div></td>
     <td>${esc(propName(m.propertyId))}</td><td>${esc(m.account||"—")}<div class="muted">${esc(m.provider||"")}</div></td>
     <td>${last?esc(last.reading??"—")+'<div class="muted">'+esc(last.date||"")+"</div>":"—"}</td>
     <td>${un>0?`<b class="red">${money(un)}</b>`:'<span class="badge b-green">مفيش مستحق</span>'}</td>
     <td class="noprint"><button class="btn small" onclick="printMeter('${m.id}')">🖨️ طباعة / PDF</button>
     <button class="btn danger small" onclick="deleteMeter('${m.id}')">حذف</button></td></tr>`}).join("")}</table>`
-   :`<p class="muted">مفيش عدادات لسه. ضيف عداد كهربا أو مية لكل عقار ومزرعة.</p>`;
-  const rows=[...(db.meterReadings||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
+   :`<p class="muted">${meterTypeFilter==="water"?"مفيش عدادات مية لسه.":meterTypeFilter==="electric"?"مفيش عدادات كهربا لسه.":"مفيش عدادات لسه."} ضيف عداد لكل عقار ومزرعة.</p>`;
+  const rows=[...shownReadings].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
   meterReadList.innerHTML=rows.length?`<table><tr><th>التاريخ</th><th>العداد</th><th>القراءة / الاستهلاك</th><th>الفاتورة</th><th>الاستحقاق / الحالة</th><th class="noprint"></th></tr>
    ${rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(meterName(r.meterId))}<div class="muted">${esc(r.notes||"")}</div></td>
     <td>${r.reading??"—"}${r.consumption!=null?`<div class="muted">استهلاك: ${esc(r.consumption)}</div>`:""}</td>
