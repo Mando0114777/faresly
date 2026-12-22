@@ -203,7 +203,7 @@ tbody tr:hover{background:#fbf7ec}
 .print-head .brand{display:flex;gap:14px;align-items:center}
 .print-head .brand img{width:72px;height:72px;object-fit:contain}
 .print-head .app-brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#17352a}
-.print-head .app-brand svg{width:54px;height:54px}
+.print-head .app-brand img{width:74px;height:58px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(217,180,91,.75)}
 @media(max-width:900px){.logo-box{width:112px;height:112px}.profile-hero .who h2{font-size:27px}}
 footer{border-top:3px double var(--ink);margin:0 34px;padding:14px 0 26px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){
@@ -1281,8 +1281,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .emp-expiry{display:inline-block;margin-top:3px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#dcfce7;color:#166534}.emp-expiry.soon{background:#ffedd5;color:#9a3412}.emp-expiry.expired{background:#fee2e2;color:#991b1b}.emp-expiry.none{background:#f3f4f6;color:#6b7280}
 .emp-related{break-inside:avoid}.emp-related table{width:100%;border-collapse:collapse}.emp-related th{background:#f5efff!important;color:#3b0764}.emp-related th,.emp-related td{border:1px solid #e9ddc8}
 .emp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px;text-align:center;font-size:13px;font-weight:800;color:#4b3866}.emp-sign div{border-top:1.5px solid #9b87b8;padding-top:8px}
+
+/* 11.7: طباعة / PDF موحدة للفواتير والسندات وكل التقارير بهوية فارسلي */
+.print-doc{--pp:#3b0764;--pp2:#6d28d9;--pg:#d9a441;color:#24163f}
+.print-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.print-head{border-bottom:3px solid var(--pg)!important;background:linear-gradient(135deg,#2e1065,#6d28d9);color:#fff;border-radius:18px;padding:14px 16px!important}
+.print-head .co,.print-head .doc-title{color:#fff!important}.print-head .meta{color:#ede9fe!important}
+.print-head .brand img{max-width:74px;max-height:58px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.print-head .app-brand{display:flex;flex-direction:column;align-items:center;gap:3px;color:#f3d98b;font-weight:900;font-size:12px;min-width:78px}
+.print-head .app-brand svg{width:54px;height:54px}
+.print-doc h3{color:var(--pp)!important;border-bottom:2px solid var(--pg)!important}
+.print-doc table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+.print-doc th{background:#f5efff!important;color:var(--pp)!important;border:1px solid #e9ddc8!important}
+.print-doc td{border:1px solid #e9ddc8!important}
+.print-doc .card{border:1.5px solid #e9ddc8!important;border-top:4px solid var(--pg)!important;border-radius:14px!important;break-inside:avoid}
+.print-doc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.print-doc .badge{border:1px solid #d8c7f5}
+.print-foot{border-top:2px solid var(--pg)!important;color:#5b4a73!important}
+.sign-row div{border-top:1.5px solid #9b87b8!important;color:#4b3866;font-weight:800}
+@media print{@page{size:A4;margin:12mm}body.printing #printArea{display:block!important;width:100%}body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}.print-doc table{font-size:12px}.print-doc tr{break-inside:avoid}.print-doc h3{break-after:avoid}}
+
 @media print{html[data-mode] body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}body.printing #printArea{display:block!important}.emp-print-section,.emp-hero,.emp-summary{break-inside:avoid}.emp-related{break-inside:auto}}
 
+/* 11.6: شيل سطر «فارسلي · الرئيسية» الصغير فوق العنوان — العنوان الكبير بس */
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
 html[data-mode="app"] body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -1372,7 +1393,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
   </aside>
   <div class="content">
     <div class="topbar">
-      <div class="topbar-title"><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
+      <div class="topbar-title"><div><h2 id="pageTitle">الرئيسية</h2></div></div>
       <div class="topbar-actions"><span class="autosave-status noprint" id="autoSaveStatus" role="status" aria-live="polite">✓ الحفظ التلقائي شغال</span><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
     </div>
 <main>
@@ -1759,7 +1780,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn" onclick="saveVoucher(false)">حفظ السند</button>
-        <button class="btn alt" onclick="saveVoucher(true)">حفظ وطباعة السند 🖨️</button>
+        <button class="btn alt" onclick="saveVoucher(true)">حفظ وطباعة / PDF السند 🖨️</button>
       </div>
       <p class="muted">ربط السند بفاتورة يحدّث حالة دفعها عند اكتمال المبلغ، ولا يكرر الإيراد/المصروف في الحسابات. سند الصرف المستقل المرحّل يظهر في «المصروفات» ببنده وخيار خاضع/غير خاضع (مبلغ السند شامل الضريبة لو خاضع)، وسند القبض المستقل المرحّل يظهر في الإيرادات.</p>
     </div>
@@ -1914,7 +1935,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <p class="muted">الكشف يجمع الرصيد الافتتاحي والحركات قبل فترة العرض، ثم الفواتير والسندات أو سطور القيود داخل الفترة، برصيد جارٍ بعد كل حركة.</p>
     </div>
     <div class="grid" id="statementStats"></div>
-    <div class="card"><h2 id="statementTitle">كشف الحساب</h2><div id="statementList" style="overflow-x:auto"></div></div>
+    <div class="card" data-report-card><h2 id="statementTitle">كشف الحساب</h2><div id="statementList" style="overflow-x:auto"></div></div>
   </section>
 
   <!-- التقارير -->
@@ -1996,7 +2017,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <p class="muted">المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة، مقسمة على أربعة أرباع: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
     </div>
     <div class="grid" id="vatStats"></div>
-    <div class="card"><div id="vatReturnList" style="overflow-x:auto"></div></div>
+    <div class="card" data-report-card><h2>تفاصيل الإقرار الضريبي</h2><div id="vatReturnList" style="overflow-x:auto"></div></div>
   </section>
 
   <!-- بيانات المنشأة -->
@@ -2216,7 +2237,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.5 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.7 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2491,7 +2512,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.5</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.7</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -2956,7 +2977,6 @@ function showTab(t){
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
   document.getElementById("pageTitle").textContent=TAB_LABELS[t]||t;
-  const pg=document.getElementById("pageGroup");if(pg)pg.textContent="فارسلي · "+(TAB_GROUPS[t]||"");
   openNavGroup(["settings","users","trials"].includes(t)?"org":"");
   window.scrollTo({top:0});
   renderAll();syncBackBtn();
@@ -4257,6 +4277,7 @@ function printDocument(title,bodyHtml){
     [st.mobile||st.phone,st.email,st.website].filter(Boolean).join(" · ")].filter(Boolean);
   const mainBank=(db.banks||[]).find(b=>b.main)||(db.banks||[])[0];
   const bankLine=mainBank&&mainBank.iban?`للتحويل البنكي: ${esc(mainBank.bank)} — ${esc(mainBank.accountName||co)} — آيبان <span class="mono">${esc(mainBank.iban)}</span><br>`:"";
+  const horseLogo=document.querySelector(".masthead .horse-logo")?.src||"";
   const printedAt=new Date().toLocaleString("ar-EG",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
   document.getElementById("printArea").innerHTML=`
    <div class="print-doc">
@@ -4264,7 +4285,7 @@ function printDocument(title,bodyHtml){
       <div class="brand">${st.logo?`<img src="${st.logo}" alt="شعار المنشأة">`:""}
         <div><div class="co">${esc(co)}</div><div class="meta">${meta.map(esc).join("<br>")}</div></div></div>
       <div><div class="doc-title">${esc(title)}</div><div class="meta">تاريخ الطباعة: ${esc(printedAt)}</div></div>
-      <div class="app-brand"><svg role="img" aria-label="شعار فارسلي"><use href="#fareslylogo"/></svg><span>فارسلي · Faresly</span></div>
+      <div class="app-brand">${horseLogo?`<img src="${horseLogo}" alt="شعار فارسلي الحصان فوق الكتاب">`:""}<span>فارسلي · Faresly</span></div>
     </div>
     ${bodyHtml}
     <div class="print-foot">${bankLine}طُبع من تطبيق «فارسلي». الأرقام من البيانات المسجلة في التطبيق وتتراجع مع المحاسب قبل الاعتماد الرسمي أو تقديم أي إقرار.</div>
@@ -4314,6 +4335,7 @@ function printInvoice(id){
     <tr><th>تاريخ الفاتورة</th><td>${esc(i.date||"—")}</td></tr>
     <tr><th>تاريخ الاستحقاق</th><td>${esc(i.due||"—")}</td></tr>
     <tr><th>البند / الوصف</th><td>${esc(i.category||"—")}</td></tr>
+    ${i.project?`<tr><th>المشروع</th><td>${esc(i.project)}</td></tr>`:""}
     <tr><th>حالة الدفع</th><td>${i.paid?"مدفوعة / محصلة":"غير مدفوعة"}</td></tr>
    </table>
    <h3>المبالغ</h3>
@@ -4382,7 +4404,7 @@ function renderSuppliers(){
     <td>${esc(sup.taxNumber||"—")}<div class="muted">${esc(sup.cr||"")}</div><div class="muted">${esc(sup.iban||"")}</div></td>
     <td>${money(b.purchases)}</td><td>${money(b.paid)}</td>
     <td><b class="${b.balance>0?"red":"green"}">${money(b.balance)}</b></td>
-    <td class="noprint"><button class="btn alt small" onclick="printSupplierStatement('${sup.id}')">🖨️ كشف حساب</button>
+    <td class="noprint"><button class="btn alt small" onclick="printSupplierStatement('${sup.id}')">🖨️ كشف حساب / PDF</button>
     <button class="btn alt small" onclick="editSupplier('${sup.id}')">تعديل</button>
     <button class="btn danger small" onclick="deleteSupplier('${sup.id}')">حذف</button></td></tr>`}).join("")}</table>`
    :`<p class="muted">مفيش موردين مطابقين. ضيف أول مورد من فوق.</p>`;
@@ -4393,7 +4415,7 @@ function renderSuppliers(){
     <td><b>${esc(v.party)}</b><div class="muted">${v.partyType==="supplier"?"مورد":v.partyType==="customer"?"عميل":"جهة أخرى"}</div></td>
     <td><b>${money(v.amount)}</b></td><td>${esc(v.method||"")}<div class="muted">${esc(v.ref||"")}</div></td>
     <td>${esc(v.notes||"—")}${v.invoiceId?'<div class="muted">مربوط بفاتورة</div>':""}${v.posted?'<div class="muted">مرحّل للحسابات</div>':""}</td>
-    <td class="noprint"><button class="btn alt small" onclick="printVoucher('${v.id}')">🖨️ طباعة</button>
+    <td class="noprint"><button class="btn alt small" onclick="printVoucher('${v.id}')">🖨️ طباعة / PDF</button>
     <button class="btn danger small" onclick="deleteVoucher('${v.id}')">حذف</button></td></tr>`).join("")}
    <tr><td colspan="3"><b>إجمالي المعروض</b></td><td><b>${money(rows.reduce((s,v)=>s+Number(v.amount||0),0))}</b></td><td colspan="3"></td></tr></table>`
    :`<p class="muted">مفيش سندات في الشهر ده.</p>`;
@@ -4487,6 +4509,8 @@ function printVoucher(id){
     <tr><th>المبلغ</th><td colspan="3"><b style="font-size:19px">${money(v.amount)}</b><div class="muted">${esc(amountInWords(v.amount))}</div></td></tr>
     <tr><th>طريقة الدفع</th><td>${esc(v.method||"—")}</td><th>المرجع</th><td>${esc(v.ref||"—")}</td></tr>
     ${inv?`<tr><th>مقابل فاتورة</th><td colspan="3">${esc(inv.number||"—")} بتاريخ ${esc(inv.date)} — إجماليها ${money(invTotal(inv))}</td></tr>`:""}
+    ${v.project?`<tr><th>المشروع</th><td colspan="3">${esc(v.project)}</td></tr>`:""}
+    ${v.category?`<tr><th>البند</th><td colspan="3">${esc(v.category)}${v.taxable?" — خاضع للضريبة "+(v.vatRate||0)+"%":""}</td></tr>`:""}
     <tr><th>وذلك عن</th><td colspan="3">${esc(v.notes||"—")}</td></tr>
    </table>
    <div class="sign-row"><div>${isReceipt?"توقيع المستلم":"توقيع المستفيد"}</div><div>المحاسب</div><div>اعتماد الإدارة</div></div>`);
@@ -4759,7 +4783,7 @@ function renderJournal(){
     return `<div class="card" style="margin-bottom:10px">
      <div class="row"><b style="flex:1">${esc(j.number)} — ${esc(j.description)}</b><span class="muted">${esc(j.date)}</span>
       ${Math.abs(debit-credit)<0.005?'<span class="badge b-green">متوازن ✓</span>':'<span class="badge b-red">غير متوازن</span>'}
-      <button class="btn alt small noprint" onclick="printJournalEntry('${j.id}')">🖨️ طباعة</button>
+      <button class="btn alt small noprint" onclick="printJournalEntry('${j.id}')">🖨️ طباعة / PDF</button>
       <button class="btn alt small noprint" onclick="editJournalEntry('${j.id}')">تعديل</button>
       <button class="btn danger small noprint" onclick="deleteJournalEntry('${j.id}')">حذف</button></div>
      <div class="muted">${j.ref?"المرجع: "+esc(j.ref)+" • ":""}${j.party?"الجهة: "+esc(j.party)+" • ":""}${j.costCenter?"مركز التكلفة: "+esc(j.costCenter):""}</div>
@@ -4924,7 +4948,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.5":"Version 11.5",
+"الدولة":"Country","الإصدار 11.7":"Version 11.7",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5445,7 +5469,7 @@ function renderLetterRequests(){
     ${done.map(r=>`<tr><td><b>${esc(empName(r.empId))}</b>${r.decidedBy?`<div class="muted">القرار: ${esc(r.decidedBy)}${r.decidedAt?" · "+esc(r.decidedAt):""}</div>`:""}</td>
     <td>${LETTER_LABEL[r.type]||esc(r.type)}</td><td>${esc(r.purpose||"—")}</td>
     <td>${r.status==="approved"?'<span class="badge b-green">معتمد</span>':'<span class="badge b-red">مرفوض</span>'}</td>
-    <td class="noprint">${r.status==="approved"?`<button class="btn alt small" onclick="printLetter('${r.id}')">🖨️ طباعة</button>`:""}</td></tr>`).join("")}</table>`:"";
+    <td class="noprint">${r.status==="approved"?`<button class="btn alt small" onclick="printLetter('${r.id}')">🖨️ طباعة / PDF</button>`:""}</td></tr>`).join("")}</table>`:"";
 }
 function setLetterRequest(id,status){
   if(!canApproveLeaves()){alert("اعتماد الطلبات للمالك أو المدير أو الموارد البشرية بس");return}
@@ -5689,7 +5713,7 @@ function reportTitleOf(card){
   return (card.querySelector("h2")?.textContent||"تقرير فارسلي").replace(/\s+/g," ").trim();
 }
 function exportReportCardExcel(btn){
-  try{renderReports()}catch(e){}
+  if(btn.closest('#tab-reports'))try{renderReports()}catch(e){}
   const card=btn.closest(".card");if(!card)return;
   const title=reportTitleOf(card);
   const rows=[[title],[db.settings.company||""],["تاريخ التصدير",iso(today())],[],...reportRowsFrom(card)];
@@ -5697,7 +5721,7 @@ function exportReportCardExcel(btn){
 }
 function printReportCard(btn,mode){
   if(mode==="pdf")reportPdfHint();
-  try{renderReports()}catch(e){}
+  if(btn.closest('#tab-reports'))try{renderReports()}catch(e){}
   const card=btn.closest(".card");if(!card)return;
   const title=reportTitleOf(card);
   const clone=card.cloneNode(true);
@@ -5730,6 +5754,7 @@ function exportReportExcel(){
 }
 const _renderReportsExport=renderReports;
 renderReports=function(){_renderReportsExport();ensureReportExportButtons()};
+ensureReportExportButtons();
 try{
   const _repObs=new MutationObserver(()=>ensureReportExportButtons());
   const _repTab=document.getElementById("tab-reports");
