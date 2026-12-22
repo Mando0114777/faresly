@@ -1357,12 +1357,129 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:420px){.home-service-box .service-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* 11.6: شيل سطر «فارسلي · الرئيسية» الصغير فوق العنوان — العنوان الكبير بس */
+/* ===== 12.7: داخلي هادئ زي صور أحمد — عمود رمادي غامق، محتوى فاتح، بطاقات بيضاء بسيطة، أيقونات صغيرة ===== */
+body{background:#f4f6f8}
+.content{background:#f4f6f8}
+.sidebar{background:#32383e;border-left:0;box-shadow:none;color:#e9ecef;padding:18px 16px}
+.masthead{display:flex;align-items:center;gap:10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px;margin-bottom:12px}
+.masthead .brand-mark.horse-logo{width:42px;height:42px;margin:0;border-radius:8px;object-fit:cover}
+.masthead h1{font-family:var(--sans);font-size:23px;font-weight:800;margin:0;color:#fff}
+.company-card{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;padding:10px 4px 14px;margin-bottom:12px}
+.company-card:hover{background:rgba(255,255,255,.06)}
+.avatar{width:38px;height:38px;font-family:var(--sans);font-size:17px;background:#495057;color:#fff;border:0}
+.company-card .who b{font-family:var(--sans);font-size:16px}
+.nav-title{font-family:var(--sans);font-size:12px;letter-spacing:0;color:#adb5bd;border-bottom:0;padding-bottom:4px}
+nav#tabs button{font-family:var(--sans);font-size:14.5px;color:#dee2e6;border-radius:4px;padding:9px 10px;margin-bottom:2px;align-items:center}
+nav#tabs button .no{color:#868e96;font-size:10.5px}
+nav#tabs button .ic,#tabs button[data-tab="home"] .ic{font-size:15px;line-height:1}
+nav#tabs button:hover{color:#fff;background:rgba(255,255,255,.07);padding-right:10px}
+nav#tabs button.active{background:rgba(255,255,255,.13);border-right:3px solid #69b58c;color:#fff;font-weight:700}
+.nav-group.org{background:transparent;border:0;font-family:var(--sans);font-size:14.5px}
+.nav-group small{color:#adb5bd}
+.side-alerts-wrap,.side-stats-wrap{border-top:1px solid rgba(255,255,255,.14)}
+.side-alerts-title,.side-stats-title{font-family:var(--sans);font-size:15px;color:#e9ecef}
+.side-alert{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-inline-start:3px solid #d99a4e;border-radius:5px;padding:9px 10px}
+.side-alert.expired{border-inline-start-color:#d66;background:rgba(214,102,102,.12)}
+.side-alert:hover{background:rgba(255,255,255,.11)}
+.side-alert span{color:#ced4da}
+.side-alerts-empty{background:rgba(105,181,140,.14);border:1px solid rgba(105,181,140,.35);border-radius:5px;color:#c8e6d2}
+.side-alerts-more{background:#495057;color:#fff;border-radius:5px}
+#stats.side-stats{gap:7px}
+#stats.side-stats .card{background:#fff;border:1px solid #e3e6ea;border-top:3px solid #868e96;border-radius:6px;padding:10px 5px 8px;color:#343a40;box-shadow:none;min-height:70px}
+#stats.side-stats .card:before{display:none}
+#stats.side-stats .card:nth-child(1){background:#fff;border-top-color:#4c9a6c}
+#stats.side-stats .card:nth-child(2){background:#fff;border-top-color:#c96a6a}
+#stats.side-stats .card:nth-child(3){background:#fff;border-top-color:#d99a4e}
+#stats.side-stats .card:nth-child(4){background:#fff;border-top-color:#b7a15a}
+#stats.side-stats .card:nth-child(5){background:#fff;border-top-color:#b07a94}
+#stats.side-stats .card:nth-child(6){background:#fff;border-top-color:#6a93ad}
+#stats.side-stats .card:nth-child(7){background:#fff;border-top-color:#7d7396}
+#stats.side-stats .card:nth-child(8){background:#fff;border-top-color:#5f9791}
+#stats.side-stats .stat{font-family:var(--sans);font-size:19px;font-weight:800;color:#343a40}
+#stats.side-stats .stat.red{color:#b94a48}#stats.side-stats .stat.orange{color:#b8732f}#stats.side-stats .stat.green{color:#35705a}
+#stats.side-stats .label{font-size:11.5px;color:#6c757d;font-weight:600}
+#stats.side-stats .open-hint{color:#868e96;font-size:10px}
+#stats.side-stats button.card:hover{filter:none;background:#f8f9fa;transform:none}
+.topbar{background:#fff;border-bottom:1px solid #dee2e6;border-radius:0;box-shadow:none;color:#343a40;padding-top:12px;padding-bottom:10px}
+.topbar h2{font-family:var(--sans);font-size:24px;font-weight:800;color:#343a40;text-shadow:none}
+.topbar .date{color:#868e96}
+.autosave-status{background:#eaf4ee;color:#35705a;border-color:#cbe3d4;font-size:12px;padding:5px 10px}
+.logout-btn{background:#fff;color:#b94a48;border:1px solid #dfb3b1;border-radius:5px;padding:7px 16px;font-size:14px;box-shadow:none}
+.logout-btn:hover{background:#fdf1f0}
+main section>.card,main .card{background:#fff;border:1px solid #e3e6ea;border-inline-start:1px solid #e3e6ea;border-radius:6px;box-shadow:0 1px 3px rgba(52,58,64,.05);padding:18px}
+main .card h2{font-family:var(--sans);font-size:19px;font-weight:800;color:#343a40;border-bottom:1px solid #e9ecef}
+main .grid .card{border:1px solid #e3e6ea;border-top:3px solid #868e96;border-radius:6px}
+.stat{font-family:var(--sans)}
+.home-service-box{background:#fff;border:1px solid #e3e6ea;border-radius:6px;box-shadow:0 1px 3px rgba(52,58,64,.05)}
+.hsb-head{padding:14px 18px 12px;color:#343a40;background:#fff;border-bottom:1px solid #e9ecef}
+.hsb-head:before{display:none}
+.home-service-box.labor .hsb-head,.home-service-box.accounts .hsb-head,.home-service-box.properties .hsb-head{background:#fff;border-bottom:1px solid #e9ecef}
+.hsb-head h3{font-family:var(--sans);font-size:19px;font-weight:800;color:#343a40}
+.hsb-head p{font-size:13px;color:#6c757d}
+.home-service-box .service-grid{gap:9px;padding:14px}
+.home-service-box .service-grid button{min-height:54px}
+.section-entry{border-radius:6px;padding:18px;box-shadow:none}
+.section-entry:before{display:none}
+.section-entry.labor,.section-entry.accounts{background:#fff;border:1px solid #e3e6ea;color:#343a40}
+.section-entry b{font-family:var(--sans);font-size:20px}
+.section-entry span{color:#6c757d}
+.section-entry em{background:#f1f3f5;border:1px solid #dee2e6;color:#495057}
+.section-services{background:#fff;border:1px solid #e3e6ea;border-radius:6px;box-shadow:none;padding:14px}
+.service-grid{gap:9px}
+.service-grid button{background:#fff;border:1px solid #e3e6ea;border-radius:6px;padding:10px 12px;color:#343a40;font-weight:700;font-size:14.5px;box-shadow:none}
+.service-grid button:hover{background:#f4f7f5;border-color:#b9cdc2;transform:none}
+.service-grid .ic{width:30px;height:30px;font-size:15px;color:#495057;background:#eef1f4;box-shadow:none}
+.service-grid button:nth-child(4n+2) .ic{background:#eaf4ee}
+.service-grid button:nth-child(4n+3) .ic{background:#f7f0dd}
+.service-grid button:nth-child(4n) .ic{background:#eaf0f5}
+main input,main select,main textarea{border:1px solid #ced4da;border-radius:4px;background:#fff}
+main input:focus,main select:focus,main textarea:focus{outline:2px solid rgba(74,111,165,.25);border-color:#8aa5c4}
+main .btn{border-radius:5px;background:#35705a;border-color:#35705a;box-shadow:none;font-weight:700}
+main .btn:hover{background:#2c5f4c}
+main .btn.alt{background:#fff;color:#495057;border:1px solid #ced4da}
+main .btn.alt:hover{background:#f1f3f5}
+main .btn.danger{background:#b94a48;border-color:#b94a48}
+main th{background:#eef1f4;color:#495057;font-family:var(--sans);font-size:14px;border-bottom:1px solid #dee2e6}
+main tbody tr:nth-child(even){background:#f8f9fa}
+main tbody tr:hover{background:#eef3f7}
+.badge{background:#eef1f4;color:#495057}
+.emp-section{border:1px solid #e3e6ea;border-radius:6px;background:#fff}
+.emp-section:nth-child(even){background:#fbfcfd;border-color:#e3e6ea}
+.emp-sec-no{background:#495057;color:#fff;border:0}
+.trial-banner{background:#fff;border:1px solid #e3e6ea;border-inline-start:4px solid #4c9a6c;border-radius:6px;box-shadow:none;color:#343a40}
+.trial-banner b{font-family:var(--sans);font-size:18px;color:#343a40}
+.trial-banner span{color:#6c757d;opacity:1}
+.trial-alert{border:1px solid #ecd9ae;background:#fdf8ec;border-radius:6px;box-shadow:none}
+.request-card{border-radius:6px;border-inline-start:3px solid #d99a4e}
+.phone-nav{background:#32383e;border-top:0;border-radius:0;box-shadow:0 -2px 10px rgba(52,58,64,.18)}
+.phone-nav button{border-radius:4px;color:#dee2e6;font-size:12px;min-height:54px}
+.phone-nav button .ic{font-size:19px}
+.phone-nav button.active{color:#fff;background:rgba(255,255,255,.14)}
+.phone-nav .open-count{background:#d99a4e;color:#343a40}
+.open-pages-sheet{background:#fff;border-top:1px solid #dee2e6;border-radius:12px 12px 0 0;box-shadow:0 -8px 24px rgba(52,58,64,.18)}
+.open-pages-sheet h3{font-family:var(--sans);font-size:20px;color:#343a40}
+.open-pages-grid button{border:1px solid #e3e6ea;border-radius:6px;padding:11px;min-height:50px;font-size:14.5px}
+.open-pages-grid button.current{border-color:#69b58c;background:#eef6f1}
+.open-pages-grid .ic{font-size:16px}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float{background:#2e7d5b;border:0;box-shadow:0 4px 14px rgba(46,125,91,.30);font-size:13.5px}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float .wa-ic{width:28px;height:28px}
+footer{border-top:1px solid #dee2e6;color:#868e96}
+@media(max-width:900px){
+ .sidebar{border-bottom:0;padding:10px 12px}
+ .masthead{display:none}
+ #stats.side-stats .card{min-height:58px;border-radius:6px}
+ #stats.side-stats .stat{font-size:16px}
+ .hsb-head h3{font-size:18px}
+ .home-service-box .service-grid{padding:11px}
+ .home-service-box .service-grid button{min-height:52px}
+}
+@media print{body,.content{background:#fff}main .card,main section>.card{box-shadow:none}}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
-html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
-html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
-html[data-mode="desktop"] main{max-width:1560px;padding:30px 40px 48px}
-html[data-mode="desktop"] .topbar{padding:16px 40px 12px}
+html[data-mode="desktop"] .shell{grid-template-columns:262px minmax(0,1fr)}
+html[data-mode="desktop"] .sidebar{padding:18px 16px}
+html[data-mode="desktop"] main{max-width:1560px;padding:24px 30px 44px}
+html[data-mode="desktop"] .topbar{padding:12px 30px 10px}
 html[data-mode="desktop"] .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 html[data-mode="desktop"] .form{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 html[data-mode="desktop"] .service-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
@@ -1371,7 +1488,7 @@ html[data-mode="desktop"] table{font-size:15px}
 html[data-mode="desktop"] .card{padding:22px}
 html[data-mode="desktop"] footer{margin:0 40px}
 html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,html[data-mode="desktop"] .app-scrim{display:none!important}
-@media(max-width:1100px){html[data-mode="desktop"] .shell{grid-template-columns:270px minmax(0,1fr)}html[data-mode="desktop"] main{padding:24px 24px 40px}}
+@media(max-width:1100px){html[data-mode="desktop"] .shell{grid-template-columns:238px minmax(0,1fr)}html[data-mode="desktop"] main{padding:24px 24px 40px}}
 /* 11.4: نسخة الموقع على الجوال — إلغاء عمود الكمبيوتر صراحة حتى لا تتكبر الصفحة ولا تتقص */
 @media(max-width:900px){
  html[data-mode="desktop"] .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;width:100%!important;max-width:100%!important}
@@ -2412,7 +2529,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.6 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.7 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2696,7 +2813,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.6</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.7</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -5660,7 +5777,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.6":"Version 12.6",
+"الدولة":"Country","الإصدار 12.7":"Version 12.7",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
