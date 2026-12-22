@@ -1475,6 +1475,20 @@ footer{border-top:1px solid #dee2e6;color:#868e96}
 }
 @media print{body,.content{background:#fff}main .card,main section>.card{box-shadow:none}}
 
+/* ===== 12.10: الحسابات وإدارة الموظفين قوائم منسدلة — في العمود الجانبي وفي مربعي الرئيسية ===== */
+nav#tabs button.nav-group.labor,nav#tabs button.nav-group.accounts{background:transparent;border:0;font-family:var(--sans);font-size:14.5px;font-weight:700;color:#dee2e6;margin:2px 0;padding:9px 10px;border-radius:4px;box-shadow:none}
+nav#tabs button.nav-group.labor:hover,nav#tabs button.nav-group.accounts:hover{background:rgba(255,255,255,.07);color:#fff;filter:none;padding-right:10px}
+nav#tabs button.nav-group.labor.open,nav#tabs button.nav-group.accounts.open{background:rgba(255,255,255,.13);color:#fff}
+nav#tabs .nav-submenu button{padding-inline-start:26px;font-size:13.5px}
+nav#tabs .nav-submenu button.active{font-weight:800}
+.hsb-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:right;cursor:pointer;border:0;border-bottom:1px solid #e9ecef;font-family:inherit}
+.hsb-toggle .hsb-head-text{display:block;min-width:0}
+.hsb-toggle .hsb-chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#eef1f4;color:#495057;display:inline-flex;align-items:center;justify-content:center;font-size:16px;transition:transform .2s}
+.home-service-box.collapsed .hsb-toggle .hsb-chev{transform:rotate(-90deg)}
+.home-service-box.collapsed .service-grid{display:none!important}
+.home-service-box.collapsed .hsb-toggle{border-bottom:0}
+@media(max-width:900px){nav#tabs button.nav-group.labor,nav#tabs button.nav-group.accounts{flex:1 1 auto;width:auto!important;text-align:center}nav#tabs .nav-submenu button{padding-inline-start:10px}}
+
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:262px minmax(0,1fr)}
 html[data-mode="desktop"] .sidebar{padding:18px 16px}
@@ -1534,6 +1548,28 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     <div class="nav-title">أقسام المؤسسة</div>
     <nav id="tabs">
       <button data-tab="home" class="active"><span class="no">01</span><span class="ic">🏠</span> الرئيسية</button>
+      <button type="button" class="nav-group labor" data-navgroup="labor" aria-expanded="false" aria-haspopup="true" onclick="toggleNavGroup('labor')">👥 إدارة الموظفين<span class="chev">▾</span><small>اضغط عشان تفتح: العمال والوثائق والرواتب والإجازات والحضور والعهد</small></button>
+      <div class="nav-submenu" data-submenu="labor">
+      <button data-tab="employees" data-group="labor"><span class="ic">👥</span> العمال</button>
+      <button data-tab="docs" data-group="labor"><span class="ic">📄</span> الوثائق والتنبيهات</button>
+      <button data-tab="payroll" data-group="labor"><span class="ic">💰</span> الرواتب</button>
+      <button data-tab="leaves" data-group="labor"><span class="ic">🌴</span> الإجازات وطلبات الخطابات</button>
+      <button data-tab="attendance" data-group="labor"><span class="ic">🕘</span> الحضور والإضافي</button>
+      <button data-tab="custody" data-group="labor"><span class="ic">🧰</span> العهد والأصول</button>
+      </div>
+      <button type="button" class="nav-group accounts" data-navgroup="accounts" aria-expanded="false" aria-haspopup="true" onclick="toggleNavGroup('accounts')">🧮 الحسابات<span class="chev">▾</span><small>اضغط عشان تفتح: الفواتير والمصروفات والسندات والمخزون والقيود والتقارير والضريبة</small></button>
+      <div class="nav-submenu" data-submenu="accounts">
+      <button data-tab="sales" data-group="accounts"><span class="ic">🧾</span> فواتير الإيرادات</button>
+      <button data-tab="purchases" data-group="accounts"><span class="ic">🛒</span> فواتير المشتريات</button>
+      <button data-tab="expenses" data-group="accounts"><span class="ic">💸</span> المصروفات</button>
+      <button data-tab="suppliers" data-group="accounts"><span class="ic">🏭</span> الموردين والسندات</button>
+      <button data-tab="customers" data-group="accounts"><span class="ic">🤝</span> العملاء</button>
+      <button data-tab="inventory" data-group="accounts"><span class="ic">📦</span> المخزون</button>
+      <button data-tab="journal" data-group="accounts"><span class="ic">📒</span> القيود اليومية</button>
+      <button data-tab="statement" data-group="accounts"><span class="ic">🧾</span> كشف حساب</button>
+      <button data-tab="reports" data-group="accounts"><span class="ic">📊</span> التقارير</button>
+      <button data-tab="vat" data-group="accounts"><span class="ic">🧾</span> الإقرار الضريبي</button>
+      </div>
       <button type="button" class="nav-group org" data-navgroup="org" aria-expanded="false" onclick="toggleNavGroup('org')">🏢 إدارة المنشأة<span class="chev">▾</span><small>اضغط عشان تفتح: بيانات المنشأة والمستخدمين والصلاحيات</small></button>
       <div class="nav-submenu" data-submenu="org">
       <button data-tab="settings" data-group="org"><span class="no">02</span><span class="ic">🏢</span> بيانات المنشأة</button>
@@ -1560,7 +1596,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   <section id="tab-home">
     <div class="home-service-boxes noprint">
     <div class="home-service-box labor" data-section-card="labor" id="services-labor">
-      <div class="hsb-head"><h3>👥 خدمات إدارة الموظفين</h3><p>العمال والوثائق والتنبيهات والرواتب والإجازات والحضور والعهد — اختار الخدمة اللي عايزها.</p></div>
+      <button type="button" class="hsb-head hsb-toggle" data-home-toggle="labor" aria-expanded="true" onclick="toggleHomeServices('labor')"><span class="hsb-head-text"><h3>👥 خدمات إدارة الموظفين</h3><p>العمال والوثائق والتنبيهات والرواتب والإجازات والحضور والعهد — اضغط عشان تفتح أو تقفل القائمة، واختار الخدمة اللي عايزها.</p></span><span class="hsb-chev" aria-hidden="true">▾</span></button>
       <div class="service-grid">
         <button onclick="goTab('employees')"><span class="ic">👥</span> العمال</button>
         <button onclick="goTab('docs')"><span class="ic">📄</span> الوثائق والتنبيهات</button>
@@ -1571,7 +1607,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
     </div>
     <div class="home-service-box accounts" data-section-card="accounts" id="services-accounts">
-      <div class="hsb-head"><h3>🧮 خدمات الحسابات</h3><p>الإيرادات والمشتريات والمصروفات والسندات والمخزون والقيود والتقارير — اختار الخدمة اللي عايزها.</p></div>
+      <button type="button" class="hsb-head hsb-toggle" data-home-toggle="accounts" aria-expanded="true" onclick="toggleHomeServices('accounts')"><span class="hsb-head-text"><h3>🧮 خدمات الحسابات</h3><p>الإيرادات والمشتريات والمصروفات والسندات والمخزون والقيود والتقارير — اضغط عشان تفتح أو تقفل القائمة، واختار الخدمة اللي عايزها.</p></span><span class="hsb-chev" aria-hidden="true">▾</span></button>
       <div class="service-grid">
         <button onclick="goTab('sales')"><span class="ic">🧾</span> فواتير الإيرادات</button>
         <button onclick="goTab('purchases')"><span class="ic">🛒</span> فواتير المشتريات</button>
@@ -2543,7 +2579,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.10 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2827,7 +2863,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.10</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3389,7 +3425,7 @@ function showTab(t){
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
   document.getElementById("pageTitle").textContent=TAB_LABELS[t]||t;
-  openNavGroup(["settings","users","trials"].includes(t)?"org":"");
+  openNavGroup(["employees","docs","payroll","leaves","attendance","custody"].includes(t)?"labor":["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"].includes(t)?"accounts":["settings","users","trials"].includes(t)?"org":"");
   window.scrollTo({top:0});
   renderAll();syncBackBtn();
 }
@@ -3436,6 +3472,13 @@ function toggleNavGroup(g){
     m.classList.remove("open");
     const h=document.querySelector('[data-navgroup="'+g+'"]');if(h){h.classList.remove("open");h.setAttribute("aria-expanded","false")}
   }else openNavGroup(g);
+}
+/* 12.10: مربعا إدارة الموظفين والحسابات في الرئيسية قائمتان منسدلتان تفتح وتقفل بالضغط على العنوان */
+function toggleHomeServices(g){
+  const box=document.getElementById("services-"+g);if(!box)return;
+  const collapsed=box.classList.toggle("collapsed");
+  const head=box.querySelector("[data-home-toggle]");
+  if(head)head.setAttribute("aria-expanded",collapsed?"false":"true");
 }
 function openSectionServices(g){
   const panel=document.getElementById("services-"+g);
@@ -5791,7 +5834,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.9":"Version 12.9",
+"الدولة":"Country","الإصدار 12.10":"Version 12.10",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
