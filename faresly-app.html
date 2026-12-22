@@ -1566,6 +1566,38 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
 .app-sheet .sheet-grid button{display:flex;align-items:center;gap:9px;text-align:right;background:#fff;border:1px solid #e3e6ea;border-radius:6px;padding:11px 12px;font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:52px}
 .app-sheet .sheet-grid .ic{font-size:16px}
 @media print{.app-bottomnav,.app-sheet,.app-scrim{display:none!important}html[data-mode="app"] .content{padding-bottom:0}}
+/* ===== 12.19: صفحة دخول التطبيق مختصرة — بلا شريط جانبي ولا غلاف مجلة ===== */
+html[data-mode="app"] body:has(>#loginOverlay:not(.hidden)) .shell,
+html[data-mode="app"] body:has(>#loginOverlay:not(.hidden)) .sidebar,
+html[data-mode="app"] body:has(>#loginOverlay:not(.hidden)) .wa-float,
+html[data-mode="app"] body:has(>#loginOverlay:not(.hidden)) .phone-nav{display:none!important}
+html[data-mode="app"] #loginOverlay{background:linear-gradient(180deg,#f7f3ea,#efe9dc);padding:0 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+html[data-mode="app"] #loginOverlay::before{display:none!important}
+html[data-mode="app"] .login-topbar{width:calc(100% + 28px);margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;min-height:0;flex-wrap:nowrap;gap:10px}
+html[data-mode="app"] .login-links{display:none!important}
+html[data-mode="app"] .login-top-logo{width:42px;height:42px}
+html[data-mode="app"] .login-top-brand{gap:9px;flex:0 0 auto}
+html[data-mode="app"] .login-top-brand>span{display:block!important}
+html[data-mode="app"] .login-top-brand>span:last-child{white-space:nowrap}
+html[data-mode="app"] .login-top-brand b{font-size:23px}
+html[data-mode="app"] .login-top-brand>span:last-child>span{font-size:11px}
+html[data-mode="app"] .login-top-controls{margin-inline-start:auto;flex-wrap:nowrap;gap:6px;flex:0 1 auto;min-width:0}
+html[data-mode="app"] .login-country label{display:none}
+html[data-mode="app"] .login-country select{width:96px;max-width:96px;padding:6px 6px;font-size:12px}
+html[data-mode="app"] .lang-switch button{padding:6px 9px;font-size:12px}
+html[data-mode="app"] .login-wrap{display:block!important;max-width:430px;margin:22px auto 0}
+html[data-mode="app"] .cover-masthead,html[data-mode="app"] .cover-services,html[data-mode="app"] .cover-wa{display:none!important}
+html[data-mode="app"] .login-shell{margin:26px auto 0;max-width:430px}
+html[data-mode="app"] .login-box{padding:38px 22px 18px}
+html[data-mode="app"] .login-card-title{font-size:26px;margin-bottom:12px}
+html[data-mode="app"] .login-foot{display:block!important;text-align:center;padding:12px 0 4px}
+html[data-mode="app"] #loginPageSignup{max-width:430px;margin:18px auto;padding:18px 16px 22px}
+html[data-mode="app"] #loginPageSignup .page-hero .kicker,html[data-mode="app"] #loginPageSignup .page-hero p{display:none!important}
+html[data-mode="app"] #loginPageSignup .page-hero h2{font-size:26px;margin:6px 0 12px}
+html[data-mode="app"] #loginPageSignup .two-col{grid-template-columns:1fr!important}
+html[data-mode="app"] #loginPageSignup .two-col .panel:last-child{display:none!important}
+@media(max-width:380px){html[data-mode="app"] .login-top-brand>span:last-child>span{display:none}html[data-mode="app"] .login-country select{max-width:96px}}
+
 
 </style>
 
@@ -1623,6 +1655,18 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <button data-tab="statement" data-group="accounts"><span class="ic">🧾</span> كشف حساب</button>
       <button data-tab="reports" data-group="accounts"><span class="ic">📊</span> التقارير</button>
       <button data-tab="vat" data-group="accounts"><span class="ic">🧾</span> الإقرار الضريبي</button>
+      </div>
+      <button type="button" class="nav-group properties" data-navgroup="properties" aria-expanded="false" aria-haspopup="true" onclick="toggleNavGroup('properties')">🏡 المزارع والعقارات<span class="chev">▾</span><small>اضغط عشان تفتح: سكنية وتجارية ومزارع وإيجارات وعدادات وإبل وحلال</small></button>
+      <div class="nav-submenu" data-submenu="properties">
+      <button data-tab="propResidential" data-group="properties"><span class="ic">🏠</span> العقارات السكنية</button>
+      <button data-tab="propCommercial" data-group="properties"><span class="ic">🏢</span> العقارات التجارية</button>
+      <button data-tab="propFarms" data-group="properties"><span class="ic">🌾</span> المزارع</button>
+      <button data-tab="properties" data-group="properties"><span class="ic">🏡</span> كل العقارات والمزارع</button>
+      <button data-tab="leases" data-group="properties"><span class="ic">📜</span> الإيجارات والدفعات</button>
+      <button data-tab="meters" data-group="properties"><span class="ic">⚡</span> عدادات الكهربا والمية</button>
+      <button data-tab="propLabor" data-group="properties"><span class="ic">🧑‍🌾</span> عمالة العقارات والمزارع</button>
+      <button data-tab="propReport" data-group="properties"><span class="ic">📊</span> تقرير عمارة / عقار</button>
+      <button data-tab="camels" data-group="properties"><span class="ic">🐪</span> الإبل والحلال</button>
       </div>
       <button type="button" class="nav-group org" data-navgroup="org" aria-expanded="false" onclick="toggleNavGroup('org')">🏢 إدارة المنشأة<span class="chev">▾</span><small>اضغط عشان تفتح: بيانات المنشأة والمستخدمين والصلاحيات</small></button>
       <div class="nav-submenu" data-submenu="org">
@@ -1896,7 +1940,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <div class="muted" id="expPreview" style="align-self:center"></div>
         <select id="expMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="expNotes" placeholder="ملاحظات">
-        <input id="expProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
+        <input id="expProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList" oninput="syncProjectTaxable('expProject','expTaxable')" onchange="syncProjectTaxable('expProject','expTaxable')">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('expense')">حفظ المصروف</button></div>
       <p class="muted">خانة المصروفات غير المشتريات: سجّل هنا كل مصروف مالوش فاتورة مشتريات (إيجار، بنزين، رسوم، صيانة...) واختار خاضع للضريبة أو لا. فواتير المشتريات للفواتير الضريبية من الموردين، والمصروفات لباقي المصاريف، والاتنين مع الرواتب المدفوعة بيتحصروا في إجمالي مصروفات الشهر والتقرير من غير تكرار.</p>
@@ -1923,7 +1967,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="siAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('sales')">
         <select id="siTaxable" onchange="updateInvoicePreview('sales')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="siPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">محصلة / مدفوعة</option></select>
-        <input id="siProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
+        <input id="siProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList" oninput="syncProjectTaxable('siProject','siTaxable')" onchange="syncProjectTaxable('siProject','siTaxable')">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('sales')">حفظ الفاتورة</button><span class="muted" id="siVatHint"></span><b id="siPreview"></b></div>
     </div>
@@ -1941,10 +1985,11 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="incCategory" placeholder="بند الإيراد الآخر (إيجارات، عمولات، تعويضات...)" list="incCatList">
         <datalist id="incCatList"><option>إيجارات</option><option>عمولات</option><option>إيرادات أخرى</option></datalist>
         <input id="incParty" placeholder="العميل / الجهة" list="partyList">
-        <input id="incAmount" type="number" min="0" step="0.01" placeholder="المبلغ *">
+        <input id="incAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
+        <label class="muted">خاضع للضريبة؟<select id="incTaxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
         <select id="incMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="incNotes" placeholder="ملاحظات">
-        <input id="incProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
+        <input id="incProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList" oninput="syncProjectTaxable('incProject','incTaxable')" onchange="syncProjectTaxable('incProject','incTaxable')">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('income')">حفظ الإيراد الآخر</button></div>
       <p class="muted">الإيرادات اللي ليها فاتورة تتسجل فوق في «فواتير الإيرادات» بس، عشان ما تتكررش. هنا بس الإيراد اللي مالوش فاتورة، زي إيجار أو عمولة، وبيظهر مع فواتير الإيرادات في إجمالي إيرادات الشهر والتقرير.</p>
@@ -1971,7 +2016,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="piAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('purchases')">
         <select id="piTaxable" onchange="updateInvoicePreview('purchases')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="piPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">مدفوعة</option></select>
-        <input id="piProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList"><datalist id="projectList"></datalist>
+        <input id="piProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList" oninput="syncProjectTaxable('piProject','piTaxable')" onchange="syncProjectTaxable('piProject','piTaxable')"><datalist id="projectList"></datalist>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('purchases')">حفظ الفاتورة</button><span class="muted" id="piVatHint"></span><b id="piPreview"></b></div>
     </div>
@@ -2028,9 +2073,9 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="vRef" placeholder="رقم التحويل / الشيك / المرجع">
         <select id="vInvoice"></select>
         <input id="vNotes" placeholder="وذلك عن / البيان">
-        <input id="vProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
+        <input id="vProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList" oninput="syncProjectTaxable('vProject','vTaxable')" onchange="syncProjectTaxable('vProject','vTaxable')">
         <input id="vCategory" placeholder="بند المصروف / الإيراد عند الترحيل (إيجار، بنزين...)">
-        <label class="muted">خاضع للضريبة؟ (لسند الصرف المرحّل كمصروف)<select id="vTaxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
+        <label class="muted">خاضع للضريبة؟ (للسند المرحّل للحسابات)<select id="vTaxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
         <label class="muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vPost" style="width:auto"> ترحيل للحسابات (إيراد/مصروف) لو السند مش مربوط بفاتورة</label>
       </div>
       <div class="row" style="margin-top:12px">
@@ -2642,7 +2687,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.17 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.19 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2926,7 +2971,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.17</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.19</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3488,9 +3533,9 @@ function showTab(t){
   openPages=[t,...openPages.filter(x=>x!==t)];
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
-  document.getElementById("pageTitle").textContent=TAB_LABELS[t]||t;
-  openNavGroup(["employees","docs","payroll","leaves","attendance","custody"].includes(t)?"labor":["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"].includes(t)?"accounts":["settings","users","trials"].includes(t)?"org":"");
-  window.scrollTo({top:0});
+  document.getElementById("pageTitle").textContent=(typeof propTabTitleEn==="function"&&propTabTitleEn(t))||TAB_LABELS[t]||t;
+  openNavGroup(["employees","docs","payroll","leaves","attendance","custody"].includes(t)?"labor":["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"].includes(t)?"accounts":["propCommercial","propResidential","propFarms","properties","leases","meters","propLabor","propReport","propDetail","camels"].includes(t)?"properties":["settings","users","trials"].includes(t)?"org":"");
+  if(window.innerWidth<=900){const c=document.querySelector(".content");window.scrollTo({top:c?c.offsetTop:0})}else window.scrollTo({top:0});
   renderAll();syncBackBtn();
 }
 document.querySelectorAll("#tabs button[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -4190,11 +4235,19 @@ function saveTx(type){
   const ui=TX_UI[type],g=id=>document.getElementById(ui.p+id);
   const amount=Number(g("Amount").value||0);
   if(!g("Date").value||amount<=0){alert("اكتب التاريخ والمبلغ");return}
-  const taxable=type==="expense"&&g("Taxable")&&g("Taxable").value==="yes";
+  const taxable=!!(g("Taxable")&&g("Taxable").value==="yes");
   db.transactions.push({id:uid(),type,date:g("Date").value,category:g("Category").value.trim(),party:g("Party").value.trim(),project:(g("Project")?.value||"").trim(),propertyId:propIdByProject(g("Project")?.value),amount,taxable,vatRate:taxable?countryVatRate():0,method:g("Method").value,notes:g("Notes").value.trim()});
   g("Amount").value="";g("Party").value="";g("Notes").value="";if(type==="expense")updateExpensePreview();save();renderAll();
 }
-function deleteTx(id){if(confirm("حذف العملية؟")){db.transactions=db.transactions.filter(t=>t.id!==id);save();renderAll()}}
+function deleteTx(id){
+  if(!confirm("حذف العملية؟ لو مربوطة بدفعة إيجار أو عداد أو حلال أو سند، السجل المربوط بيها هيتحذف معاها عشان الربط ما يبوظش"))return;
+  db.transactions=db.transactions.filter(t=>t.id!==id);
+  db.rentPayments=(db.rentPayments||[]).filter(x=>x.txId!==id);
+  db.camelMoney=(db.camelMoney||[]).filter(x=>x.txId!==id);
+  (db.meterReadings||[]).forEach(r=>{if(r.txId===id){r.paid=false;r.txId=""}});
+  (db.vouchers||[]).forEach(v=>{if(db.transactions.every(t=>t.voucherId!==v.id))v.posted=false});
+  save();renderAll();
+}
 function exportTxCSV(type){
   const ui=TX_UI[type];
   const rows=[["التاريخ","النوع","البند","الجهة","قبل الضريبة","خاضع للضريبة","الضريبة","الإجمالي","طريقة الدفع","ملاحظات"],...db.transactions.filter(t=>t.type===type).map(t=>[t.date,ui.label,t.category,t.party,t.amount,t.taxable?"خاضع":"غير خاضع",txVat(t).toFixed(2),txTotal(t).toFixed(2),t.method,t.notes])];
@@ -4504,6 +4557,14 @@ function fillRepParties(){
 }
 /* ===== 10.2 تقرير مشروع محدد ===== */
 function propIdByProject(name){const n=String(name||"").trim();if(!n)return "";const x=(db.properties||[]).find(v=>v.name===n);return x?x.id:""}
+/* 12.18: اختيار عقار/مزرعة في أي نموذج حسابات يظبط خاضع/غير خاضع على تصنيفه:
+   السكني غير خاضع افتراضيًا، والتجاري والمزارع خاضعان — والمستخدم يقدر يغيّر بعدها. */
+function syncProjectTaxable(projectId,taxableId){
+  const proj=document.getElementById(projectId),tax=document.getElementById(taxableId);
+  if(!proj||!tax)return;
+  const x=(db.properties||[]).find(v=>v.name===String(proj.value||"").trim());
+  if(x)tax.value=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no";
+}
 function projectNames(){
   const names=new Set();
   (db.properties||[]).forEach(x=>{if(x.name)names.add(String(x.name).trim())});
@@ -5400,7 +5461,7 @@ function saveVoucher(printAfter){
   const invoiceId=vInvoice.value||"";
   const v={id:uid(),type:vType.value,date:vDate.value,number:vNumber.value.trim()||nextVoucherNumber(vType.value),
     partyType:vPartyType.value,supplierId:vPartyType.value==="supplier"?vSupplier.value:"",customerId:vPartyType.value==="customer"?vSupplier.value:"",party:vParty.value.trim(),
-    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),project:(document.getElementById("vProject")?.value||"").trim(),propertyId:propIdByProject(document.getElementById("vProject")?.value),taxable:vType.value==="payment"&&vTaxable.value==="yes",vatRate:vType.value==="payment"&&vTaxable.value==="yes"?countryVatRate():0,posted:false};
+    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),project:(document.getElementById("vProject")?.value||"").trim(),propertyId:propIdByProject(document.getElementById("vProject")?.value),taxable:vTaxable.value==="yes",vatRate:vTaxable.value==="yes"?countryVatRate():0,posted:false};
   db.vouchers.push(v);
   if(invoiceId){
     const inv=db.invoices.find(i=>i.id===invoiceId);
@@ -5910,7 +5971,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.17":"Version 12.17",
+"الدولة":"Country","الإصدار 12.19":"Version 12.19",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -6143,7 +6204,7 @@ const LOGIN_I18N={
 };
 const LOGIN_I18N_REV={};Object.entries(LOGIN_I18N).forEach(([ar,en])=>{if(!(en in LOGIN_I18N_REV))LOGIN_I18N_REV[en]=ar});
 function tLogin(ar){return loginLang==="en"?(LOGIN_I18N[ar]||ar):ar}
-function setLoginLang(lang){loginLang=lang==="en"?"en":"ar";safeSet("faresly_lang",loginLang);applyLoginLang()}
+function setLoginLang(lang){loginLang=lang==="en"?"en":"ar";safeSet("faresly_lang",loginLang);applyLoginLang();try{if(typeof currentUser!=="undefined"&&currentUser&&typeof showTab==="function")showTab(currentTab)}catch(e){}}
 function applyLoginLang(){
   const ov=document.getElementById("loginOverlay");if(!ov)return;
   ov.dir=loginLang==="en"?"ltr":"rtl";ov.lang=loginLang;
@@ -6759,7 +6820,7 @@ function propCategory(x){
  if(!x)return "commercial";
  if(PROP_CATS[x.category])return x.category;
  const k=String(x.kind||"");
- if(["مزرعة","أرض زراعية"].includes(k))return "farms";
+ if(["مزرعة","أرض زراعية","استراحة"].includes(k))return "farms";
  if(["شقة","فيلا","دور سكني","عمارة سكنية","عقار سكني"].includes(k))return "residential";
  return "commercial";
 }
@@ -6781,7 +6842,7 @@ function leaseInstallments(l){
     const due=addMonthsISO(l.start,i*step);
     if(l.end&&due>=l.end&&i>0)break;
     out.push({no:i+1,due,amount:total});
-    if(!l.end&&i>=11)break;
+    if(!l.end&&i+1>=Math.max(1,Math.round(12/step)))break;
   }
   return out;
 }
@@ -6860,10 +6921,12 @@ function renderProperties(){
 }
 function saveProperty(){
   if(!prName.value.trim()){alert("اكتب اسم العقار / المزرعة");return}
-  const cat=prKind.value==="مزرعة"||prKind.value==="أرض زراعية"?"farms":(document.getElementById("prCategory")?.value||"commercial");
-  db.properties.push({id:uid(),name:prName.value.trim(),category:cat,kind:prKind.value,city:prCity.value.trim(),district:prDistrict.value.trim(),address:prAddress.value.trim(),owner:prOwner.value.trim(),deed:prDeed.value.trim(),area:Number(prArea.value||0),units:Number(prUnits.value||0),status:prStatus.value,notes:prNotes.value.trim()});
+  if((db.properties||[]).some(x=>x.name.trim()===prName.value.trim())){alert("الاسم ده مسجل قبل كده — اكتب اسم مختلف عشان الربط بالحسابات ما يتلخبطش");return}
+  const cat=prKind.value==="مزرعة"||prKind.value==="أرض زراعية"||prKind.value==="استراحة"?"farms":(document.getElementById("prCategory")?.value||"commercial");
+  const x={id:uid(),name:prName.value.trim(),category:cat,kind:prKind.value,city:prCity.value.trim(),district:prDistrict.value.trim(),address:prAddress.value.trim(),owner:prOwner.value.trim(),deed:prDeed.value.trim(),area:Number(prArea.value||0),units:Number(prUnits.value||0),status:prStatus.value,notes:prNotes.value.trim()};
+  db.properties.push(x);
   prName.value="";prCity.value="";prDistrict.value="";prAddress.value="";prOwner.value="";prDeed.value="";prArea.value="";prUnits.value="";prNotes.value="";
-  save();renderAll();
+  save();renderAll();openPropertyDetail(x.id);
 }
 function deleteProperty(id){
   if(!confirm("حذف العقار / المزرعة وكل إيجاراته ومصاريفه ومشترياته وعداداته وربط عمالته؟"))return;
@@ -6910,8 +6973,8 @@ function renderLeases(){
 }
 function saveLease(){
   if(!lsProperty.value){alert("ضيف عقار / مزرعة الأول");return}
-  if(!lsTenant.value.trim()||!(Number(lsRent.value)>0)||!lsStart.value){alert("اكتب المستأجر وقيمة الدفعة وتاريخ بداية العقد");return}
-  if(lsEnd.value&&lsEnd.value<=lsStart.value){alert("نهاية العقد لازم تكون بعد بدايته");return}
+  if(!lsTenant.value.trim()||!(Number(lsRent.value)>0)||!lsStart.value||!lsEnd.value){alert("اكتب المستأجر وقيمة الدفعة وتاريخ بداية العقد وتاريخ انتهاء العقد");return}
+  if(lsEnd.value<=lsStart.value){alert("نهاية العقد لازم تكون بعد بدايته");return}
   db.leases.push({id:uid(),propertyId:lsProperty.value,unit:lsUnit.value.trim(),tenant:lsTenant.value.trim(),phone:lsPhone.value.trim(),start:lsStart.value,end:lsEnd.value,rent:Number(lsRent.value),freq:lsFreq.value,deposit:Number(lsDeposit.value||0),taxable:lsTaxable.value==="yes",notes:lsNotes.value.trim()});
   lsUnit.value="";lsTenant.value="";lsPhone.value="";lsRent.value="";lsDeposit.value="";lsNotes.value="";
   save();renderAll();fillRentPaymentAmount();
@@ -7173,6 +7236,176 @@ function catMeterSection(cat,type,d){
     <td class="noprint"><button class="btn alt small" onclick="toggleMeterPaid('${r.id}')">${r.paid?"رجّعها غير مدفوعة":"علّمها مدفوعة"}</button> <button class="btn danger small" onclick="deleteMeterReading('${r.id}')">حذف</button></td></tr>`).join("")}</table></div>`:""}
   </div>`;
 }
+/* ===== 12.18: English for farms/properties/camels pages and their boxes =====
+   When the user picks English, these pages render fully in English (labels,
+   boxes, tables, placeholders) and flip to LTR. User-entered names stay as typed. */
+const PROP_TAB_EN={propCommercial:"Commercial Properties",propResidential:"Residential Properties",propFarms:"Farms",properties:"All Properties & Farms",leases:"Leases & Payments",meters:"Electricity & Water Meters",propLabor:"Property & Farm Workers",propReport:"Building / Property Report",propDetail:"Property Page",camels:"Camels & Livestock"};
+function propTabTitleEn(t){return (typeof loginLang!=="undefined"&&loginLang==="en"&&PROP_TAB_EN[t])||""}
+const PROP_EN=[
+["مفيش عقارات أو مزارع مسجلة لسه. ضيف عقار من صفحة العقارات التجارية أو السكنية أو المزارع، وهيظهر له أيقونة باسمه تضغط عليها تفتح صفحته الخاصة هنا.","No properties or farms yet. Add one from Commercial Properties, Residential Properties or Farms, and an icon with its name will open its own page here."],
+["كل اللي تسجله في الصفحة دي مربوط بـ","Everything you record on this page is linked to "],
+["وبيظهر في الحسابات والإقرار الضريبي وتقرير العمارة وصفحة","and appears in Accounting, the VAT return, the building report and the "],
+["وكل فاتورة اتسجلت من أي صفحة تانية واتربطت بالمكان ده بتظهر هنا.","Every invoice recorded anywhere else and linked to this place appears here."],
+["الإيجار السكني غير خاضع للضريبة افتراضيًا.","Residential rent is non-taxable by default."],
+["فواتير الإيجار هنا خاضعة للضريبة افتراضيًا.","Rent invoices here are taxable by default."],
+["المدفوع اللي تسجّله هنا بيترحّل لإيرادات الحسابات والإقرار الضريبي لوحده.","Payments recorded here post automatically to accounting income and the VAT return."],
+["اللي تسجله هنا بيظهر في فواتير المشتريات والإقرار الضريبي مربوطًا بالمكان.","Entries here appear in Purchase Invoices and the VAT return, linked to this place."],
+["اللي تسجله هنا بيظهر في مصروفات الحسابات والإقرار الضريبي مربوطًا بالمكان، وفواتير العدادات المدفوعة مش بتتكرر هنا.","Entries here appear in accounting Expenses and the VAT return, linked to this place. Paid meter bills are not duplicated here."],
+["المتأخر هيظهر هنا أول ما تسجّل عقد إيجار، وبيتحسب لوحده من الدفعات المستحقة ناقص المدفوع.","Overdue amounts appear here once you record a lease, calculated automatically from due installments minus payments."],
+["قيمة الإيجار هتظهر هنا أول ما تسجّل عقد إيجار في خانة العقد اللي فوق.","Rent value appears here once you record a lease in the contract box above."],
+["صفحة الإبل دي من تطبيق مراح — متابعة الحلال، وبقت جوه فارسلي عشان كل شغلك في مكان واحد: الإبل والأغنام والماعز، وبيعها وعلفها وعلاجها بيترحّل لحسابات فارسلي.","This camels page comes from the Marah livestock app, now inside Faresly so all your work is in one place: camels, sheep and goats, with sales, feed and treatment posting to Faresly accounting."],
+["حدث التلقيح بيحسب الولادة المتوقعة لوحده: الإبل بعد 390 يوم، والأغنام والماعز بعد 150 يوم.","A mating event calculates the expected birth automatically: camels after 390 days, sheep and goats after 150 days."],
+["المصروف والإيراد بيترحّلوا تلقائيًا لحسابات فارسلي والإقرار الضريبي تحت مشروع «الإبل والحلال»، وحذفهم بيشيل الترحيل.","Expenses and income post automatically to Faresly accounting and the VAT return under the Camels & Livestock project; deleting them removes the posting."],
+["السندات للمتابعة هنا، ومبلغها مش بيتكرر فوق المدفوع أو المصاريف لو مرحّلة للحسابات.","Vouchers are listed here for tracking; their amount is not duplicated in payments or expenses when posted to accounting."],
+["مفيش إبل أو حلال مربوطين بـ","No camels or livestock linked to "],
+["لسه. من صفحة «الإبل والحلال» اختار المزرعة دي في خانة المزرعة / المكان وهيظهروا هنا.","yet. On the Camels & Livestock page choose this farm in the Farm / Place field and they will appear here."],
+["رؤوس حية في المزرعة:","Live heads on the farm:"],
+["إيرادات حلال:","Livestock income:"],["مصروفات حلال:","Livestock expenses:"],
+["اختيار عقار / مزرعة تانية","Choose another property / farm"],
+["طباعة / PDF — الصفحة كلها","Print / PDF — whole page"],
+["صفحة العقارات التجارية","Commercial Properties page"],["صفحة العقارات السكنية","Residential Properties page"],["صفحة المزارع","Farms page"],
+["صفحة الإبل والحلال","Camels & Livestock page"],["صفحة العقار الخاصة","Property Page"],
+["العقارات التجارية","Commercial Properties"],["العقارات السكنية","Residential Properties"],
+["كل العقارات والمزارع","All Properties & Farms"],["الإيجارات والدفعات","Leases & Payments"],
+["عدادات الكهربا والمية","Electricity & Water Meters"],["عمالة العقارات والمزارع","Property & Farm Workers"],
+["تقرير عمارة / عقار","Building / Property Report"],["تقرير العمارة","Building Report"],
+["الإبل والحلال","Camels & Livestock"],["المزارع والعقارات","Farms & Properties"],
+["إضافة عقار تجاري","Add Commercial Property"],["إضافة عقار سكني","Add Residential Property"],["إضافة مزرعة","Add Farm"],
+["اسم عقار تجاري","Commercial property name"],["اسم عقار سكني","Residential property name"],["اسم مزرعة","Farm name"],
+["مفيش العقارات التجارية مسجلة لسه. اكتب الاسم واضغط إضافة، وهتفتح صفحة عقار تجاري الخاصة على طول.","No commercial properties yet. Type the name and press Add, and its own page opens right away."],
+["مفيش العقارات السكنية مسجلة لسه. اكتب الاسم واضغط إضافة، وهتفتح صفحة عقار سكني الخاصة على طول.","No residential properties yet. Type the name and press Add, and its own page opens right away."],
+["مفيش المزارع مسجلة لسه. اكتب الاسم واضغط إضافة، وهتفتح صفحة مزرعة الخاصة على طول.","No farms yet. Type the name and press Add, and its own page opens right away."],
+["افتح صفحة","Open the page of"],["الخاصة","own page"],
+["صفحة عقار تجاري الخاصة","commercial property page"],["صفحة عقار سكني الخاصة","residential property page"],["صفحة مزرعة الخاصة","farm page"],
+["عقار تجاري","Commercial property"],["عقار سكني","Residential property"],
+["خانة العقد","Contract Box"],["خانة قيمة الإيجار","Rent Value Box"],["خانة المدفوع","Paid Box"],["خانة المتأخر","Overdue Box"],
+["عدادات وفواتير الكهربا","Electricity Meters & Bills"],["عدادات وفواتير المية","Water Meters & Bills"],
+["خانة فواتير المشتريات","Purchase Invoices Box"],["خانة فواتير المصاريف","Expense Invoices Box"],["خانة الإبل والحلال","Camels & Livestock Box"],
+["عقد إيجار","lease contract"],["قيمة الإيجار (الدفعات شامل الضريبة)","Rent value (installments incl. VAT)"],
+["المدفوع من الإيجار","Rent paid"],["المتأخر من الإيجار","Rent overdue"],
+["متبقي من العقود (إجماليها","Remaining on contracts (total "],
+["فواتير المصاريف","Expense invoices"],["فواتير المشتريات","Purchase invoices"],
+["كهربا غير مدفوعة","Electricity unpaid"],["مية غير مدفوعة","Water unpaid"],
+["غير مدفوع","unpaid"],["عامل — تكلفة شهرية","workers — monthly cost"],["عداد","meters"],
+["الوحدة / الشقة / المحل","Unit / flat / shop"],["اسم الشركة / المستأجر","Tenant company / tenant name"],
+["جوال المستأجر","Tenant mobile"],["بداية العقد","Contract start"],["نهاية العقد","Contract end"],
+["قيمة الإيجار (الدفعة قبل الضريبة)","Rent value (installment before VAT)"],
+["الدفع كل","Pay every"],["التأمين / العربون","Deposit"],["الإيجار خاضع للضريبة؟","Rent taxable?"],
+["ملاحظات العقد","Contract notes"],["حفظ عقد الإيجار","Save lease contract"],
+["مفيش عقود إيجار على","No leases on"],["لسه. سجّل أول عقد من النموذج اللي فوق.","yet. Record the first contract in the form above."],
+["الوحدة","Unit"],["المستأجر","Tenant"],["مدة العقد","Contract period"],["حالة العقد","Contract status"],
+["العقد انتهى","Contract ended"],["العقد شغال","Contract active"],["طباعة / PDF","Print / PDF"],["حذف","Delete"],
+["الوحدة / المستأجر","Unit / Tenant"],["قيمة الإيجار قبل الضريبة","Rent before VAT"],["الضريبة","VAT"],
+["الدفعة شامل الضريبة","Installment incl. VAT"],["عدد الدفعات","Installments"],["إجمالي العقد","Contract total"],
+["اللي لسه ما اتدفعش","Still unpaid"],["المتأخر","Overdue"],["المدفوع","Paid"],["دفعة","installments"],
+["إجمالي قيمة إيجار","Total rent value of"],["غير خاضع للضريبة","Non-taxable"],["خاضع للضريبة","Taxable"],
+["غير خاضعة للضريبة","Non-taxable"],["خاضعة للضريبة","Taxable"],["غير خاضع","Non-taxable"],["خاضع","Taxable"],["مفيش","None"],
+["تاريخ الدفع","Payment date"],["المدفوع شامل الضريبة (فاضي = الدفعة الجاية)","Paid incl. VAT (empty = next installment)"],
+["طريقة الدفع","Payment method"],["رقم المرجع / الحوالة","Reference / transfer no."],["حفظ المدفوع","Save payment"],
+["— ضيف عقد إيجار الأول —","— Add a lease first —"],["التاريخ","Date"],["العقد","Contract"],
+["طريقة الدفع / المرجع","Method / reference"],["إجمالي المدفوع من إيجار","Total rent paid for"],
+["مفيش دفعات مدفوعة على","No payments recorded for"],
+["المستحق لحد النهاردة","Due to date"],["المتبقي من العقد","Remaining on contract"],["الدفعة الجاية","Next installment"],
+["مفيش متأخر","No overdue"],["خلصت الدفعات","Installments complete"],["إجمالي متأخر","Total overdue for"],
+["رقم عداد الكهربا","Electricity meter no."],["رقم عداد المية","Water meter no."],
+["رقم الحساب / الاشتراك","Account / subscription no."],["الشركة / الجهة","Company / provider"],["مكان العداد / الوحدة","Meter location / unit"],
+["حفظ عداد الكهربا","Save electricity meter"],["حفظ عداد المية","Save water meter"],
+["تاريخ القراءة / الفاتورة","Reading / bill date"],["القراءة الحالية","Current reading"],
+["قيمة الفاتورة شامل الضريبة","Bill amount incl. VAT"],["تاريخ الاستحقاق","Due date"],["خاضعة للضريبة؟","Taxable?"],
+["اتدفعت؟","Paid?"],["لسه ما اتدفعتش","Not paid yet"],["اتدفعت","Paid"],
+["حفظ قراءة / فاتورة الكهربا","Save electricity reading / bill"],["حفظ قراءة / فاتورة المية","Save water reading / bill"],
+["— ضيف عداد الكهربا الأول —","— Add an electricity meter first —"],["— ضيف عداد المية الأول —","— Add a water meter first —"],
+["الحساب / الشركة","Account / Company"],["آخر قراءة","Last reading"],["مفيش مستحق","Nothing due"],
+["مفيش عدادات الكهربا على","No electricity meters on"],["مفيش عدادات المية على","No water meters on"],
+["قراءات وفواتير الكهربا","Electricity readings & bills"],["قراءات وفواتير المية","Water readings & bills"],
+["القراءة / الاستهلاك","Reading / consumption"],["استهلاك:","Consumption:"],["الفاتورة","Bill"],
+["الاستحقاق / الحالة","Due / status"],["غير مدفوعة","Unpaid"],["رجّعها غير مدفوعة","Mark unpaid"],["علّمها مدفوعة","Mark paid"],
+["المورد","Supplier"],["البند / الصنف المشترى","Item purchased"],["المبلغ قبل الضريبة","Amount before VAT"],
+["الحالة","Status"],["مدفوعة","Paid"],["حفظ فاتورة الشراء","Save purchase invoice"],
+["قبل الضريبة","Before VAT"],["الإجمالي","Total"],["إلغاء الدفع","Undo payment"],["تم الدفع","Mark paid"],
+["إجمالي فواتير مشتريات","Total purchase invoices for"],["مفيش فواتير مشتريات على","No purchase invoices for"],
+["استحقاق","due"],["بند المصروف (صيانة، نظافة، حراسة...)","Expense item (maintenance, cleaning, guarding...)"],
+["الجهة / المستفيد","Payee"],["خاضع للضريبة؟","Taxable?"],["ملاحظات","Notes"],["حفظ المصروف","Save expense"],
+["البند","Item"],["الجهة","Payee"],["إجمالي فواتير مصاريف","Total expense invoices for"],["مفيش فواتير مصاريف على","No expense invoices for"],
+["فواتير إيرادات مربوطة بـ","Sales invoices linked to"],["من الحسابات","from Accounting"],
+["إيرادات أخرى مربوطة بـ","Other income linked to"],["سندات قبض وصرف مربوطة بـ","Receipt & payment vouchers linked to"],
+["العميل","Customer"],["إجمالي فواتير إيرادات","Total sales invoices for"],["إجمالي إيرادات أخرى","Total other income for"],
+["رقم السند","Voucher no."],["النوع","Type"],["المبلغ","Amount"],["البند / البيان","Item / description"],
+["سند قبض","Receipt voucher"],["سند صرف","Payment voucher"],
+["عمالة","Workers of"],["العامل","Worker"],["شغله هناك","Job there"],["من تاريخ","From date"],
+["الراتب + بدل السكن","Salary + housing"],["فك الربط","Unlink"],["تكلفة عمالة","Worker cost of"],["الشهرية","monthly"],
+["مفيش عمال مربوطين بـ","No workers linked to"],["حفظ ربط العامل","Save worker link"],
+["شغله هناك (حارس، عامل مزرعة، مشرف...)","Job there (guard, farm worker, supervisor...)"],
+["— ضيف عامل الأول من خانة العمال —","— Add a worker first from Workers —"],
+["المالك:","Owner:"],["صك","Deed"],["وحدة","units"],["شغال","Active"],["شاغر","Vacant"],["متوقف","Stopped"],
+["عمارة تجارية","Commercial building"],["عمارة سكنية","Residential building"],["مكتب","Office"],["معرض","Showroom"],
+["مستودع","Warehouse"],["أرض تجارية","Commercial land"],["شقة","Flat"],["فيلا","Villa"],["دور سكني","Residential floor"],
+["أرض زراعية","Agricultural land"],["استراحة","Rest house"],["المزارع","Farms"],
+["تحويل بنكي","Bank transfer"],["نقدي","Cash"],["شبكة / مدى","Card / mada"],["شيك","Cheque"],
+["شهر","month"],["3 شهور","3 months"],["6 شهور","6 months"],["سنة","year"],
+["مدفوع:","Paid:"],["متأخر:","Overdue:"],
+["رأس حي (الكل","live heads (total"],["إبل حية","live camels"],["أغنام حية","live sheep"],["ماعز حية","live goats"],
+["ولادة متوقعة خلال 60 يوم","births expected within 60 days"],["إيرادات الحلال","Livestock income"],
+["مصروفات الحلال (علف وعلاج...)","Livestock expenses (feed, treatment...)"],["صافي الحلال","Livestock net"],
+["طباعة / PDF — كشف الإبل والحلال","Print / PDF — camels & livestock statement"],["تصدير Excel/CSV","Export Excel/CSV"],
+["تعديل رأس","Edit head"],["إضافة رأس (إبل / أغنام / ماعز)","Add head (camels / sheep / goats)"],
+["الاسم / الكنية","Name / nickname"],["السلالة / اللون","Breed / colour"],["الجنس","Sex"],["تاريخ الميلاد","Birth date"],
+["رقم الشريحة (الباركود)","Chip no. (barcode)"],["رقم الوسم / العلامة","Tag / mark no."],
+["المزرعة / المكان","Farm / place"],["اسم المزرعة أو المكان","Farm or place name"],["الأم","Mother"],["الأب / الفحل","Father / sire"],
+["حفظ التعديل","Save changes"],["حفظ الرأس","Save head"],["إلغاء التعديل","Cancel editing"],["القطيع","Herd"],
+["ابحث بالاسم أو الشريحة أو الوسم أو السلالة","Search by name, chip, tag or breed"],["الكل","All"],
+["الرأس","Head"],["النوع / السلالة","Type / breed"],["الجنس / العمر","Sex / age"],["الشريحة / الوسم","Chip / tag"],
+["المكان","Place"],["ولادة متوقعة","Expected birth"],["تعديل","Edit"],["بدون اسم","Unnamed"],["مفيش رؤوس مطابقة. ضيف أول رأس من النموذج اللي فوق.","No matching heads. Add the first head in the form above."],
+["أحداث الحلال (تطعيم / علاج / تلقيح / ولادة / علف...)","Livestock events (vaccination / treatment / mating / birth / feed...)"],
+["الحدث","Event"],["تفاصيل الحدث","Event details"],["حفظ الحدث","Save event"],["— ضيف رأس الأول —","— Add a head first —"],
+["مفيش أحداث مسجلة لسه.","No events recorded yet."],["التفاصيل","Details"],
+["مصروفات وإيرادات الحلال","Livestock expenses & income"],["مصروف (علف / علاج / نقل...)","Expense (feed / treatment / transport...)"],
+["إيراد (بيع / حليب...)","Income (sale / milk...)"],["البند (علف، علاج، بيع رأس...)","Item (feed, treatment, head sale...)"],
+["الرأس (اختياري)","Head (optional)"],["— القطيع كله —","— Whole herd —"],["حفظ وترحيل للحسابات","Save & post to accounting"],
+["مفيش مصروفات أو إيرادات حلال مسجلة لسه.","No livestock expenses or income recorded yet."],
+["النوع / البند","Type / item"],["القطيع كله","Whole herd"],["إيراد","Income"],["مصروف","Expense"],
+["إبل","Camels"],["أغنام","Sheep"],["ماعز","Goats"],["أنثى","Female"],["ذكر","Male"],["مباع","Sold"],["نافق","Dead"],["أخرى","Other"],
+["تطعيم","Vaccination"],["علاج","Treatment"],["تلقيح","Mating"],["ولادة","Birth"],["علف","Feed"],["وزن","Weight"],["جز / قص","Shearing"],["بيع","Sale"],["شراء","Purchase"],["نفوق","Death"],
+["وضحى","Wadha"],["شقح","Shaqh"],["مجاهيم","Majahim"],["حمر","Homr"],["صفر","Sofr"],["زرق","Zorq"],["مغاتير","Maghatir"],["دهم","Dahm"],["شعل","Shaal"],["ملح","Malh"],["عفر","Afr"],["عمانية","Omani"],["مهرية","Mahri"],["حرة","Horra"],["سودانية","Sudanese"],["صومالية","Somali"],["مغربية","Moroccan"],["بلدية","Local"],
+["نجدي","Najdi"],["نعيمي","Naimi"],["حري","Harri"],["سواكني","Sawakni"],["عواسي","Awassi"],["بربري","Barbari"],["رفيدي","Rufaydi"],["حبصي","Habsi"],["عماني","Omani"],["رحماني","Rahmani"],["أوسيمي","Ossimi"],["برقي","Barqi"],["بلدي","Local"],["دوربر","Dorper"],["سافولك","Suffolk"],
+["عارضي","Ardi"],["شامي","Shami"],["حجازي","Hijazi"],["بيشي","Bishi"],["تهامي","Tihami"],["بور","Boer"],["زريبي","Zaraibi"],["برقي","Barqi"],["سانين","Saanen"],["ألبين","Alpine"],
+["سنة","years"],["شهر","months"],["ريال قطري","QAR"],["درهم","AED"],["دينار بحريني","BHD"],["ريال عُماني","OMR"],["دينار كويتي","KWD"],["دينار","KWD"],["جنيه","EGP"],["ريال","SAR"],["م²","m²"],["الكهربا","Electricity"],["المية","Water"],["رقم","No."],["مكان","Location"],["صفحة","page"],["شامل","incl."],["فاضي","empty"]
+];
+const PROP_EN_SORTED=[...PROP_EN].sort((a,b)=>b[0].length-a[0].length);
+function propEnText(t){
+  let out=String(t);
+  for(const [ar,en] of PROP_EN_SORTED){
+    if(!out.includes(ar))continue;
+    if(ar.includes(" ")||ar.endsWith("بـ")){out=out.split(ar).join(en);continue}
+    const escRe=ar.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    out=out.replace(new RegExp("(^|[\\s:：،,()\\-—•·|])"+escRe+"(?=$|[\\s:：،,()\\-—•·|])","g"),"$1"+en);
+  }
+  out=out.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٬/g,",").replace(/٫/g,".");
+  return out;
+}
+function applyPropLang(el){
+  const en=typeof loginLang!=="undefined"&&loginLang==="en";
+  /* sidebar Farms & Properties group follows the language too */
+  document.querySelectorAll('#tabs button[data-group="properties"],[data-navgroup="properties"]').forEach(b=>{
+    if(!b.dataset.arHtml)b.dataset.arHtml=b.innerHTML;
+    if(!en){b.innerHTML=b.dataset.arHtml;return}
+    const tab=b.dataset.tab;
+    if(tab&&PROP_TAB_EN[tab])b.innerHTML='<span class="ic">'+(TAB_ICONS[tab]||"")+'</span> '+PROP_TAB_EN[tab];
+    else b.innerHTML='🏡 Farms & Properties<span class="chev">▾</span><small>Tap to open: residential, commercial, farms, leases, meters, camels & livestock</small>';
+  });
+  if(!el)return;
+  el.dir=en?"ltr":"rtl"; el.lang=en?"en":"ar";
+  if(!en)return;
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{if(/[\u0600-\u06FF]/.test(n.nodeValue))n.nodeValue=propEnText(n.nodeValue)});
+  el.querySelectorAll("[placeholder],[title],[aria-label]").forEach(x=>{
+    ["placeholder","title","aria-label"].forEach(a=>{const v=x.getAttribute(a);if(v&&/[\u0600-\u06FF]/.test(v))x.setAttribute(a,propEnText(v))});
+  });
+}
+
+const KIND_EN={"عمارة تجارية":"Commercial building","محل":"Shop","مكتب":"Office","معرض":"Showroom","مستودع":"Warehouse","أرض تجارية":"Commercial land","عقار تجاري":"Commercial property","عمارة سكنية":"Residential building","شقة":"Flat","فيلا":"Villa","دور سكني":"Residential floor","عقار سكني":"Residential property","مزرعة":"Farm","أرض زراعية":"Agricultural land","استراحة":"Rest house","عقار":"Property","أخرى":"Other"};
+function kindEn(k){return (typeof loginLang!=="undefined"&&loginLang==="en"&&KIND_EN[k])||k}
 function renderCategoryPage(cat){
   const el=document.getElementById("catPage-"+cat);if(!el)return;
   const C=PROP_CATS[cat];
@@ -7187,11 +7420,13 @@ function renderCategoryPage(cat){
    <div class="row noprint" style="margin:10px 0"><button class="btn" onclick="saveCatProperty('${cat}')">➕ إضافة ${esc(C.one)}</button></div>
    ${props.length?propIconGrid(props):`<p class="muted">مفيش ${esc(C.label)} مسجلة لسه. اكتب الاسم واضغط إضافة، وهتفتح صفحة ${esc(C.one)} الخاصة على طول.</p>`}
   </div>`;
+  applyPropLang(el);
 }
 function renderCategoryPages(){Object.keys(PROP_CATS).forEach(renderCategoryPage)}
 function saveCatProperty(cat){
   const name=cpv(cat,"name").trim();
   if(!name){alert("اكتب اسم "+PROP_CATS[cat].one);return}
+  if((db.properties||[]).some(x=>x.name.trim()===name)){alert("الاسم ده مسجل قبل كده — اكتب اسم مختلف عشان الربط بالحسابات ما يتلخبطش");return}
   const x={id:uid(),name,category:cat,kind:PROP_CATS[cat].kinds[0]||"",city:"",district:"",address:"",owner:"",deed:"",area:0,units:0,status:"active",notes:""};
   db.properties.push(x);
   save();renderAll();openPropertyDetail(x.id);
@@ -7466,7 +7701,7 @@ function propIconGrid(props){
     const paid=leases.reduce((s,l)=>s+leaseCalc(l).paid,0);
     return `<button type="button" class="prop-icon-tile" data-prop-icon="${esc(x.id)}" onclick="openPropertyDetail('${x.id}')" title="افتح صفحة ${esc(x.name)} الخاصة">
       <span class="tile-ic">${PROP_CATS[propCategory(x)].icon}</span><b>${esc(x.name)}</b>
-      <small>${esc(x.kind||PROP_CATS[propCategory(x)].one)}${x.city?" • "+esc(x.city):""}</small>
+      <small>${esc(kindEn(x.kind||PROP_CATS[propCategory(x)].one))}${x.city?" • "+esc(x.city):""}</small>
       <small>مدفوع: ${money(paid)}${od>0?` • <span class="red">متأخر: ${money(od)}</span>`:""}</small>
     </button>`}).join("")}</div>`;
 }
@@ -7508,7 +7743,7 @@ function renderPropertyDetail(){
   const props=db.properties||[];
   if(!props.some(x=>x.id===propDetailId))propDetailId=props[0]?.id||"";
   const x=props.find(v=>v.id===propDetailId);
-  if(!x){el.innerHTML=`<div class="card"><h2>🏡 صفحة العقار الخاصة</h2><p class="muted">مفيش عقارات أو مزارع مسجلة لسه. ضيف عقار من صفحة العقارات التجارية أو السكنية أو المزارع، وهيظهر له أيقونة باسمه تضغط عليها تفتح صفحته الخاصة هنا.</p></div>`;return}
+  if(!x){el.innerHTML=`<div class="card"><h2>🏡 صفحة العقار الخاصة</h2><p class="muted">مفيش عقارات أو مزارع مسجلة لسه. ضيف عقار من صفحة العقارات التجارية أو السكنية أو المزارع، وهيظهر له أيقونة باسمه تضغط عليها تفتح صفحته الخاصة هنا.</p></div>`;applyPropLang(el);return}
   const cat=propCategory(x),C=PROP_CATS[cat],todayIso=iso(today());
   const linked=row=>row.propertyId===x.id||(!row.propertyId&&(row.project||"").trim()===x.name);
   const leases=(db.leases||[]).filter(l=>l.propertyId===x.id);
@@ -7525,6 +7760,13 @@ function renderPropertyDetail(){
   const expTotal=expenses.reduce((s,t)=>s+txTotal(t),0);
   const purTotal=purchases.reduce((s,i)=>s+invTotal(i),0);
   const purDue=purchases.filter(i=>!i.paid).reduce((s,i)=>s+invTotal(i),0);
+  /* 12.18 ربط شامل ذهابًا وإيابًا: فواتير الإيرادات والإيرادات الأخرى والسندات
+     اللي اتسجلت من الحسابات واتربطت بالمكان ده تظهر في خانة المدفوع هنا. */
+  const saleInvoices=(db.invoices||[]).filter(i=>i.type==="sale"&&linked(i)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const rentTxIds=new Set((db.rentPayments||[]).map(r=>r.txId).filter(Boolean));
+  const camelTxIds=new Set((db.camelMoney||[]).map(m=>m.txId).filter(Boolean));
+  const otherIncome=(db.transactions||[]).filter(t=>t.type==="income"&&linked(t)&&!rentTxIds.has(t.id)&&!camelTxIds.has(t.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const linkedVouchers=(db.vouchers||[]).filter(v=>linked(v)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const meters=(db.meters||[]).filter(m=>m.propertyId===x.id);
   const elec=meters.filter(m=>m.type!=="water"),water=meters.filter(m=>m.type==="water");
   const readingsOf=list=>{const ids=new Set(list.map(m=>m.id));return (db.meterReadings||[]).filter(r=>ids.has(r.meterId))};
@@ -7539,7 +7781,7 @@ function renderPropertyDetail(){
     <button class="btn alt small noprint" onclick="goTab('${C.tab}')">↩ صفحة ${esc(C.label)}</button>
     <button class="btn small noprint" onclick="openPropertyReport('${x.id}')">📊 تقرير العمارة</button>
     <button class="btn alt small noprint" onclick="printPropertyDetail()">🖨️ طباعة / PDF — الصفحة كلها</button></div>
-    <p class="muted">${esc(x.kind||C.one)}${x.city?" • "+esc(x.city):""}${x.district?" — "+esc(x.district):""}${x.address?" • "+esc(x.address):""}${x.owner?" • المالك: "+esc(x.owner):""}${x.deed?" • صك "+esc(x.deed):""}${x.area?" • "+esc(x.area)+" م²":""}${x.units?" • "+esc(x.units)+" وحدة":""} ${PROP_STATUS[x.status]||""}</p>
+    <p class="muted">${esc(kindEn(x.kind||C.one))}${x.city?" • "+esc(x.city):""}${x.district?" — "+esc(x.district):""}${x.address?" • "+esc(x.address):""}${x.owner?" • المالك: "+esc(x.owner):""}${x.deed?" • صك "+esc(x.deed):""}${x.area?" • "+esc(x.area)+" م²":""}${x.units?" • "+esc(x.units)+" وحدة":""} ${PROP_STATUS[x.status]||""}</p>
     <p class="muted">كل اللي تسجله في الصفحة دي مربوط بـ${esc(x.name)} وبيظهر في الحسابات والإقرار الضريبي وتقرير العمارة وصفحة ${esc(C.label)} — وكل فاتورة اتسجلت من أي صفحة تانية واتربطت بالمكان ده بتظهر هنا. ${cat==="residential"?"الإيجار السكني غير خاضع للضريبة افتراضيًا.":"فواتير الإيجار هنا خاضعة للضريبة افتراضيًا."}</p>
     <div class="form noprint"><label class="muted">اختيار عقار / مزرعة تانية<select id="pd_select" onchange="openPropertyDetail(this.value)">${props.map(v=>`<option value="${esc(v.id)}" ${v.id===x.id?"selected":""}>${PROP_CATS[propCategory(v)].icon} ${esc(v.name)} (${esc(PROP_CATS[propCategory(v)].one)})</option>`).join("")}</select></label></div>
   </div>
@@ -7602,6 +7844,15 @@ function renderPropertyDetail(){
     <td class="noprint"><button class="btn danger small" onclick="deleteRentPayment('${p.id}')">حذف</button></td></tr>`).join("")}
     <tr><td colspan="2"><b>إجمالي المدفوع من إيجار ${esc(x.name)}</b></td><td><b class="green">${money(paidTotal)}</b></td><td></td><td class="noprint"></td></tr></table></div>`
     :`<p class="muted">مفيش دفعات مدفوعة على ${esc(x.name)} لسه. المدفوع اللي تسجّله هنا بيترحّل لإيرادات الحسابات والإقرار الضريبي لوحده.</p>`}
+   ${saleInvoices.length?`<h3>🧾 فواتير إيرادات مربوطة بـ${esc(x.name)} من الحسابات</h3><div style="overflow-x:auto"><table><tr><th>الفاتورة</th><th>العميل</th><th>البند</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th>الحالة</th></tr>
+    ${saleInvoices.map(i=>`<tr><td><b>${esc(i.number||"—")}</b><div class="muted">${esc(i.date)}</div></td><td><b>${esc(i.party)}</b></td><td>${esc(i.category||"—")}</td><td>${money(i.amount)}</td><td>${money(invVat(i))}</td><td><b>${money(invTotal(i))}</b></td><td>${i.paid?'<span class="badge b-green">مدفوعة</span>':'<span class="badge b-red">غير مدفوعة</span>'}</td></tr>`).join("")}
+    <tr><td colspan="5"><b>إجمالي فواتير إيرادات ${esc(x.name)}</b></td><td><b>${money(saleInvoices.reduce((a,i)=>a+invTotal(i),0))}</b></td><td></td></tr></table></div>`:""}
+   ${otherIncome.length?`<h3>💵 إيرادات أخرى مربوطة بـ${esc(x.name)} من الحسابات</h3><div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>البند</th><th>الجهة</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th></tr>
+    ${otherIncome.map(t=>`<tr><td>${esc(t.date)}</td><td><b>${esc(t.category||"—")}</b><div class="muted">${esc(t.notes||"")}</div></td><td>${esc(t.party||"—")}</td><td>${money(t.amount)}</td><td>${money(txVat(t))}</td><td><b>${money(txTotal(t))}</b></td></tr>`).join("")}
+    <tr><td colspan="5"><b>إجمالي إيرادات أخرى ${esc(x.name)}</b></td><td><b>${money(otherIncome.reduce((a,t)=>a+txTotal(t),0))}</b></td></tr></table></div>`:""}
+   ${linkedVouchers.length?`<h3>🧾 سندات قبض وصرف مربوطة بـ${esc(x.name)}</h3><div style="overflow-x:auto"><table><tr><th>رقم السند</th><th>التاريخ</th><th>النوع</th><th>الجهة</th><th>المبلغ</th><th>البند / البيان</th></tr>
+    ${linkedVouchers.map(v=>`<tr><td><b>${esc(v.number||"—")}</b></td><td>${esc(v.date)}</td><td>${v.type==="receipt"?"سند قبض":"سند صرف"}</td><td><b>${esc(v.party)}</b></td><td><b>${money(v.amount)}</b></td><td>${esc(v.category||v.notes||"—")}</td></tr>`).join("")}
+    </table></div><p class="muted">السندات للمتابعة هنا، ومبلغها مش بيتكرر فوق المدفوع أو المصاريف لو مرحّلة للحسابات.</p>`:""}
   </div>
 
   <div class="card"><h2>⏰ خانة المتأخر — ${esc(x.name)}</h2>
@@ -7680,13 +7931,14 @@ function renderPropertyDetail(){
     <tr><td colspan="3"><b>تكلفة عمالة ${esc(x.name)} الشهرية</b></td><td><b>${money(laborCost)}</b></td><td class="noprint"></td></tr></table></div>`
     :`<p class="muted">مفيش عمال مربوطين بـ${esc(x.name)} لسه.</p>`}
   </div>`;
+  applyPropLang(el);
 }
 function pdProperty(){return (db.properties||[]).find(x=>x.id===propDetailId)}
 function pdSaveLease(){
   const x=pdProperty();if(!x)return;
   const tenant=pdv("tenant").trim(),rent=Number(pdv("rent")||0),start=pdv("leaseStart"),end=pdv("leaseEnd");
-  if(!tenant||rent<=0||!start){alert("اكتب المستأجر وقيمة الإيجار وتاريخ بداية العقد");return}
-  if(end&&end<=start){alert("نهاية العقد لازم تكون بعد بدايته");return}
+  if(!tenant||rent<=0||!start||!end){alert("اكتب اسم الشركة / المستأجر وقيمة الإيجار وتاريخ بداية العقد وتاريخ انتهاء العقد");return}
+  if(end<=start){alert("نهاية العقد لازم تكون بعد بدايته");return}
   db.leases.push({id:uid(),propertyId:x.id,unit:pdv("unit").trim(),tenant,phone:pdv("phone").trim(),start,end,rent,freq:pdv("freq"),deposit:Number(pdv("deposit")||0),taxable:pdv("leaseTaxable")==="yes",notes:pdv("leaseNotes").trim()});
   save();renderAll();
 }
@@ -7822,13 +8074,13 @@ function renderCamels(){
   <div class="card noprint"><h2>${camelEditId?"✏️ تعديل رأس":"➕ إضافة رأس (إبل / أغنام / ماعز)"}</h2>
    <div class="form">
      <input id="cm_name" placeholder="الاسم / الكنية" value="${esc(editing.name||"")}">
-     <label class="muted">النوع<select id="cm_species" onchange="camelBreedOptions()">${Object.keys(CAMEL_SPECIES).map(s=>`<option ${s===sp0?"selected":""}>${s}</option>`).join("")}</select></label>
-     <label class="muted">السلالة / اللون<select id="cm_breed">${CAMEL_SPECIES[sp0].breeds.map(b=>`<option ${b===editing.breed?"selected":""}>${b}</option>`).join("")}</select></label>
-     <label class="muted">الجنس<select id="cm_gender"><option ${editing.gender!=="ذكر"?"selected":""}>أنثى</option><option ${editing.gender==="ذكر"?"selected":""}>ذكر</option></select></label>
+     <label class="muted">النوع<select id="cm_species" onchange="camelBreedOptions()">${Object.keys(CAMEL_SPECIES).map(s=>`<option value="${s}" ${s===sp0?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">السلالة / اللون<select id="cm_breed">${CAMEL_SPECIES[sp0].breeds.map(b=>`<option value="${b}" ${b===editing.breed?"selected":""}>${b}</option>`).join("")}</select></label>
+     <label class="muted">الجنس<select id="cm_gender"><option value="أنثى" ${editing.gender!=="ذكر"?"selected":""}>أنثى</option><option value="ذكر" ${editing.gender==="ذكر"?"selected":""}>ذكر</option></select></label>
      <label class="muted">تاريخ الميلاد<input type="date" id="cm_birth" value="${esc(editing.birth||"")}"></label>
      <input id="cm_chip" placeholder="رقم الشريحة (الباركود)" inputmode="numeric" value="${esc(editing.chip||"")}">
      <input id="cm_tag" placeholder="رقم الوسم / العلامة" value="${esc(editing.tag||"")}">
-     <label class="muted">الحالة<select id="cm_status">${["حي","مباع","نافق","أخرى"].map(s=>`<option ${(editing.status||"حي")===s?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">الحالة<select id="cm_status">${["حي","مباع","نافق","أخرى"].map(s=>`<option value="${s}" ${(editing.status||"حي")===s?"selected":""}>${s}</option>`).join("")}</select></label>
      <label class="muted">المزرعة / المكان<input id="cm_place" list="cm_farms" placeholder="اسم المزرعة أو المكان" value="${esc(editing.place||"")}"><datalist id="cm_farms">${farmOpts}</datalist></label>
      <input id="cm_mother" placeholder="الأم" value="${esc(editing.mother||"")}">
      <input id="cm_father" placeholder="الأب / الفحل" value="${esc(editing.father||"")}">
@@ -7841,8 +8093,8 @@ function renderCamels(){
   <div class="card"><div class="row"><h2 style="flex:1">🐪 القطيع</h2></div>
    <div class="form noprint">
      <input id="cm_q" placeholder="ابحث بالاسم أو الشريحة أو الوسم أو السلالة" value="${esc(camelFilter.q)}" oninput="camelFilter.q=this.value.trim();renderCamels();const q=document.getElementById('cm_q');q.focus();q.setSelectionRange(q.value.length,q.value.length)">
-     <label class="muted">النوع<select onchange="camelFilter.species=this.value;renderCamels()"><option value="">الكل</option>${Object.keys(CAMEL_SPECIES).map(s=>`<option ${camelFilter.species===s?"selected":""}>${s}</option>`).join("")}</select></label>
-     <label class="muted">الحالة<select onchange="camelFilter.status=this.value;renderCamels()"><option value="">الكل</option>${["حي","مباع","نافق","أخرى"].map(s=>`<option ${camelFilter.status===s?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">النوع<select onchange="camelFilter.species=this.value;renderCamels()"><option value="">الكل</option>${Object.keys(CAMEL_SPECIES).map(s=>`<option value="${s}" ${camelFilter.species===s?"selected":""}>${s}</option>`).join("")}</select></label>
+     <label class="muted">الحالة<select onchange="camelFilter.status=this.value;renderCamels()"><option value="">الكل</option>${["حي","مباع","نافق","أخرى"].map(s=>`<option value="${s}" ${camelFilter.status===s?"selected":""}>${s}</option>`).join("")}</select></label>
    </div>
    ${list.length?`<div style="overflow-x:auto"><table><tr><th>الرأس</th><th>النوع / السلالة</th><th>الجنس / العمر</th><th>الشريحة / الوسم</th><th>المكان</th><th>الحالة</th><th>ولادة متوقعة</th><th class="noprint"></th></tr>
     ${list.map(c=>{const exp=camelExpectedBirth(c);return `<tr><td><b>${CAMEL_SPECIES[camelSpeciesOf(c)].icon} ${esc(c.name||"بدون اسم")}</b><div class="muted">${esc(c.notes||"")}</div></td>
@@ -7858,7 +8110,7 @@ function renderCamels(){
   <div class="card"><h2>🗓️ أحداث الحلال (تطعيم / علاج / تلقيح / ولادة / علف...)</h2>
    <div class="form noprint">
      <label class="muted">الرأس<select id="ce_camel">${db.camels.map(c=>`<option value="${c.id}">${CAMEL_SPECIES[camelSpeciesOf(c)].icon} ${esc(c.name||c.chip||c.tag||"رأس")} — ${esc(camelSpeciesOf(c))}</option>`).join("")||'<option value="">— ضيف رأس الأول —</option>'}</select></label>
-     <label class="muted">الحدث<select id="ce_type">${["تطعيم","علاج","تلقيح","ولادة","علف","وزن","جز / قص","بيع","شراء","نفوق","أخرى"].map(t=>`<option>${t}</option>`).join("")}</select></label>
+     <label class="muted">الحدث<select id="ce_type">${["تطعيم","علاج","تلقيح","ولادة","علف","وزن","جز / قص","بيع","شراء","نفوق","أخرى"].map(t=>`<option value="${t}">${t}</option>`).join("")}</select></label>
      <label class="muted">التاريخ<input type="date" id="ce_date" value="${iso(today())}"></label>
      <input id="ce_notes" placeholder="تفاصيل الحدث">
    </div>
@@ -7875,8 +8127,8 @@ function renderCamels(){
      <label class="muted">التاريخ<input type="date" id="cmo_date" value="${iso(today())}"></label>
      <input id="cmo_category" placeholder="البند (علف، علاج، بيع رأس...) *">
      <input id="cmo_amount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
-     <label class="muted">خاضع للضريبة؟<select id="cmo_taxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
-     <label class="muted">الرأس (اختياري)<select id="cmo_camel"><option value="">— القطيع كله —</option>${db.camels.map(c=>`<option value="${c.id}">${esc(c.name||c.chip||"رأس")} — ${esc(camelSpeciesOf(c))}</option>`).join("")}</select></label>
+     <label class="muted">خاضع للضريبة؟<select id="cmo_taxable"><option value="yes">خاضع للضريبة</option><option value="no">غير خاضع للضريبة</option></select></label>
+     <label class="muted">الرأس (اختياري)<select id="cmo_camel" onchange="syncCamelTaxable()"><option value="">— القطيع كله —</option>${db.camels.map(c=>`<option value="${c.id}">${esc(c.name||c.chip||"رأس")} — ${esc(camelSpeciesOf(c))}</option>`).join("")}</select></label>
      <input id="cmo_notes" placeholder="ملاحظات">
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="saveCamelMoney()">حفظ وترحيل للحسابات</button></div>
@@ -7886,11 +8138,12 @@ function renderCamels(){
     <td class="noprint"><button class="btn danger small" onclick="deleteCamelMoney('${m.id}')">حذف</button></td></tr>`).join("")}</table></div>`
     :`<p class="muted">مفيش مصروفات أو إيرادات حلال مسجلة لسه.</p>`}
   </div>`;
+  applyPropLang(el);
 }
 const cmv=id=>document.getElementById(id)?.value??"";
 function camelBreedOptions(){
   const sp=cmv("cm_species")||"إبل",el=document.getElementById("cm_breed");
-  if(el)el.innerHTML=CAMEL_SPECIES[sp].breeds.map(b=>`<option>${b}</option>`).join("");
+  if(el&&CAMEL_SPECIES[sp])el.innerHTML=CAMEL_SPECIES[sp].breeds.map(b=>`<option value="${b}">${b}</option>`).join("");
 }
 function saveCamel(){
   db.camels=db.camels||[];
@@ -7917,6 +8170,12 @@ function saveCamelEvent(){
   save();renderAll();
 }
 function deleteCamelEvent(id){if(!confirm("حذف الحدث؟"))return;db.camelEvents=(db.camelEvents||[]).filter(e=>e.id!==id);save();renderAll()}
+function syncCamelTaxable(){
+  const head=(db.camels||[]).find(c=>c.id===cmv("cmo_camel"));
+  const tax=document.getElementById("cmo_taxable");if(!tax)return;
+  const prop=head&&(db.properties||[]).find(x=>x.id===(head.propertyId||propIdByProject(head.place)));
+  tax.value=prop?(PROP_CATS[propCategory(prop)].taxableDefault?"yes":"no"):"yes";
+}
 function saveCamelMoney(){
   const type=cmv("cmo_type"),date=cmv("cmo_date"),category=cmv("cmo_category").trim(),amount=Number(cmv("cmo_amount")||0);
   if(!date||!category||amount<=0){alert("اكتب التاريخ والبند والمبلغ قبل الضريبة");return}
