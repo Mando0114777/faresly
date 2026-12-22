@@ -241,7 +241,7 @@ footer{border-top:3px double var(--ink);margin:0 34px;padding:14px 0 26px;font-s
  .shell{display:block}main{padding:0;max-width:none}
  .card{box-shadow:none;break-inside:avoid}
  table{font-size:12px}th,td{padding:6px 5px}tr{break-inside:avoid}
- body.printing .shell{display:none!important}
+ body.printing .shell,body.printing .phone-nav,body.printing .wa-float{display:none!important}
  body.printing #printArea{display:block}
 }
 
@@ -1260,6 +1260,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .section-entry b{font-size:21px!important}
 }
 
+/* 11.5: ملف بيانات عامل كامل للطباعة وPDF بتصميم فارسلي */
+.emp-print{--ep:#3b0764;--ep2:#6d28d9;--eg:#d9a441;color:#24163f}
+.emp-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.emp-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#2e1065,#6d28d9 62%,#7c3aed);color:#fff;border:2px solid #d9a441;border-radius:20px;padding:13px 17px;margin-bottom:10px;box-shadow:0 10px 24px rgba(59,7,100,.18)}
+.emp-avatar{flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6df9a,#d9a441);color:#2e1065;font-family:var(--serif);font-size:34px;font-weight:900;border:3px solid rgba(255,255,255,.75)}
+.emp-hero h2{margin:0 0 2px;font-family:var(--serif);font-size:27px;line-height:1.25;color:#fff}
+.emp-hero p{margin:0;color:#ede9fe;font-size:14px;line-height:1.8}
+.emp-status{margin-inline-start:auto;flex:0 0 auto;background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px}
+.emp-status.leave{background:#ffedd5;color:#9a3412;border-color:#fdba74}.emp-status.ended{background:#e5e7eb;color:#374151;border-color:#d1d5db}
+.emp-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.emp-summary div{background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:1.5px solid #ecd9b8;border-top:4px solid #d9a441;border-radius:14px;padding:8px 10px;text-align:center}
+.emp-summary b{display:block;font-size:18px;color:#3b0764;line-height:1.4;overflow-wrap:anywhere}.emp-summary span{font-size:12px;color:#6b5b7d;font-weight:800}
+.emp-print-section{break-inside:avoid;border:1.5px solid #e9ddc8;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#fff}
+.emp-print-section>h3{margin:0!important;padding:7px 13px!important;background:linear-gradient(90deg,#3b0764,#6d28d9);color:#fff!important;border:0!important;font-size:17px!important}
+.emp-fields{display:grid;grid-template-columns:repeat(3,1fr)}
+.emp-field-print{padding:7px 11px;border-inline-end:1px solid #f0e6d2;border-bottom:1px solid #f0e6d2;min-height:46px}
+.emp-field-print span{display:block;font-size:11.5px;font-weight:900;color:#7c6a91;margin-bottom:3px}.emp-field-print b{font-size:14.5px;color:#24163f;overflow-wrap:anywhere;line-height:1.55}
+.emp-field-print.wide{grid-column:span 2}.emp-field-print.full{grid-column:1/-1}
+.emp-expiry{display:inline-block;margin-top:3px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#dcfce7;color:#166534}.emp-expiry.soon{background:#ffedd5;color:#9a3412}.emp-expiry.expired{background:#fee2e2;color:#991b1b}.emp-expiry.none{background:#f3f4f6;color:#6b7280}
+.emp-related{break-inside:avoid}.emp-related table{width:100%;border-collapse:collapse}.emp-related th{background:#f5efff!important;color:#3b0764}.emp-related th,.emp-related td{border:1px solid #e9ddc8}
+.emp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px;text-align:center;font-size:13px;font-weight:800;color:#4b3866}.emp-sign div{border-top:1.5px solid #9b87b8;padding-top:8px}
+@media print{html[data-mode] body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}body.printing #printArea{display:block!important}.emp-print-section,.emp-hero,.emp-summary{break-inside:avoid}.emp-related{break-inside:auto}}
+
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -2178,7 +2201,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.4 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.5 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2453,7 +2476,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.4</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.5</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3073,7 +3096,8 @@ function renderEmployees(){
       <td>${esc(e.passport||"—")}<div class="muted">إصدار: ${esc(e.passportIssue||"—")}</div><div class="muted">انتهاء: ${esc(e.passportExp||"—")}</div><div>${badgeFor(e.passportExp)}</div></td>
       <td>${esc(e.insuranceCompany||"—")}<div class="muted">الوثيقة: ${esc(e.insurancePolicy||"—")}</div><div class="muted">من: ${esc(e.insuranceStart||"—")}</div><div class="muted">انتهاء: ${esc(e.insuranceExp||"—")}</div><div>${badgeFor(e.insuranceExp)}</div></td>
       <td>${money(e.salary)}</td><td>${st[e.status]||""}</td>
-      <td class="noprint"><button class="btn alt small" onclick="editEmployee('${e.id}')">تعديل</button>
+      <td class="noprint"><button class="btn small" onclick="printEmployee('${e.id}')">🖨️ طباعة / PDF</button>
+      <button class="btn alt small" onclick="editEmployee('${e.id}')">تعديل</button>
       <button class="btn danger small" onclick="deleteEmployee('${e.id}')">حذف</button></td></tr>`).join("")}</table>`
     :`<p class="muted">${empStatusFilter==="leave"?"مفيش عمال في إجازة الآن.":empStatusFilter?"مفيش عمال على رأس العمل.":"مفيش عمال مطابقين."}</p>`;
 }
@@ -3099,6 +3123,58 @@ function editEmployee(id){
   eInsuranceStart.value=e.insuranceStart||"";eInsuranceExp.value=e.insuranceExp||"";
   eHire.value=e.hire||"";eContractNo.value=e.contractNo||"";eContractType.value=e.contractType||"محدد المدة";eContractStart.value=e.contractStart||e.hire||"";eContractEnd.value=e.contractEnd||"";
   eSalary.value=e.salary||"";eHousing.value=e.housing||"";eNationality.value=e.nationality||"non-saudi";eIban.value=e.iban||"";eLeaveDays.value=e.leaveDays??21;eStatus.value=e.status;window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function printEmployee(id){
+  const e=db.employees.find(x=>x.id===id);if(!e){alert("العامل مش موجود");return}
+  reportPdfHint();
+  const v=x=>esc(x===undefined||x===null||x===""?"—":x);
+  const d=x=>{if(!x)return"—";try{return new Date(x+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(err){return esc(x)}};
+  const expiry=x=>{const n=daysLeft(x);if(n===null)return'<span class="emp-expiry none">لا يوجد تاريخ انتهاء</span>';if(n<0)return`<span class="emp-expiry expired">منتهية من ${Math.abs(n)} يوم</span>`;if(n<=db.settings.alertDays)return`<span class="emp-expiry soon">تنتهي خلال ${n} يوم</span>`;return`<span class="emp-expiry">سارية — باقي ${n} يوم</span>`};
+  const field=(label,value,cls="")=>`<div class="emp-field-print ${cls}"><span>${label}</span><b>${value}</b></div>`;
+  const status={active:"على رأس العمل",leave:"في إجازة",ended:"منتهي الخدمة"}[e.status]||e.status||"—";
+  const nationality=e.nationality==="saudi"||e.nationality==="citizen"?"مواطن":"غير سعودي / وافد";
+  const totalPay=Number(e.salary||0)+Number(e.housing||0);
+  const docs=(db.docs||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(a.exp||"").localeCompare(String(b.exp||"")));
+  const leaves=(db.leaves||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(b.from||"").localeCompare(String(a.from||"")));
+  const custody=(db.custody||[]).filter(x=>x.empId===e.id);
+  const payroll=(db.payroll||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(b.month||"").localeCompare(String(a.month||""))).slice(0,6);
+  const related=(title,head,rows)=>rows.length?`<div class="emp-print-section emp-related"><h3>${title}</h3><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")}</table></div>`:"";
+  printDocument("ملف بيانات العامل — "+e.name,`
+   <div class="emp-print">
+    <div class="emp-hero"><div class="emp-avatar">${v(String(e.name||"؟").trim().charAt(0))}</div>
+      <div><h2>${v(e.name)}</h2><p>${v(e.job)}${e.dept?" · "+v(e.dept):""}<br>رقم الجوال: ${v(e.phone)} · الجنسية: ${nationality}</p></div>
+      <div class="emp-status ${esc(e.status||"")}">${status}</div></div>
+    <div class="emp-summary">
+      <div><b>${v(e.iqama)}</b><span>رقم الإقامة / الهوية</span></div>
+      <div><b>${d(e.hire)}</b><span>تاريخ التعيين</span></div>
+      <div><b>${money(totalPay)}</b><span>الراتب + بدل السكن</span></div>
+      <div><b>${leaveBalance(e)} يوم</b><span>رصيد الإجازة المتبقي</span></div>
+    </div>
+    <div class="emp-print-section"><h3>👤 1 — البيانات الأساسية والوظيفية</h3><div class="emp-fields">
+      ${field("الاسم الكامل",v(e.name),"wide")}${field("حالة العامل",status)}
+      ${field("المسمى الوظيفي",v(e.job))}${field("القسم / الفرع",v(e.dept))}${field("رقم الجوال",v(e.phone))}
+      ${field("الجنسية",nationality)}${field("تاريخ التعيين",d(e.hire))}${field("رصيد الإجازة السنوية",v(e.leaveDays??21)+" يوم")}
+    </div></div>
+    <div class="emp-print-section"><h3>🪪 2 — الإقامة وجواز السفر</h3><div class="emp-fields">
+      ${field("رقم الإقامة / الهوية",v(e.iqama))}${field("إصدار الإقامة",d(e.iqamaIssue))}${field("انتهاء الإقامة",d(e.iqamaExp)+"<br>"+expiry(e.iqamaExp))}
+      ${field("رقم جواز السفر",v(e.passport))}${field("إصدار الجواز",d(e.passportIssue))}${field("انتهاء الجواز",d(e.passportExp)+"<br>"+expiry(e.passportExp))}
+    </div></div>
+    <div class="emp-print-section"><h3>🏥 3 — التأمين الطبي</h3><div class="emp-fields">
+      ${field("شركة التأمين الطبي",v(e.insuranceCompany))}${field("رقم وثيقة التأمين",v(e.insurancePolicy))}${field("بداية التأمين",d(e.insuranceStart))}
+      ${field("انتهاء التأمين الطبي",d(e.insuranceExp)+"<br>"+expiry(e.insuranceExp),"wide")}${field("حالة التأمين",expiry(e.insuranceExp))}
+    </div></div>
+    <div class="emp-print-section"><h3>📝 4 — العقد والراتب</h3><div class="emp-fields">
+      ${field("رقم عقد العمل",v(e.contractNo))}${field("نوع العقد",v(e.contractType))}${field("بداية العقد",d(e.contractStart||e.hire))}
+      ${field("نهاية العقد",d(e.contractEnd)+"<br>"+expiry(e.contractEnd))}${field("الراتب الأساسي",money(e.salary))}${field("بدل السكن",money(e.housing))}
+      ${field("إجمالي الراتب وبدل السكن",money(totalPay))}${field("الآيبان لتحويل الراتب",`<span class="mono">${v(e.iban)}</span>`,"wide")}
+    </div></div>
+    ${related("📄 الوثائق المسجلة للعامل",["الوثيقة","الرقم","تاريخ الانتهاء","الحالة"],docs.map(x=>`<tr><td><b>${v(x.type)}</b></td><td>${v(x.number)}</td><td>${d(x.exp)}</td><td>${expiry(x.exp)}</td></tr>`))}
+    ${related("🌴 الإجازات المسجلة",["النوع","من","إلى","الحالة"],leaves.map(x=>`<tr><td>${v(x.type)}</td><td>${d(x.from)}</td><td>${d(x.to)}</td><td>${v({approved:"معتمدة",pending:"بانتظار الاعتماد",rejected:"مرفوضة"}[x.status]||x.status)}</td></tr>`))}
+    ${related("🧰 العهد والأصول",["العهدة","التسلسلي","القيمة","الاستلام — الإرجاع","الحالة"],custody.map(x=>`<tr><td><b>${v(x.item)}</b></td><td>${v(x.serial)}</td><td>${money(x.value)}</td><td>${d(x.date)} — ${d(x.due)}</td><td>${x.returned?"رجعت":"مفتوحة"}</td></tr>`))}
+    ${related("💰 آخر الرواتب المسجلة",["الشهر","الأساسي","بدلات","خصومات","الصافي","الحالة"],payroll.map(x=>`<tr><td>${v(x.month)}</td><td>${money(x.basic)}</td><td>${money(x.allow)}</td><td>${money(x.deduct)}</td><td><b>${money(x.net)}</b></td><td>${x.paid?"اتصرف":"لسه"}</td></tr>`))}
+    <div class="emp-sign"><div>توقيع العامل</div><div>الموارد البشرية</div><div>مدير المنشأة / الختم</div></div>
+   </div>`);
 }
 function clearEmployeeForm(){editingEmp=null;["eName","eJob","eDept","ePhone","eIqama","eIqamaIssue","eIqamaExp","ePassport","ePassportIssue","ePassportExp","eInsuranceCompany","eInsurancePolicy","eInsuranceStart","eInsuranceExp","eHire","eContractNo","eContractStart","eContractEnd","eSalary","eHousing","eIban","eLeaveDays"].forEach(i=>document.getElementById(i).value="");eStatus.value="active"}
 function deleteEmployee(id){if(confirm("حذف العامل ووثائقه وإجازاته؟")){db.employees=db.employees.filter(e=>e.id!==id);db.docs=db.docs.filter(d=>d.empId!==id);db.leaves=db.leaves.filter(l=>l.empId!==id);db.payroll=db.payroll.filter(p=>p.empId!==id);db.letterRequests=(db.letterRequests||[]).filter(r=>r.empId!==id);save();renderAll()}}
@@ -4833,7 +4909,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.4":"Version 11.4",
+"الدولة":"Country","الإصدار 11.5":"Version 11.5",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
