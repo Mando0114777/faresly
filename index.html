@@ -2309,7 +2309,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="form">
         <label class="muted">العقار / المزرعة<select id="lsProperty" onchange="syncLeaseTaxable()"></select></label>
         <input id="lsUnit" placeholder="الوحدة / الشقة / المحل">
-        <input id="lsTenant" placeholder="اسم المستأجر *">
+        <input id="lsTenant" placeholder="اسم الشركة / المستأجر *">
         <input id="lsPhone" placeholder="جوال المستأجر">
         <label class="muted">بداية العقد<input type="date" id="lsStart"></label>
         <label class="muted">نهاية العقد<input type="date" id="lsEnd"></label>
@@ -2627,7 +2627,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.16 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.17 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2911,7 +2911,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.16</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.17</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -5895,7 +5895,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.16":"Version 12.16",
+"الدولة":"Country","الإصدار 12.17":"Version 12.17",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -7167,30 +7167,19 @@ function renderCategoryPage(cat){
   el.innerHTML=`
   <div class="card"><h2>${C.icon} إضافة ${esc(C.one)}</h2>
    <div class="form noprint">
-     <input id="cp_${cat}_name" placeholder="اسم ${esc(C.one)} *">
-     <label class="muted">النوع<select id="cp_${cat}_kind">${C.kinds.map(k=>`<option>${esc(k)}</option>`).join("")}</select></label>
-     <input id="cp_${cat}_city" placeholder="المدينة / المحافظة">
-     <input id="cp_${cat}_district" placeholder="الحي / المنطقة">
-     <input id="cp_${cat}_address" placeholder="العنوان / الموقع">
-     <input id="cp_${cat}_owner" placeholder="المالك">
-     <input id="cp_${cat}_deed" placeholder="رقم الصك / العقد">
-     <input id="cp_${cat}_area" type="number" min="0" step="0.01" placeholder="المساحة (م²)">
-     <input id="cp_${cat}_units" type="number" min="0" step="1" placeholder="عدد الوحدات">
-     <label class="muted">الحالة<select id="cp_${cat}_status"><option value="active">شغال</option><option value="vacant">شاغر</option><option value="maintenance">صيانة</option><option value="stopped">متوقف</option></select></label>
-     <input id="cp_${cat}_notes" placeholder="ملاحظات">
+     <input id="cp_${cat}_name" placeholder="اسم ${esc(C.one)} *" onkeydown="if(event.key==='Enter')saveCatProperty('${cat}')">
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn" onclick="saveCatProperty('${cat}')">➕ إضافة ${esc(C.one)}</button></div>
-  </div>
-  <div class="card"><h2>${C.icon} ${esc(C.label)}</h2>
-   ${props.length?propIconGrid(props):`<p class="muted">مفيش ${esc(C.label)} مسجلة لسه. ضيف أول ${esc(C.one)} من فوق، وهيظهر هنا أيقونة باسمه.</p>`}
+   ${props.length?propIconGrid(props):`<p class="muted">مفيش ${esc(C.label)} مسجلة لسه. اكتب الاسم واضغط إضافة، وهتفتح صفحة ${esc(C.one)} الخاصة على طول.</p>`}
   </div>`;
 }
 function renderCategoryPages(){Object.keys(PROP_CATS).forEach(renderCategoryPage)}
 function saveCatProperty(cat){
   const name=cpv(cat,"name").trim();
   if(!name){alert("اكتب اسم "+PROP_CATS[cat].one);return}
-  db.properties.push({id:uid(),name,category:cat,kind:cpv(cat,"kind"),city:cpv(cat,"city").trim(),district:cpv(cat,"district").trim(),address:cpv(cat,"address").trim(),owner:cpv(cat,"owner").trim(),deed:cpv(cat,"deed").trim(),area:Number(cpv(cat,"area")||0),units:Number(cpv(cat,"units")||0),status:cpv(cat,"status"),notes:cpv(cat,"notes").trim()});
-  save();renderAll();
+  const x={id:uid(),name,category:cat,kind:PROP_CATS[cat].kinds[0]||"",city:"",district:"",address:"",owner:"",deed:"",area:0,units:0,status:"active",notes:""};
+  db.properties.push(x);
+  save();renderAll();openPropertyDetail(x.id);
 }
 function saveCatLease(cat){
   const propertyId=cpv(cat,"leaseProp"),tenant=cpv(cat,"tenant").trim(),rent=Number(cpv(cat,"rent")||0),start=cpv(cat,"leaseStart"),end=cpv(cat,"leaseEnd");
@@ -7470,7 +7459,7 @@ function pdMeterSection(x,type,meters,readings){
   const isWater=type==="water",icon=isWater?"💧":"⚡",label=isWater?"المية":"الكهربا";
   const unpaid=readings.filter(r=>!r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
   const paid=readings.filter(r=>r.paid).reduce((s,r)=>s+Number(r.amount||0),0);
-  return `<div class="card"><div class="row"><h2 style="flex:1">${icon} عدادات ${label} — ${esc(x.name)}</h2>
+  return `<div class="card"><div class="row"><h2 style="flex:1">${icon} عدادات وفواتير ${label} — ${esc(x.name)}</h2>
     <span class="muted">مدفوع: <b>${money(paid)}</b> • غير مدفوع: <b class="${unpaid>0?"red":"green"}">${money(unpaid)}</b></span></div>
    <div class="form noprint">
      <input id="pd_${type}Number" placeholder="رقم عداد ${label} *">
@@ -7555,7 +7544,7 @@ function renderPropertyDetail(){
   <div class="card"><h2>📜 خانة العقد — ${esc(x.name)}</h2>
    <div class="form noprint">
      <input id="pd_unit" placeholder="الوحدة / الشقة / المحل">
-     <input id="pd_tenant" placeholder="اسم المستأجر *">
+     <input id="pd_tenant" placeholder="اسم الشركة / المستأجر *">
      <input id="pd_phone" placeholder="جوال المستأجر">
      <label class="muted">بداية العقد<input type="date" id="pd_leaseStart" value="${todayIso}"></label>
      <label class="muted">نهاية العقد<input type="date" id="pd_leaseEnd"></label>
@@ -7576,11 +7565,11 @@ function renderPropertyDetail(){
   </div>
 
   <div class="card"><h2>💰 خانة قيمة الإيجار — ${esc(x.name)}</h2>
-   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة / المستأجر</th><th>قيمة الإيجار قبل الضريبة</th><th>الضريبة</th><th>الدفعة شامل الضريبة</th><th>الدفع كل</th><th>إجمالي قيمة العقد</th></tr>
+   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة / المستأجر</th><th>قيمة الإيجار قبل الضريبة</th><th>الضريبة</th><th>الدفعة شامل الضريبة</th><th>الدفع كل</th><th>عدد الدفعات</th><th>إجمالي العقد</th><th>المدفوع</th><th>اللي لسه ما اتدفعش</th><th>المتأخر</th></tr>
     ${leases.map(l=>{const c=leaseCalc(l),vat=l.taxable?Number(l.rent)*countryVatRate()/100:0;return `<tr><td><b>${esc(l.unit||"—")} — ${esc(l.tenant)}</b></td>
     <td>${money(l.rent)}</td><td>${l.taxable?money(vat):"غير خاضع"}</td>
-    <td><b>${money(Number(l.rent)+vat)}</b></td><td>${FREQ_LABEL[l.freq]||""}</td><td><b>${money(c.contract)}</b></td></tr>`}).join("")}
-    <tr><td><b>إجمالي قيمة إيجار ${esc(x.name)}</b></td><td></td><td></td><td><b>${money(rentValue)}</b></td><td></td><td><b>${money(contractTotal)}</b></td></tr></table></div>`
+    <td><b>${money(Number(l.rent)+vat)}</b></td><td>${FREQ_LABEL[l.freq]||""}</td><td><b>${c.inst.length} دفعة</b></td><td><b>${money(c.contract)}</b></td><td><b class="green">${money(c.paid)}</b></td><td><b>${money(c.remaining)}</b></td><td>${c.overdue>0?`<b class="red">${money(c.overdue)}</b>`:"مفيش"}</td></tr>`}).join("")}
+    <tr><td><b>إجمالي قيمة إيجار ${esc(x.name)}</b></td><td></td><td></td><td><b>${money(rentValue)}</b></td><td></td><td></td><td><b>${money(contractTotal)}</b></td><td><b class="green">${money(paidTotal)}</b></td><td><b>${money(remaining)}</b></td><td><b class="${overdue>0?"red":"green"}">${money(overdue)}</b></td></tr></table></div>`
     :`<p class="muted">قيمة الإيجار هتظهر هنا أول ما تسجّل عقد إيجار في خانة العقد اللي فوق.</p>`}
   </div>
 
