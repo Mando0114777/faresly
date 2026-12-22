@@ -1310,6 +1310,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 @media print{html[data-mode] body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}body.printing #printArea{display:block!important}.emp-print-section,.emp-hero,.emp-summary{break-inside:avoid}.emp-related{break-inside:auto}}
 
+
+/* 12.0: التنبيهات في العمود الجانبي، شيل المؤشرات الذكية، ومربعا خدمات الموظفين والحسابات في الرئيسية */
+.home-service-boxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.home-service-box{background:#fff;border:1.5px solid #ecd9b8;border-radius:24px;overflow:hidden;box-shadow:0 8px 22px rgba(93,58,23,.10)}
+.hsb-head{padding:20px 22px 16px;color:#fff;position:relative;overflow:hidden}
+.hsb-head:before{content:"";position:absolute;left:-34px;top:-46px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.16)}
+.home-service-box.labor .hsb-head{background:linear-gradient(150deg,#1d9d66,#0b5c39);border-bottom:4px solid #d9a441}
+.home-service-box.accounts .hsb-head{background:linear-gradient(150deg,#d9a441,#9c6d1c);border-bottom:4px solid #7c3aed}
+.hsb-head h3{margin:0 0 5px;font-family:var(--serif);font-size:27px;line-height:1.3;color:#fff;position:relative}
+.hsb-head p{margin:0;font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.95);position:relative}
+.home-service-box .service-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;padding:16px}
+.home-service-box .service-grid button{min-height:72px}
+.side-alerts-wrap{margin-top:18px;border-top:1px solid rgba(217,180,91,.35);padding-top:14px}
+.side-alerts-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--serif);font-size:17px;font-weight:700;color:#f3d98b;margin-bottom:10px}
+.side-alerts-title .cnt{background:#cf352b;color:#fff;border-radius:999px;min-width:24px;height:24px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12.5px;font-weight:900}
+.side-alerts-title .cnt.zero{background:#1d9d66}
+#homeAlerts{display:flex;flex-direction:column;gap:8px}
+.side-alert{display:block;width:100%;text-align:right;font-family:var(--sans);background:rgba(255,253,248,.10);border:1px solid rgba(243,217,139,.45);border-inline-start:5px solid #e08a1e;border-radius:14px;padding:10px 12px;color:#fff;cursor:pointer}
+.side-alert.expired{border-inline-start-color:#ef4444;background:rgba(207,53,43,.22)}
+.side-alert:hover{background:rgba(243,217,139,.20)}
+.side-alert b{display:block;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+.side-alert span{display:block;font-size:11.5px;color:#e9e1cf;line-height:1.7;overflow-wrap:anywhere}
+.side-alert .badge{margin-top:4px;background:#fff;font-weight:900}.side-alert .badge.b-red{color:#b91c1c}.side-alert .badge.b-orange{color:#c2410c}.side-alert .badge.b-green{color:#15803d}
+.side-alerts-empty{margin:0;background:rgba(29,157,102,.20);border:1px solid rgba(134,239,172,.45);border-radius:14px;padding:11px 12px;color:#dcfce7;font-size:13px;font-weight:800;line-height:1.8}
+.side-alerts-more{width:100%;font-family:var(--sans);font-weight:900;font-size:13px;color:#2e1065;background:linear-gradient(180deg,#f3d98b,#d9b45b);border:0;border-radius:12px;padding:10px;cursor:pointer}
+@media(max-width:1100px){.home-service-box .service-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .home-service-boxes{grid-template-columns:minmax(0,1fr);gap:14px}
+ .home-service-box .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:13px}
+ .hsb-head{padding:16px 18px 13px}.hsb-head h3{font-size:23px}
+ .side-alerts-wrap{margin-top:12px;padding-top:10px}
+ #homeAlerts .side-alert:nth-child(n+4){display:none}
+}
+@media(max-width:420px){.home-service-box .service-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* 11.6: شيل سطر «فارسلي · الرئيسية» الصغير فوق العنوان — العنوان الكبير بس */
 
 /* ===== 4.6 نسخة التطبيق/الجوال: شريط سفلي وبطاقات لمس ===== */
@@ -1393,6 +1428,10 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
       <button data-tab="trials" data-group="org"><span class="no">04</span><span class="ic">🎁</span> عملاء التجربة</button>
       </div>
     </nav>
+    <div class="side-alerts-wrap" id="homeAlertsCard">
+      <div class="side-alerts-title"><span>⚠️ تنبيهات الانتهاء</span><span class="cnt zero" id="sideAlertsCount">0</span></div>
+      <div id="homeAlerts"></div>
+    </div>
     <div class="side-stats-wrap" id="sideStatsWrap">
       <div class="side-stats-title">📊 مؤشرات المنشأة</div>
       <div class="side-stats" id="stats"></div>
@@ -1406,12 +1445,9 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
 <main>
   <!-- الرئيسية -->
   <section id="tab-home">
-    <div class="section-entries noprint">
-      <button type="button" class="section-entry labor" data-section-card="labor" aria-expanded="false" onclick="openSectionServices('labor')"><b>👥 إدارة الموظفين</b><span>العمال والوثائق والتنبيهات والرواتب والإجازات وطلبات الخطابات والحضور والإضافي والعهد.</span><em>اضغط عشان تشوف كل الخدمات ▾</em></button>
-      <button type="button" class="section-entry accounts" data-section-card="accounts" aria-expanded="false" onclick="openSectionServices('accounts')"><b>🧮 الحسابات</b><span>فواتير الإيرادات وفواتير المشتريات والمصروفات والموردين والسندات والعملاء والمخزون والقيود اليومية وكشف الحساب والتقارير.</span><em>اضغط عشان تشوف كل الخدمات ▾</em></button>
-    </div>
-    <div class="section-services noprint" id="services-labor">
-      <h3>👥 خدمات إدارة الموظفين</h3><p>اختار الخدمة اللي عايزها:</p>
+    <div class="home-service-boxes noprint">
+    <div class="home-service-box labor" data-section-card="labor" id="services-labor">
+      <div class="hsb-head"><h3>👥 خدمات إدارة الموظفين</h3><p>العمال والوثائق والتنبيهات والرواتب والإجازات والحضور والعهد — اختار الخدمة اللي عايزها.</p></div>
       <div class="service-grid">
         <button onclick="goTab('employees')"><span class="ic">👥</span> العمال</button>
         <button onclick="goTab('docs')"><span class="ic">📄</span> الوثائق والتنبيهات</button>
@@ -1421,8 +1457,8 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button onclick="goTab('custody')"><span class="ic">🧰</span> العهد والأصول</button>
       </div>
     </div>
-    <div class="section-services noprint" id="services-accounts">
-      <h3>🧮 خدمات الحسابات</h3><p>اختار الخدمة اللي عايزها:</p>
+    <div class="home-service-box accounts" data-section-card="accounts" id="services-accounts">
+      <div class="hsb-head"><h3>🧮 خدمات الحسابات</h3><p>الإيرادات والمشتريات والمصروفات والسندات والمخزون والقيود والتقارير — اختار الخدمة اللي عايزها.</p></div>
       <div class="service-grid">
         <button onclick="goTab('sales')"><span class="ic">🧾</span> فواتير الإيرادات</button>
         <button onclick="goTab('purchases')"><span class="ic">🛒</span> فواتير المشتريات</button>
@@ -1436,21 +1472,8 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <button onclick="goTab('vat')"><span class="ic">🧾</span> الإقرار الضريبي</button>
       </div>
     </div>
+    </div>
     <div id="homeLeaveRequests"></div>
-    <div class="card" id="homeAlertsCard"><h2>⚠️ تنبيهات الانتهاء القريبة</h2><div id="homeAlerts"></div></div>
-    <div class="card" id="homeInsightsCard"><h2>🧭 مؤشرات ذكية للمنشأة</h2><div id="insights"></div>
-      <div class="quick noprint" style="margin-top:12px">
-        <button class="btn alt small" onclick="goTab('attendance')">تسجيل حضور</button>
-        <button class="btn alt small" onclick="goTab('custody')">إضافة عهدة</button>
-        <button class="btn alt small" onclick="goTab('sales')">فاتورة إيراد</button>
-        <button class="btn alt small" onclick="goTab('expenses')">تسجيل مصروف</button>
-        <button class="btn alt small" onclick="goTab('purchases')">فاتورة مشتريات</button>
-        <button class="btn alt small" onclick="goTab('customers')">العملاء</button>
-        <button class="btn alt small" onclick="goTab('inventory')">المخزون</button>
-        <button class="btn alt small" onclick="goTab('journal')">قيد يومي</button>
-        <button class="btn alt small" onclick="goTab('statement')">كشف حساب</button>
-        <button class="btn alt small" onclick="goTab('reports')">التقارير</button>
-      </div></div>
     <div class="home-trial-end">
       <div id="trialAlert"></div>
       <div class="trial-banner noprint"><div><b id="trialTitle">🎁 تجربة مجانية 14 يوم</b><br><span id="trialText">جرّب كل الأقسام الأول، والدفع بعد التجربة.</span></div><button class="btn alt" onclick="whatsappSupport()">💬 دعم واتساب</button></div>
@@ -2254,7 +2277,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.0 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2529,7 +2552,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.0</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3061,15 +3084,7 @@ function toggleNavGroup(g){
 }
 function openSectionServices(g){
   const panel=document.getElementById("services-"+g);
-  const wasOpen=panel&&panel.classList.contains("open");
-  document.querySelectorAll(".section-services").forEach(x=>x.classList.remove("open"));
-  document.querySelectorAll("[data-section-card]").forEach(c=>{c.classList.remove("open");c.setAttribute("aria-expanded","false")});
-  if(panel&&!wasOpen){
-    panel.classList.add("open");
-    const card=document.querySelector('[data-section-card="'+g+'"]');
-    if(card){card.classList.add("open");card.setAttribute("aria-expanded","true")}
-    panel.scrollIntoView({behavior:"smooth",block:"nearest"});
-  }
+  if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 const empName=id=>id==="company"?"المنشأة":(db.employees.find(e=>e.id===id)?.name||"—");
 function allDocs(){
@@ -3126,7 +3141,6 @@ function renderHome(){
   ].join("");
   const _sw=document.getElementById("sideStatsWrap");if(_sw)_sw.style.display=document.getElementById("stats").innerHTML.trim()?"":"none";
   const _ac=document.getElementById("homeAlertsCard");if(_ac)_ac.style.display=(canSee("docs")||canSee("employees"))?"":"none";
-  const _ic=document.getElementById("homeInsightsCard");if(_ic)_ic.style.display=(canSee("employees")&&canSee("reports"))?"":"none";
   const pendingLeaves=db.leaves.filter(l=>l.status==="pending");
   document.getElementById("homeLeaveRequests").innerHTML=(canApproveLeaves()&&pendingLeaves.length)?`
     <div class="card home-leave-alert"><h2>📥 طلبات إجازات الموظفين</h2>
@@ -3140,11 +3154,14 @@ function renderHome(){
       <button class="btn noprint" onclick="goTab('leaves')">افتح خانة طلبات الخطابات والشهادات</button>
     </div>`;
   const alerts=docs.filter(d=>daysLeft(d.exp)<=db.settings.alertDays);
-  document.getElementById("homeAlerts").innerHTML=alerts.length?alerts.map(d=>`
-    <div class="card alert ${daysLeft(d.exp)<0?"expired":""}" style="margin-bottom:8px">
-      <b>${esc(d.type)}</b> — ${esc(empName(d.empId))} ${d.number?`<span class="muted">(${esc(d.number)})</span>`:""}
-      <div class="row" style="justify-content:space-between"><span class="muted">الانتهاء: ${esc(d.exp)}</span>${badgeFor(d.exp)}</div>
-    </div>`).join(""):`<p class="muted">مفيش وثائق قربت تنتهي. 🎉</p>`;
+  const _cnt=document.getElementById("sideAlertsCount");
+  if(_cnt){_cnt.textContent=alerts.length;_cnt.classList.toggle("zero",!alerts.length)}
+  document.getElementById("homeAlerts").innerHTML=alerts.length?alerts.slice(0,5).map(d=>`
+    <button type="button" class="side-alert ${daysLeft(d.exp)<0?"expired":""}" onclick="goTab('docs')" title="اضغط لفتح الوثائق والتنبيهات">
+      <b>${esc(d.type)} — ${esc(empName(d.empId))}</b>
+      <span>${d.number?esc(d.number)+" • ":""}الانتهاء: ${esc(d.exp)}</span>${badgeFor(d.exp)}
+    </button>`).join("")+(alerts.length>5?`<button type="button" class="side-alerts-more" onclick="goTab('docs')">و${alerts.length-5} تنبيه تاني — شوف الكل</button>`:"")
+    :`<p class="side-alerts-empty">مفيش وثائق قربت تنتهي 🎉</p>`;
 }
 function fillEmpSelects(){
   const opts=db.employees.filter(e=>e.status!=="ended").map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("");
@@ -4227,6 +4244,7 @@ function gosiEstimate(e){const base=Number(e.salary||0)+Number(e.housing||0);con
 function leaveBalance(e){const used=db.leaves.filter(l=>l.empId===e.id&&l.status==="approved"&&l.type==="سنوية"&&String(l.from).startsWith(String(today().getFullYear()))).reduce((s,l)=>s+Math.round((new Date(l.to)-new Date(l.from))/86400000)+1,0);return Math.max(0,Number(e.leaveDays??21)-used)}
 function overtimePay(a){const e=db.employees.find(x=>x.id===a.empId);return e?Number(e.salary||0)/30/8*1.5*Number(a.overtime||0):0}
 function renderInsights(){
+  if(!document.getElementById("insights"))return;
   const active=db.employees.filter(e=>e.status!=="ended");
   const citizens=active.filter(e=>e.nationality==="saudi"||e.nationality==="citizen").length;
   const saud=active.length?Math.round(citizens/active.length*100):0;
@@ -5195,7 +5213,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.9":"Version 11.9",
+"الدولة":"Country","الإصدار 12.0":"Version 12.0",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5220,7 +5238,7 @@ const LOGIN_I18N={
 "إحنا بنعمل إيه؟":"What do we do?",
 "فارسلي معمول لمين؟":"Who is Faresly for?",
 "قيمنا في الشغل":"Our values",
-"👥 إدارة الموظفين":"👥 Employee management",
+"👥 إدارة الموظفين":"👥 Employee management","⚠️ تنبيهات الانتهاء":"⚠️ Expiry alerts","👥 خدمات إدارة الموظفين":"👥 Employee management services","🧮 خدمات الحسابات":"🧮 Accounting services","مفيش وثائق قربت تنتهي 🎉":"No documents expiring soon 🎉",
 "🧮 الحسابات":"🧮 Accounting",
 "🏢 إدارة المنشأة ومزايا عامة":"🏢 Company management & general features",
 "🎁 التجربة والباقات":"🎁 Trial & plans",
@@ -5659,8 +5677,8 @@ function applyPermissions(){
     document.querySelectorAll("#tabs button[data-tab]").forEach(b=>{b.style.display=canSee(b.dataset.tab)?"":"none"});
     document.querySelectorAll("[data-navgroup]").forEach(g=>{const any=[...document.querySelectorAll('#tabs button[data-group="'+g.dataset.navgroup+'"]')].some(b=>b.style.display!=="none");g.style.display=any?"":"none"});
     const svcGroups={labor:["employees","docs","payroll","leaves","attendance","custody"],accounts:["sales","purchases","expenses","suppliers","customers","inventory","journal","statement","reports","vat"]};
-    Object.entries(svcGroups).forEach(([g,tabs])=>{const any=tabs.some(t=>canSee(t));const card=document.querySelector('[data-section-card="'+g+'"]');if(card)card.style.display=any?"":"none";const panel=document.getElementById("services-"+g);if(panel&&!any)panel.classList.remove("open")});
-    document.querySelectorAll(".section-services .service-grid button,.quick button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/goTab\('([^']+)'\)/);if(m)b.style.display=canSee(m[1])?"":"none"});
+    Object.entries(svcGroups).forEach(([g,tabs])=>{const any=tabs.some(t=>canSee(t));const card=document.querySelector('[data-section-card="'+g+'"]');if(card)card.style.display=any?"":"none";const panel=document.getElementById("services-"+g);if(panel)panel.style.display=any?"":"none"});
+    document.querySelectorAll(".home-service-box .service-grid button,.quick button").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/goTab\('([^']+)'\)/);if(m)b.style.display=canSee(m[1])?"":"none"});
     if(currentUser&&!canSee(currentTab)){const first=userPerms(currentUser)[0];if(first){applyingPerms=false;goTab(first);return}}
   }finally{applyingPerms=false}
 }
