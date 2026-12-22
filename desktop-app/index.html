@@ -203,7 +203,7 @@ tbody tr:hover{background:#fbf7ec}
 .print-head .brand{display:flex;gap:14px;align-items:center}
 .print-head .brand img{width:72px;height:72px;object-fit:contain}
 .print-head .app-brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#17352a}
-.print-head .app-brand svg{width:54px;height:54px}
+.print-head .app-brand img{width:74px;height:58px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(217,180,91,.75)}
 @media(max-width:900px){.logo-box{width:112px;height:112px}.profile-hero .who h2{font-size:27px}}
 footer{border-top:3px double var(--ink);margin:0 34px;padding:14px 0 26px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){
@@ -241,7 +241,7 @@ footer{border-top:3px double var(--ink);margin:0 34px;padding:14px 0 26px;font-s
  .shell{display:block}main{padding:0;max-width:none}
  .card{box-shadow:none;break-inside:avoid}
  table{font-size:12px}th,td{padding:6px 5px}tr{break-inside:avoid}
- body.printing .shell{display:none!important}
+ body.printing .shell,body.printing .phone-nav,body.printing .wa-float{display:none!important}
  body.printing #printArea{display:block}
 }
 
@@ -1111,6 +1111,207 @@ body:has(>#loginOverlay[dir="ltr"]:not(.hidden)) .wa-float{padding-left:13px;pad
 #tab-home .quick .btn{width:100%;min-height:44px}
 @media(max-width:640px){#tab-home{gap:14px}#tab-home .quick{grid-template-columns:1fr 1fr}}
 
+/* ===== 11.0: تصميم مراح على داخلي فارسلي — هيدر غامق بحد ذهبي، كريمي، بطاقات بيضاء مدوّرة بشريط ذهبي، مؤشرات ملوّنة، أيقونات دائرية ===== */
+body{background:linear-gradient(180deg,#f3ead9 0,#faf6ee 300px,#faf6ee 100%)}
+.content{background:transparent}
+.sidebar{background:linear-gradient(165deg,#6d28d9 0,#3b0764 55%,#24044a 100%);border-left:5px solid #d9a441;box-shadow:-10px 0 30px rgba(36,4,74,.30)}
+.company-card{background:rgba(255,255,255,.10);border:1.5px solid rgba(243,217,139,.55);border-radius:18px}
+nav#tabs button{border-radius:14px;border-bottom:0;margin-bottom:4px;padding:10px 12px}
+nav#tabs button.active{background:linear-gradient(90deg,rgba(217,164,65,.32),rgba(255,255,255,.10));border-right:4px solid #d9a441;color:#fff}
+.topbar{background:linear-gradient(150deg,#7c3aed 0,#4c1d95 55%,#2e1065 100%);border-bottom:5px solid #d9a441;border-radius:0 0 26px 26px;box-shadow:0 10px 26px rgba(46,16,101,.32);color:#fff;padding-top:16px;padding-bottom:16px}
+.topbar h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar .issue{color:#ffe9b0}
+.topbar .date{color:#ede9fe}
+main section>.card,main .card{background:#fff;border:1.5px solid #ecd9b8;border-inline-start:7px solid #d9a441;border-radius:22px;box-shadow:0 5px 16px rgba(93,58,23,.09);padding:20px}
+main .card h2{color:#2e1065}
+main .grid .card{border-inline-start:1.5px solid #ecd9b8;border-top:6px solid #d9a441;border-radius:20px}
+.section-entry{border-radius:24px;padding:26px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(46,16,101,.24)}
+.section-entry:before{content:"";position:absolute;left:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.16)}
+.section-entry.labor{background:linear-gradient(150deg,#1d9d66,#0b5c39);border:2px solid #d9a441;color:#fff}
+.section-entry.accounts{background:linear-gradient(150deg,#d9a441,#9c6d1c);border:2px solid #7c3aed;color:#fff}
+.section-entry span{color:rgba(255,255,255,.94)}
+.section-entry em{background:rgba(255,255,255,.20);border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.section-services{background:#fff;border:1.5px solid #ecd9b8;border-radius:22px;box-shadow:0 5px 16px rgba(93,58,23,.09);padding:18px}
+.service-grid{gap:12px}
+.service-grid button{background:#fff;border:1.5px solid #ecd9b8;border-radius:20px;padding:16px 14px;color:#2e1065;font-weight:800;box-shadow:0 3px 10px rgba(93,58,23,.08)}
+.service-grid button:hover{background:#fdf8ef;border-color:#d9a441;transform:translateY(-1px)}
+.service-grid .ic{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:23px;color:#fff;background:linear-gradient(150deg,#7c3aed,#3b0764);box-shadow:0 4px 11px rgba(46,16,101,.26)}
+.service-grid button:nth-child(4n+2) .ic{background:linear-gradient(150deg,#1d9d66,#0b5c39)}
+.service-grid button:nth-child(4n+3) .ic{background:linear-gradient(150deg,#d9a441,#9c6d1c)}
+.service-grid button:nth-child(4n) .ic{background:linear-gradient(150deg,#2b7a9e,#174e6b)}
+#stats.side-stats .card{border:0;border-radius:19px;padding:15px 7px 12px;color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,.20)}
+#stats.side-stats .card:before{content:"";position:absolute;left:-18px;top:-24px;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.16)}
+#stats.side-stats .card:nth-child(1){background:linear-gradient(150deg,#1d9d66,#0b5c39)}
+#stats.side-stats .card:nth-child(2){background:linear-gradient(150deg,#cf352b,#8c1d16)}
+#stats.side-stats .card:nth-child(3){background:linear-gradient(150deg,#e08a1e,#a35c08)}
+#stats.side-stats .card:nth-child(4){background:linear-gradient(150deg,#d9a441,#9c6d1c)}
+#stats.side-stats .card:nth-child(5){background:linear-gradient(150deg,#c05a8a,#84355f)}
+#stats.side-stats .card:nth-child(6){background:linear-gradient(150deg,#2b7a9e,#174e6b)}
+#stats.side-stats .card:nth-child(7){background:linear-gradient(150deg,#7c3aed,#3b0764)}
+#stats.side-stats .card:nth-child(8){background:linear-gradient(150deg,#0f766e,#134e4a)}
+#stats.side-stats .stat,#stats.side-stats .stat.red,#stats.side-stats .stat.orange,#stats.side-stats .stat.green{color:#fff;position:relative}
+#stats.side-stats .label{color:rgba(255,255,255,.95);font-weight:700;position:relative}
+#stats.side-stats .open-hint{color:#ffe9b0;position:relative}
+#stats.side-stats button.card:hover{filter:brightness(1.07);transform:translateY(-1px)}
+main input,main select,main textarea{border:1.5px solid #d9c48a;border-radius:14px;background:#fff}
+main input:focus,main select:focus,main textarea:focus{outline:2px solid rgba(217,164,65,.55);border-color:#b98a1c}
+main .btn{border-radius:14px;background:linear-gradient(150deg,#7c3aed,#3b0764);color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(46,16,101,.24)}
+main .btn.alt{background:#f3e2c2;color:#3b0764;box-shadow:none}
+main .btn.danger{background:linear-gradient(150deg,#cf352b,#8c1d16);color:#fff}
+main th{background:linear-gradient(180deg,#4c1d95,#3b0764);color:#ffe9b0;border-bottom:3px solid #d9a441}
+main tbody tr:nth-child(even){background:#fdf8ef}
+main tbody tr:hover{background:#f7ecd2}
+.badge{border-radius:999px;background:#ede9fe;color:#4c1d95;font-weight:800}
+.emp-section{border:1.5px solid #ecd9b8;border-radius:20px;background:#fff}
+.emp-section:nth-child(even){background:#fdf8ef;border-color:#ecd9b8}
+.emp-sec-no{background:linear-gradient(150deg,#ffe9b0,#d9a441);color:#3b0764;border:2px solid #fff3d6}
+.trial-banner{background:linear-gradient(150deg,#7c3aed,#2e1065);border:2px solid #d9a441;border-radius:22px;box-shadow:0 8px 20px rgba(46,16,101,.25)}
+.request-card{border-radius:20px;border-inline-start:7px solid #d9a441}
+@media(max-width:860px){.topbar{border-radius:0 0 22px 22px}.section-entry{padding:20px}main section>.card,main .card{padding:16px}}
+@media print{body,.content{background:#fff}.topbar{display:none!important}main .card,main section>.card{box-shadow:none;border-inline-start:1px solid #ccc}}
+/* 11.1: شيل FARESLY EST 2026 من عمود فارسلي وتكبير أيقونة الرئيسية */
+.masthead h1{align-self:center}
+.masthead .brand-mark.horse-logo{grid-row:auto}
+#tabs button[data-tab="home"]{align-items:center}
+#tabs button[data-tab="home"] .ic{font-size:28px;line-height:1}
+/* 11.2: عرض الجوال — عمود الكمبيوتر ما يظهرش كعمود جانبي؛ شريط تنقل مضغوط فوق والمؤشرات بس، والمحتوى بعرض الشاشة كله */
+@media(max-width:900px){
+ html,body{overflow-x:hidden}
+ .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important}
+ .sidebar{position:static!important;height:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;padding:10px 12px 12px!important;border-left:0!important;border-bottom:3px solid #d9a441;box-shadow:none!important}
+ .sidebar .masthead,.sidebar .company-card,.sidebar .nav-title,.sidebar .side-foot{display:none!important}
+ nav#tabs{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px;overflow:visible!important;padding-bottom:0}
+ nav#tabs>button{flex:1 1 auto;width:auto!important;margin:0!important;padding:10px 12px!important;font-size:15px;text-align:center}
+ nav#tabs .nav-group small{display:none!important}
+ nav#tabs .nav-submenu{flex:1 1 100%}
+ nav#tabs .nav-submenu.open{display:flex!important;gap:8px;flex-wrap:wrap}
+ nav#tabs .nav-submenu button{flex:1 1 30%;width:auto!important;margin:0!important;text-align:center}
+ .side-stats-wrap{margin-top:10px;padding-top:10px}
+ #stats.side-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+ #stats.side-stats .card{min-height:64px;padding:8px 3px;border-radius:14px}
+ #stats.side-stats .stat{font-size:17px}
+ #stats.side-stats .label{font-size:10.5px;line-height:1.35}
+ #stats.side-stats .open-hint{display:none}
+ .content{width:auto!important;min-width:0}
+ .topbar{padding:12px 14px 10px!important}
+ main{padding:16px 12px 34px!important;max-width:none!important}
+ footer{margin:0 12px!important}
+}
+/* 11.3: شريط تنقل سفلي زي التلفون — رجوع يمين، الرئيسية في النص، الصفحات المفتوحة شمال؛ وزر الرجوع العلوي اتشال */
+.phone-nav{position:fixed;inset-inline:0;bottom:0;z-index:55;display:flex;direction:rtl;background:linear-gradient(180deg,#4c1d95,#2e1065);border-top:3px solid #d9a441;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(46,16,101,.35);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.phone-nav button{flex:1;background:none;border:0;border-radius:16px;padding:6px 2px 4px;font-family:var(--sans);font-size:12.5px;font-weight:800;color:#ede9fe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;position:relative}
+.phone-nav button .ic{font-size:25px;line-height:1.15}
+.phone-nav button.active{color:#3b0764;background:linear-gradient(180deg,#f3d98b,#d9b45b)}
+.phone-nav button:disabled{opacity:.38;cursor:default}
+.phone-nav .open-count{position:absolute;top:2px;inset-inline-start:calc(50% - 30px);background:#d9a441;color:#2e1065;border-radius:999px;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900}
+body:has(>#loginOverlay:not(.hidden)) .phone-nav,body:has(>#loginOverlay:not(.hidden)) .open-pages-sheet,body:has(>#loginOverlay:not(.hidden)) .open-pages-scrim{display:none!important}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float{bottom:92px}
+.content{padding-bottom:96px}
+.open-pages-scrim{position:fixed;inset:0;z-index:56;background:rgba(20,8,45,.5);display:none}
+.open-pages-scrim.open{display:block}
+.open-pages-sheet{position:fixed;inset-inline:0;bottom:0;z-index:57;background:linear-gradient(180deg,#fffdf4,#fdf3d8);border-top:3px solid #d9a441;border-radius:24px 24px 0 0;padding:12px 18px calc(96px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;max-height:76vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(46,16,101,.35)}
+.open-pages-sheet.open{transform:none}
+.open-pages-sheet .grab{width:46px;height:5px;border-radius:99px;background:#d9c48a;margin:2px auto 12px}
+.open-pages-sheet h3{margin:0 0 4px;font-family:var(--serif);font-size:23px;color:#3b0764}
+.open-pages-sheet p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.open-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.open-pages-grid button{display:flex;align-items:center;gap:9px;text-align:right;background:#fff;border:1.5px solid #ecd9b8;border-radius:16px;padding:14px;font-family:var(--sans);font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;min-height:60px}
+.open-pages-grid button.current{border-color:#d9a441;background:linear-gradient(180deg,#fff6dc,#fbeec4)}
+.open-pages-grid .ic{font-size:21px}
+.open-pages-grid small{display:block;color:var(--muted);font-weight:700;font-size:11.5px}
+@media print{.phone-nav,.open-pages-sheet,.open-pages-scrim{display:none!important}.content{padding-bottom:0}}
+/* 11.4: إصلاح الجوال المكبّر والمقصوص — منع تكبير خط كروم التلقائي، وكل حاجة بعرض الشاشة من غير قص */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:900px){
+ html,body{width:100%;max-width:100%;overflow-x:clip!important}
+ body{font-size:15px}
+ .shell,.content,main,.topbar{width:100%!important;max-width:100%!important;min-width:0!important}
+ footer{width:auto!important;max-width:100%!important;min-width:0!important}
+ .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important}
+ .sidebar{width:100%!important;max-width:100%!important}
+ main{padding:14px 12px 110px!important;margin:0!important}
+ .topbar{padding:12px 14px 10px!important;gap:8px}
+ .topbar h2{font-size:23px!important;line-height:1.3}
+ .topbar .issue{font-size:11px;letter-spacing:1px}
+ .section-entries{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .section-entry{width:100%;max-width:100%;padding:18px!important;border-radius:20px}
+ .section-entry b{font-size:23px!important;line-height:1.35;overflow-wrap:anywhere}
+ .section-entry span{font-size:13.5px!important;line-height:1.8}
+ .section-entry em{font-size:13px;padding:6px 13px}
+ .section-services{padding:14px!important}
+ .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px}
+ .service-grid button{min-width:0;padding:12px 10px!important;font-size:14px!important;overflow-wrap:anywhere}
+ .service-grid .ic{width:40px;height:40px;font-size:19px}
+ .grid,.form,.request-grid,.idea-grid{grid-template-columns:minmax(0,1fr)!important}
+ #tab-home .quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ main .card,main section>.card{width:100%;max-width:100%;padding:16px 14px!important;overflow-wrap:anywhere}
+ .card h2{font-size:20px}
+ img,svg,video,canvas{max-width:100%}
+ input,select,textarea{font-size:16px;max-width:100%}
+ .table-wrap,main .card{overflow-x:auto}
+ table{min-width:0}
+ .wa-float{inset-inline-end:12px;padding:10px 14px;font-size:13.5px}
+ footer{margin:0 12px!important}
+}
+@media(max-width:420px){
+ .service-grid{grid-template-columns:minmax(0,1fr)!important}
+ #stats.side-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .topbar h2{font-size:21px!important}
+ .section-entry b{font-size:21px!important}
+}
+
+/* 11.8: طباعة كل خدمة عامل + سجل حضور وانصراف وخصم غياب */
+.daily-att-table select,.daily-att-table input{min-width:104px;padding:9px 10px}
+.daily-att-table input[type=time]{min-width:112px}.daily-att-table input[type=number]{min-width:82px}
+.att-deduct{color:#b91c1c;font-weight:900}.att-present{color:#15803d;font-weight:900}
+.print-sign3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:34px;text-align:center}
+.print-sign3 div{border-top:1px solid #9a7b2d;padding-top:8px;color:#43305f;font-weight:800}
+@media(max-width:640px){.print-sign3{grid-template-columns:1fr;gap:28px}}
+/* 11.5: ملف بيانات عامل كامل للطباعة وPDF بتصميم فارسلي */
+.emp-print{--ep:#3b0764;--ep2:#6d28d9;--eg:#d9a441;color:#24163f}
+.emp-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.emp-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#2e1065,#6d28d9 62%,#7c3aed);color:#fff;border:2px solid #d9a441;border-radius:20px;padding:13px 17px;margin-bottom:10px;box-shadow:0 10px 24px rgba(59,7,100,.18)}
+.emp-avatar{flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6df9a,#d9a441);color:#2e1065;font-family:var(--serif);font-size:34px;font-weight:900;border:3px solid rgba(255,255,255,.75)}
+.emp-hero h2{margin:0 0 2px;font-family:var(--serif);font-size:27px;line-height:1.25;color:#fff}
+.emp-hero p{margin:0;color:#ede9fe;font-size:14px;line-height:1.8}
+.emp-status{margin-inline-start:auto;flex:0 0 auto;background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px}
+.emp-status.leave{background:#ffedd5;color:#9a3412;border-color:#fdba74}.emp-status.ended{background:#e5e7eb;color:#374151;border-color:#d1d5db}
+.emp-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.emp-summary div{background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:1.5px solid #ecd9b8;border-top:4px solid #d9a441;border-radius:14px;padding:8px 10px;text-align:center}
+.emp-summary b{display:block;font-size:18px;color:#3b0764;line-height:1.4;overflow-wrap:anywhere}.emp-summary span{font-size:12px;color:#6b5b7d;font-weight:800}
+.emp-print-section{break-inside:avoid;border:1.5px solid #e9ddc8;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#fff}
+.emp-print-section>h3{margin:0!important;padding:7px 13px!important;background:linear-gradient(90deg,#3b0764,#6d28d9);color:#fff!important;border:0!important;font-size:17px!important}
+.emp-fields{display:grid;grid-template-columns:repeat(3,1fr)}
+.emp-field-print{padding:7px 11px;border-inline-end:1px solid #f0e6d2;border-bottom:1px solid #f0e6d2;min-height:46px}
+.emp-field-print span{display:block;font-size:11.5px;font-weight:900;color:#7c6a91;margin-bottom:3px}.emp-field-print b{font-size:14.5px;color:#24163f;overflow-wrap:anywhere;line-height:1.55}
+.emp-field-print.wide{grid-column:span 2}.emp-field-print.full{grid-column:1/-1}
+.emp-expiry{display:inline-block;margin-top:3px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#dcfce7;color:#166534}.emp-expiry.soon{background:#ffedd5;color:#9a3412}.emp-expiry.expired{background:#fee2e2;color:#991b1b}.emp-expiry.none{background:#f3f4f6;color:#6b7280}
+.emp-related{break-inside:avoid}.emp-related table{width:100%;border-collapse:collapse}.emp-related th{background:#f5efff!important;color:#3b0764}.emp-related th,.emp-related td{border:1px solid #e9ddc8}
+.emp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px;text-align:center;font-size:13px;font-weight:800;color:#4b3866}.emp-sign div{border-top:1.5px solid #9b87b8;padding-top:8px}
+
+/* 11.7: طباعة / PDF موحدة للفواتير والسندات وكل التقارير بهوية فارسلي */
+.print-doc{--pp:#3b0764;--pp2:#6d28d9;--pg:#d9a441;color:#24163f}
+.print-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.print-head{border-bottom:3px solid var(--pg)!important;background:linear-gradient(135deg,#2e1065,#6d28d9);color:#fff;border-radius:18px;padding:14px 16px!important}
+.print-head .co,.print-head .doc-title{color:#fff!important}.print-head .meta{color:#ede9fe!important}
+.print-head .brand img{max-width:74px;max-height:58px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.print-head .app-brand{display:flex;flex-direction:column;align-items:center;gap:3px;color:#f3d98b;font-weight:900;font-size:12px;min-width:78px}
+.print-head .app-brand svg{width:54px;height:54px}
+.print-doc h3{color:var(--pp)!important;border-bottom:2px solid var(--pg)!important}
+.print-doc table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+.print-doc th{background:#f5efff!important;color:var(--pp)!important;border:1px solid #e9ddc8!important}
+.print-doc td{border:1px solid #e9ddc8!important}
+.print-doc .card{border:1.5px solid #e9ddc8!important;border-top:4px solid var(--pg)!important;border-radius:14px!important;break-inside:avoid}
+.print-doc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.print-doc .badge{border:1px solid #d8c7f5}
+.print-foot{border-top:2px solid var(--pg)!important;color:#5b4a73!important}
+.sign-row div{border-top:1.5px solid #9b87b8!important;color:#4b3866;font-weight:800}
+@media print{@page{size:A4;margin:12mm}body.printing #printArea{display:block!important;width:100%}body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}.print-doc table{font-size:12px}.print-doc tr{break-inside:avoid}.print-doc h3{break-after:avoid}}
+
+@media print{html[data-mode] body.printing .shell,body.printing .phone-nav,body.printing .wa-float,body.printing #loginOverlay{display:none!important}body.printing #printArea{display:block!important}.emp-print-section,.emp-hero,.emp-summary{break-inside:avoid}.emp-related{break-inside:auto}}
+
+/* 11.6: شيل سطر «فارسلي · الرئيسية» الصغير فوق العنوان — العنوان الكبير بس */
+
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
 html[data-mode="desktop"] .sidebar{padding:30px 24px 22px}
@@ -1125,6 +1326,21 @@ html[data-mode="desktop"] .card{padding:22px}
 html[data-mode="desktop"] footer{margin:0 40px}
 html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,html[data-mode="desktop"] .app-scrim{display:none!important}
 @media(max-width:1100px){html[data-mode="desktop"] .shell{grid-template-columns:270px minmax(0,1fr)}html[data-mode="desktop"] main{padding:24px 24px 40px}}
+/* 11.4: نسخة الموقع على الجوال — إلغاء عمود الكمبيوتر صراحة حتى لا تتكبر الصفحة ولا تتقص */
+@media(max-width:900px){
+ html[data-mode="desktop"] .shell{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;width:100%!important;max-width:100%!important}
+ html[data-mode="desktop"] .sidebar{width:100%!important;max-width:100%!important;padding:10px 12px 12px!important}
+ html[data-mode="desktop"] .content{width:100%!important;max-width:100%!important;min-width:0!important}
+ html[data-mode="desktop"] main{width:100%!important;max-width:100%!important;padding:14px 12px 110px!important;margin:0!important}
+ html[data-mode="desktop"] .topbar{width:100%!important;max-width:100%!important;padding:12px 14px 10px!important}
+ html[data-mode="desktop"] .grid,html[data-mode="desktop"] .form{grid-template-columns:minmax(0,1fr)!important}
+ html[data-mode="desktop"] .section-entries{grid-template-columns:minmax(0,1fr)!important}
+ html[data-mode="desktop"] .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ html[data-mode="desktop"] .card{padding:16px 14px!important}
+ html[data-mode="desktop"] footer{margin:0 12px!important}
+}
+@media(max-width:420px){html[data-mode="desktop"] .service-grid{grid-template-columns:minmax(0,1fr)!important}}
+
 
 
 /* ===== نسخة الكمبيوتر المفتوحة (هدية) ===== */
@@ -1151,7 +1367,6 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     <div class="masthead">
       <img class="brand-mark horse-logo" src="data:image/webp;base64,UklGRggJAABXRUJQVlA4IPwIAAAQJwCdASpnAEIAPikQh0IhoQpOZwoMAUJQBfPeFUB+OXtA3B+5/hvnITqdlf7j7Ve2X4o/9u6wHmI/aDqn+gt/Xf9v1r3PvezH+4P7Fe0BcwPBvxOd1PXH94ucLEI6j/tH5TfkN+CvtP+UD2p2nf6V+M/5P8avLd+IHwBepvyj+yflv/c/2I6Ue8z+wH5AfCPgPeaewJ+Uf8/92Px9f4P9+/JT2ofQ3/E/xPwCfyH+hf4z+1fuN/jf/19WnsC/a32UP2GQS7tu5wc+Yi+mzk/NTGHjPfZ6PfAscT4qfe5i/G9ugskX5+8UtVTFbkR3sV69sd9KuYBU87d+UainAzvvrc7s0/0WKSHLxinwE6t5o6qmNv/kb6YnhoBO3oav1y8WCHWeQ+bJ6zcvThDoeLGGnJsVtLshNpYu4qsm6JgaxoAA/v7pl3/9Vl/Ky/lZaMv/8r5iTUw0o4gN+LE1n9gLPIkv0UQD1yJI83gzr4CU2ccMY9QLMWy5XKYfK/1kqfbXolIg4H3TZfk2vb5cD8rjEdnwKK6jYMt22Yc3nokWGwzaVpCdf4Qz5hkm0QnNaHuZZZ7wHyYeTNGhV04GK5KYNFxdKCFjfoAB0mW2gpxr/xWQfD6wRhvZAwFeOpCHy/Xg1XIVQ+abnOCHLI1+cZLHJ8M5psCIkkg5SgoN/oYbqzOdb00V61xOF3/kLrosn/p/MbiVUGg0Ifn/FZnvY0s7Usxh+b2v+R1ZR+GclznluDBMuWzs6B+N6Weqr4jmuMMOu/WGlKhS2syi+cQ6Tt5KYlnzyhNSy7gqp7EMScEP1WE3VAoRFZF5LjCwXc6oH7gBXE2rR+f9GLheJh7jNBT0t6Y+9eMjppFeT0ViAprto0CxxvTpf9NrkdEJfX5EK4/E73nm+VmZlGt7qOUsBaP+UQv8FX+DBS6k6k2zVgLelLzUSwApTcCrrV8PNq5kyiXwqsXbpfIePKp1v5O9dx2N8tGfOoqgkU9UgL27NWA48CXDsavY99UwXQXpAhHWrUm+Xswlq3ujAA7Kk1T85b/HuQwFCdAZf0LrSxOtqR9x9JVEtzJL2o2sISXx7qXfW6qDZPsykzerImcxtVoy+txQKyYFeX6l4TV+KvTpfIH3j+1cH3K/tIgXuTz6sEXZfo387qlYY0SyuKNoGFuYZgmfxedTZEyOqbPiYPRWGe9puOweq5M1/xnEQ1CpeQu6r308PKGUpgQ9//p5+mHV1KTBfEjscM6togZYzA/sjpItJNXeL/5F+QvJcWCX7RNiTld5Uda2Bh7+3+H5+qWuFEpwypYpBgws3F8H429XOTe4WeH3VghdBXCrl6yoP4Uy1P9KJih210kvJHFh+HWV/TEsnwBwm+q9ejPwTUj3gOskI3YLZZasL7dus/+CiVPw0bmCOmvWjkR3KnyBRFVbZvi5BT87XWJ+nNk5cn+8GmtdmKiNE3EBP6/vMOeZbpGmP3PlQsKPaXZl3OA+fc+ZWz2Ekzn51PnZcJ2euL9D4yqgnLJryZwCc24hv2tFumu2D55snozJ+d2hU4I9sRrfA1J0khN+Fn/+Q9rst/vi6TJwn5XWcB/UElL/8O+RzX9o8ZIIa+HCUjbJNd1r//cb8fXqjccUxxN8XG13f/ll7P2QifQI3UknlsGwZN5zvFHJZRBXyBE4jsbTS/M9BRUr4Wff70QOUQpY2m028p5E9XXK12npaE4eKt2wrR3qqFlYCfeJF7r8A8Ur/nW9wRGsRRFbUHTsnehPSGnQ8Cahs1NY3IqF/WJJECkpuJgYrFPMcqVc1s4Al0kHK7O7yHt3pYL+1qNdxvurryinfUmJLO3XS/UCSKXUWRVaulAe5VTcAF1Ppj8MAHaL1FubJiitmbkSeH9h1jvv8xj0MBse2AG8rhMm3hCf8/HJzoh+Tk22awUgLmvDOpOCVYmABs9W2ol9HZVHkMiLq/ogVXJ5pTlrSKgv78710HcaAx2ez0ATJl0so3PxJPi+hDCPTytL2n6hV5PC3NVpl7y4IDhczmSY6Cnl2H26v4fnZ46sle295pAZFR7j/vjSjXS/dWj9LH7APIuQUrhBpizzIjFsX1IeBotWQpV3SSww5ykCVb4l5W3dwDtbgbAp1x8VMytyUzqLzd5eeW6HGd4kRde8cx+pOq/8hlLLTx+FFYki3bvYDyqc/4YUsF0889QkFPwbv5cQcin3Gp6nH7E/mVaCadkUDQ/A4/PKBszO74lYcuJ1e6VvMj6v1dXMgQI37CHX9ZHGkIh9P6qDo/PCeIRCavcg4IEo3fIy87U50+lAenFaMb3KNzguUYRHxNFbGD0DEz676uOh4JcQSU6GyWZDFhUGe3B+1FYQcUt2Ae4szZ5MyCosqtmXf437suqaRijH/EQm2AJMQiTB0NCO+bgb+sPndcEGSbMn0tfl1OrF2WHLAssJwThJPp5Pynu+eafmk2F6woJH0fe6vieJy4vB/PsJQotbHwSJgOLnxpAnwP9KFQ5IqduEr2Pch6jxDOOM6af42Q43zrkKDodRSHFNXlg/9kmvfbKfBo0hH4ZfcXBfIZVHzxkPOA8ovtSDTdtEuFt2dJcs7GjUiLQWi2ll1bGQlZcPzHOXqpwQJ2HAhUrEClUald511U6Vve/J+2BXnprB65d6Q+Z4osZ+6f3dr9ZFnV7t6R0LvqUAhCFywn4wUj2zxeZnD0wIjAM8OQ/uLEDlzGV3U5aDSBLedi2xylzkfHD2DPYEU8zRbblXsDR1s+xHrTujkmzGXzhyUAXTu6mE5l4n/t/6PXqNJake5wabmXjZWaO7CBvOkZyr//52Ad+2e6/TddUrSPlA6ecg84DxWuuZX6HihrZICGGhiq3BVl/4GGZ/c0z6Sj6FyCaplJjJfDz8DmPJtD5RmxYrMVE2kcstU6NgYXm+Wy8bl0vOO5ChuiL4n3yNh2E8qTEFSNQ/JLAsERDlYALivasjRQGVisOSHSBYAlbaP6bTpOunoabGVrZ4JeQQc6TjoDaXF2FfdyK5zAD78r0Rr/HHHNMkJUmzcFnA4To+lOaD0YIDbe2CA264gpmgLlAAAA==" alt="شعار فارسلي — الحصان">
         <h1>فارسلي</h1>
-        <div class="kicker">FARESLY · EST. 2026</div>
     </div>
     <div class="company-card" onclick="goTab('settings')" title="المنشأة — اضغط لتعديل بياناتها">
       <div class="avatar" id="companyAvatar">م</div>
@@ -1176,7 +1391,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </aside>
   <div class="content">
     <div class="topbar">
-      <div class="topbar-title"><button type="button" class="back-btn noprint" id="backBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="back-arrow" aria-hidden="true">→</span>رجوع</button><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
+      <div class="topbar-title"><div><h2 id="pageTitle">الرئيسية</h2></div></div>
       <div class="topbar-actions"><span class="autosave-status noprint" id="autoSaveStatus" role="status" aria-live="polite">✓ الحفظ التلقائي شغال</span><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
     </div>
 <main>
@@ -1294,7 +1509,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
     <div class="card">
       <div id="empFilterBar"></div>
-      <div class="row noprint"><input id="eSearch" placeholder="ابحث بالاسم أو المسمى أو رقم الإقامة أو الجواز أو وثيقة التأمين..." oninput="renderEmployees()" style="flex:1"></div>
+      <div class="row noprint"><button class="btn alt small" onclick="printEmployeesList()">🖨️ طباعة / PDF — كشف العمال</button><input id="eSearch" placeholder="ابحث بالاسم أو المسمى أو رقم الإقامة أو الجواز أو وثيقة التأمين..." oninput="renderEmployees()" style="flex:1"></div>
       <div id="empList" style="overflow-x:auto;margin-top:10px"></div>
     </div>
   </section>
@@ -1311,7 +1526,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveDoc()">حفظ الوثيقة</button><button class="btn alt" onclick="whatsappDocAlerts()">💬 تنبيهات الانتهاء واتساب</button></div>
       <p class="muted">وثائق المنشأة نفسها (سجل تجاري، رخصة بلدية) اختر لها «المنشأة» من قائمة العمال.</p>
     </div>
-    <div class="card"><h2 id="docListTitle">📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><div id="docFilterBar"></div><div id="docList" style="overflow-x:auto;margin-top:10px"></div></div>
+    <div class="card"><div class="row"><h2 id="docListTitle" style="flex:1">📄 كل الوثائق مرتبة بالأقرب انتهاءً</h2><button class="btn alt small noprint" onclick="printDocs()">🖨️ طباعة / PDF — كشف الوثائق</button></div><div id="docFilterBar"></div><div id="docList" style="overflow-x:auto;margin-top:10px"></div></div>
   </section>
 
   <!-- الرواتب -->
@@ -1324,13 +1539,13 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <input id="pDeduct" type="number" min="0" placeholder="خصومات (ريال)">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="savePayroll()">حفظ في المسير</button></div>
-      <p class="muted">الأساسي بييجي من ملف العامل تلقائيًا. الصافي = الأساسي + البدلات − الخصومات.</p>
+      <p class="muted">الأساسي بييجي من ملف العامل تلقائيًا. الصافي = الأساسي + البدلات + الإضافي − الخصومات − خصم أيام الغياب. خصم يوم الغياب = الراتب الأساسي ÷ 30، وبيتحسب من سجل الحضور والانصراف ويترحّل هنا تلقائيًا.</p>
     </div>
     <div class="card">
       <div class="row"><h2 style="flex:1">مسير الرواتب</h2>
         <button class="btn alt small noprint" onclick="exportPayrollCSV()">تصدير Excel/CSV</button>
         <button class="btn alt small noprint" onclick="exportWPSCSV()">ملف رواتب جاهز للبنك/WPS</button>
-        <button class="btn alt small noprint" onclick="window.print()">طباعة</button></div>
+        <button class="btn alt small noprint" onclick="printPayroll()">🖨️ طباعة / PDF — مسير الرواتب</button></div>
       <div id="payList" style="overflow-x:auto"></div>
     </div>
   </section>
@@ -1364,14 +1579,14 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <div id="pendingLetterList"></div>
       <div id="letterHistoryList" style="margin-top:14px"></div>
     </div>
-    <div class="card"><h2>سجل الإجازات</h2><div id="leaveList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">سجل الإجازات</h2><button class="btn alt small noprint" onclick="printLeaves()">🖨️ طباعة / PDF — سجل الإجازات</button></div><div id="leaveList" style="overflow-x:auto"></div></div>
   </section>
 
 
   <!-- الحضور -->
   <section id="tab-attendance" class="hidden">
     <div class="grid" id="attStats"></div>
-    <div class="card noprint"><h2>🕘 تسجيل حضور / إضافي</h2>
+    <div class="card noprint"><h2>🕘 تسجيل حضور وانصراف / إضافي</h2>
       <div class="form">
         <select id="aEmp"></select>
         <label class="muted">التاريخ<input type="date" id="aDate"></label>
@@ -1382,12 +1597,22 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <input id="aLocation" placeholder="موقع الحضور (اختياري)" readonly>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveAttendance()">حفظ الحضور</button>
-      <button class="btn alt" onclick="postOvertimeToPayroll()">ترحيل إضافي الشهر إلى المسير</button>
+      <button class="btn alt" onclick="postAttendanceToPayroll()">ترحيل الإضافي وخصم الغياب إلى المسير</button>
       <button class="btn alt" onclick="captureAttendanceLocation()">📍 التقاط موقع الحضور</button></div>
-      <p class="muted">قيمة الإضافي تقديرية: أجر الساعة (الأساسي ÷ 30 ÷ 8) × 1.5 × الساعات، وتتراجع حسب نظام الدولة والعقد.</p>
+      <p class="muted">الغياب بيخصم من الراتب تلقائيًا: خصم اليوم = الراتب الأساسي ÷ 30. وقيمة الإضافي تقديرية: أجر الساعة (الأساسي ÷ 30 ÷ 8) × 1.5 × الساعات، وتتراجع حسب نظام الدولة والعقد.</p>
     </div>
-    <div class="card"><div class="row"><h2 style="flex:1">سجل الحضور</h2>
+    <div class="card"><div class="row"><h2 style="flex:1">📋 سجل الحضور والانصراف اليومي</h2>
+      <button class="btn alt small noprint" onclick="prepareDailyAttendance()">تحضير كل العمال لليوم</button>
+      <button class="btn small noprint" onclick="saveDailyAttendance()">حفظ سجل اليوم</button>
+      <button class="btn alt small noprint" onclick="printAttendanceDay()">🖨️ طباعة / PDF — سجل اليوم</button></div>
+      <p class="muted">اختار التاريخ من نموذج التسجيل فوق، وعلّم كل عامل حاضر أو غائب أو متأخر أو إجازة، واكتب وقت الدخول والانصراف. الغائب بيتحسب خصمه من راتبه وبيظهر في مسير الشهر.</p>
+      <div id="dailyAttList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">ملخص الحضور والغياب بالشهر</h2>
+      <button class="btn alt small noprint" onclick="printAttendanceMonth()">🖨️ طباعة / PDF — سجل الشهر</button></div>
+      <div id="attSummaryList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">سجل الحضور والانصراف</h2>
       <label class="muted noprint">الشهر<input type="month" id="aMonth" onchange="renderAttendance()"></label>
+      <button class="btn alt small noprint" onclick="printAttendanceMonth()">🖨️ طباعة / PDF</button>
       <button class="btn alt small noprint" onclick="exportAttendanceCSV()">تصدير Excel/CSV</button></div>
       <div id="attList" style="overflow-x:auto"></div></div>
   </section>
@@ -1406,7 +1631,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveCustody()">حفظ العهدة</button></div>
     </div>
-    <div class="card"><h2>العهد والأصول</h2><div id="custList" style="overflow-x:auto"></div></div>
+    <div class="card"><div class="row"><h2 style="flex:1">العهد والأصول</h2><button class="btn alt small noprint" onclick="printCustody()">🖨️ طباعة / PDF — كشف العهد</button></div><div id="custList" style="overflow-x:auto"></div></div>
   </section>
 
 
@@ -1563,7 +1788,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn" onclick="saveVoucher(false)">حفظ السند</button>
-        <button class="btn alt" onclick="saveVoucher(true)">حفظ وطباعة السند 🖨️</button>
+        <button class="btn alt" onclick="saveVoucher(true)">حفظ وطباعة / PDF السند 🖨️</button>
       </div>
       <p class="muted">ربط السند بفاتورة يحدّث حالة دفعها عند اكتمال المبلغ، ولا يكرر الإيراد/المصروف في الحسابات. سند الصرف المستقل المرحّل يظهر في «المصروفات» ببنده وخيار خاضع/غير خاضع (مبلغ السند شامل الضريبة لو خاضع)، وسند القبض المستقل المرحّل يظهر في الإيرادات.</p>
     </div>
@@ -1718,7 +1943,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <p class="muted">الكشف يجمع الرصيد الافتتاحي والحركات قبل فترة العرض، ثم الفواتير والسندات أو سطور القيود داخل الفترة، برصيد جارٍ بعد كل حركة.</p>
     </div>
     <div class="grid" id="statementStats"></div>
-    <div class="card"><h2 id="statementTitle">كشف الحساب</h2><div id="statementList" style="overflow-x:auto"></div></div>
+    <div class="card" data-report-card><h2 id="statementTitle">كشف الحساب</h2><div id="statementList" style="overflow-x:auto"></div></div>
   </section>
 
   <!-- التقارير -->
@@ -1800,7 +2025,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
       <p class="muted">المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة، مقسمة على أربعة أرباع: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
     </div>
     <div class="grid" id="vatStats"></div>
-    <div class="card"><div id="vatReturnList" style="overflow-x:auto"></div></div>
+    <div class="card" data-report-card><h2>تفاصيل الإقرار الضريبي</h2><div id="vatReturnList" style="overflow-x:auto"></div></div>
   </section>
 
   <!-- بيانات المنشأة -->
@@ -2020,7 +2245,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 10.9 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.9 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2082,7 +2307,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
           <label><input type="checkbox" id="loginRemember"> تذكّرني</label>
           <button type="button" class="forgot-link" onclick="showLoginInfo('forgot')">نسيت كلمة المرور؟</button>
         </div>
-        <button class="btn login-btn" id="loginBtn" type="button">دخول</button>
+        <button class="btn login-btn" id="loginBtn" type="button" onclick="doLogin()">دخول</button>
         <p id="loginError" role="alert"></p>
       </form>
       <div class="login-or">جديد على فارسلي؟</div>
@@ -2107,7 +2332,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p>اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.</p>
         <form id="forgotForm" novalidate onsubmit="event.preventDefault();sendPasswordReset()">
           <div class="field"><label for="forgotEmail">البريد الإلكتروني *</label><input id="forgotEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
-          <button class="btn login-btn" id="forgotBtn" type="button">ابعت رابط الاستعادة</button>
+          <button class="btn login-btn" id="forgotBtn" type="button" onclick="sendPasswordReset()">ابعت رابط الاستعادة</button>
           <p id="forgotDone" role="status"></p>
         </form>
         <p>لو حسابك تابع لمنشأة، اطلب من مالك المنشأة أو الموارد البشرية تعيين كلمة سر جديدة من تبويب «المستخدمون والصلاحيات».</p>
@@ -2117,7 +2342,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p>وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.</p>
         <form id="resetForm" novalidate onsubmit="event.preventDefault();submitNewPassword()">
           <div class="field"><label for="resetPass">كلمة السر الجديدة *</label><input id="resetPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-          <button class="btn login-btn" id="resetBtn" type="button">حفظ كلمة السر الجديدة</button>
+          <button class="btn login-btn" id="resetBtn" type="button" onclick="submitNewPassword()">حفظ كلمة السر الجديدة</button>
           <p id="resetDone" role="status"></p>
         </form>
       </div>
@@ -2133,7 +2358,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
             <div class="field"><label for="signupEmail">البريد الإلكتروني *</label><input id="signupEmail" type="text" placeholder="name@company.com" dir="ltr" style="text-align:left" inputmode="email" autocomplete="email"></div>
             <div class="field"><label for="signupPhone">رقم الجوال *</label><input id="signupPhone" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left" inputmode="tel" autocomplete="tel"></div>
             <div class="field"><label for="signupPass">الرقم السري *</label><input id="signupPass" type="password" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" style="text-align:left" autocomplete="new-password"></div>
-            <button class="btn login-btn" id="signupBtn" type="button">حفظ وابدأ التجربة</button>
+            <button class="btn login-btn" id="signupBtn" type="button" onclick="sendSignup()">حفظ وابدأ التجربة</button>
             <p id="signupDone" role="status"></p>
           </form>
           <p class="muted">الدخول بعد كده بالإيميل والرقم السري اللي اخترته، ولو نسيته يوصلك رابط استعادة على إيميلك.</p></div>
@@ -2207,9 +2432,9 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <div class="svc-grid full">
         <div class="svc"><b>👥 العمال</b><span>ملف كامل لكل عامل في المنشأة.</span><ul><li>الاسم والمسمى والقسم ورقم الجوال والجنسية</li><li>الإقامة والجواز والتأمين الطبي بأرقامهم وتواريخ الإصدار والانتهاء</li><li>العقد برقمه ونوعه وبدايته ونهايته، والراتب وبدل السكن والآيبان</li><li>استيراد العمال دفعة واحدة من إكسل أو CSV بقالب جاهز</li></ul></div>
         <div class="svc"><b>📄 الوثائق والتنبيهات</b><span>ما تفوتكش وثيقة منتهية تاني.</span><ul><li>تنبيه قبل انتهاء الإقامة والجواز والتأمين والعقد بمدة تختارها</li><li>وثائق المنشأة نفسها: السجل والرخص والملفات الرسمية</li><li>قائمة بالمنتهي والقريب من الانتهاء مرتبة بالأولوية</li><li>تنبيهات واتساب جاهزة للإرسال من صفحة الوثائق</li></ul></div>
-        <div class="svc"><b>💰 الرواتب</b><span>مسير رواتب شهري محسوب وجاهز للطباعة.</span><ul><li>الأساسي والبدلات والخصومات وصافي الراتب لكل عامل</li><li>قسيمة راتب لكل موظف وطباعة المسير كامل</li><li>ترحيل الإضافي من الحضور إلى المسير تلقائيًا</li><li>ملف رواتب تجهيزي للبنك</li></ul></div>
+        <div class="svc"><b>💰 الرواتب</b><span>مسير رواتب شهري محسوب وجاهز للطباعة.</span><ul><li>الأساسي والبدلات والخصومات وصافي الراتب لكل عامل</li><li>قسيمة راتب لكل موظف وطباعة المسير كامل، وكل خدمة عامل لها طباعة/PDF</li><li>ترحيل الإضافي من الحضور إلى المسير تلقائيًا</li><li>ملف رواتب تجهيزي للبنك</li></ul></div>
         <div class="svc"><b>🌴 الإجازات وطلبات الخطابات</b><span>إجازات وخطابات معتمدة وموثقة من الإدارة.</span><ul><li>تسجيل إجازة العامل واعتمادها أو رفضها وسجل كامل</li><li>رصيد إجازة كل عامل ومتابعة اللي في إجازة دلوقتي</li><li>خطاب تعريف بالراتب وشهادة خبرة بترويسة المنشأة</li><li>طباعة الخطاب والشهادة بتوقيع وختم</li></ul></div>
-        <div class="svc"><b>🕘 الحضور والإضافي</b><span>حضور يومي وإضافي يتحسب لوحده.</span><ul><li>تسجيل حضور وانصراف وغياب لكل عامل</li><li>ساعات إضافي تتحسب وتترحّل للرواتب</li><li>تسجيل موقع الحضور من الجوال مع رابط خريطة</li><li>تقارير حضور شهرية</li></ul></div>
+        <div class="svc"><b>🕘 الحضور والإضافي</b><span>حضور يومي وإضافي يتحسب لوحده.</span><ul><li>سجل حضور وانصراف يومي لكل العمال: حاضر وغائب ومتأخر وإجازة</li><li>الغياب بيخصم من الراتب تلقائيًا (الأساسي ÷ 30 لليوم)</li><li>ساعات إضافي تتحسب وتترحّل للرواتب</li><li>تسجيل موقع الحضور من الجوال مع رابط خريطة</li><li>تقارير حضور شهرية</li></ul></div>
         <div class="svc"><b>🧰 العهد والأصول</b><span>كل عهدة معروف مع مين وترجع إمتى.</span><ul><li>تسجيل العهدة والرقم التسلسلي وقيمتها وتاريخ تسليمها</li><li>متابعة العهد المتأخرة واللي رجعت</li><li>ربط كل عهدة بالعامل المسؤول عنها</li></ul></div>
         </div></div>
 
@@ -2295,7 +2520,19 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 10.9</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.9</div>
+</div>
+
+<nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
+  <button type="button" id="phoneBackBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="ic" aria-hidden="true">↩️</span>رجوع</button>
+  <button type="button" id="phoneHomeBtn" onclick="goTab('home')" title="القائمة الرئيسية" aria-label="القائمة الرئيسية"><span class="ic" aria-hidden="true">🏠</span>الرئيسية</button>
+  <button type="button" id="phoneOpenBtn" onclick="toggleOpenPages()" title="الصفحات المفتوحة" aria-label="الصفحات المفتوحة"><span class="open-count" id="openPagesCount">1</span><span class="ic" aria-hidden="true">🗂️</span>الصفحات المفتوحة</button>
+</nav>
+<div class="open-pages-scrim noprint" id="openPagesScrim" onclick="closeOpenPages()"></div>
+<div class="open-pages-sheet noprint" id="openPagesSheet" role="dialog" aria-modal="true" aria-label="الصفحات المفتوحة">
+  <div class="grab"></div><h3>🗂️ الصفحات المفتوحة</h3>
+  <p>الصفحات اللي فتحتها في فارسلي، زي التلفون بالظبط — اضغط أي صفحة ترجع لها على طول.</p>
+  <div class="open-pages-grid" id="openPagesGrid"></div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2323,13 +2560,30 @@ const onlineEnabled=()=>!!(FARESLY_ONLINE.supabaseUrl&&FARESLY_ONLINE.supabaseAn
 async function sbFetch(path,opts={}){
   const r=await fetch(FARESLY_ONLINE.supabaseUrl+path,{...opts,headers:{"apikey":FARESLY_ONLINE.supabaseAnonKey,"Content-Type":"application/json",...(onlineSession?{"Authorization":"Bearer "+onlineSession.access_token}:{}),...(opts.headers||{})}});
   const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
-  if(!r.ok)throw new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));
+  if(!r.ok){const e=new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));e.status=r.status;throw e}
   return data;
 }
+function persistOnlineSession(email){
+  try{
+    if(onlineSession&&onlineSession.refresh_token)safeSet("faresly_online_session",JSON.stringify({email:email||onlineSession.user?.email||"",refresh_token:onlineSession.refresh_token}));
+  }catch(e){}
+}
+function clearOnlineSession(){onlineSession=null;onlineOrgId=null;try{safeRemove("faresly_online_session")}catch(e){}}
 async function onlineAuth(email,pass,signup,meta){
   const data=await sbFetch(signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify(signup?{email,password:pass,data:meta||{}}:{email,password:pass})});
   if(!data||!data.access_token)throw new Error("confirm_email");
-  onlineSession=data;return data;
+  onlineSession=data;persistOnlineSession(email);return data;
+}
+async function restoreOnlineSession(){
+  if(!onlineEnabled()||onlineSession)return false;
+  let saved=null;try{saved=JSON.parse(safeGet("faresly_online_session")||"null")}catch(e){}
+  if(!saved||!saved.refresh_token||!saved.email)return false;
+  try{
+    const data=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:saved.refresh_token})});
+    if(!data||!data.access_token)throw new Error("no_session");
+    onlineSession=data;persistOnlineSession(saved.email);
+    await onlineLoad();onlineEnter(saved.email);return true;
+  }catch(e){clearOnlineSession();return false}
 }
 async function onlineEnsureOrg(name){
   const uidUser=onlineSession.user.id;
@@ -2713,19 +2967,41 @@ db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active==
 save();
 let editingEmp=null;
 
-let navHistory=[],navGoingBack=false,currentTab="home";
-function syncBackBtn(){const btn=document.getElementById("backBtn");if(btn)btn.disabled=!navHistory.length}
-function goBack(){const prev=navHistory.pop();syncBackBtn();if(!prev)return;navGoingBack=true;try{goTab(prev)}finally{navGoingBack=false;syncBackBtn()}}
+let navHistory=[],navGoingBack=false,currentTab="home",openPages=["home"];
+const TAB_ICONS={home:"🏠",employees:"👥",docs:"📄",payroll:"💰",leaves:"🌴",attendance:"🕘",custody:"🧰",sales:"🧾",purchases:"🛒",expenses:"💸",suppliers:"🏭",customers:"🤝",inventory:"📦",journal:"📒",statement:"🧾",reports:"📊",vat:"🧾",settings:"🏢",users:"🔐",trials:"🎁"};
+function syncBackBtn(){
+  const btn=document.getElementById("phoneBackBtn");if(btn)btn.disabled=!navHistory.length;
+  const home=document.getElementById("phoneHomeBtn");if(home)home.classList.toggle("active",currentTab==="home");
+  const cnt=document.getElementById("openPagesCount");if(cnt)cnt.textContent=openPages.length;
+  const sheet=document.getElementById("openPagesSheet");
+  if(sheet&&sheet.classList.contains("open"))renderOpenPages();
+}
+function goBack(){closeOpenPages();const prev=navHistory.pop();syncBackBtn();if(!prev)return;navGoingBack=true;try{goTab(prev)}finally{navGoingBack=false;syncBackBtn()}}
+function renderOpenPages(){
+  const grid=document.getElementById("openPagesGrid");if(!grid)return;
+  grid.innerHTML=openPages.filter(t=>canSee(t)).map(t=>`<button type="button" class="${t===currentTab?"current":""}" onclick="closeOpenPages();goTab('${t}')"><span class="ic">${TAB_ICONS[t]||"📄"}</span><span>${TAB_LABELS[t]||t}${t===currentTab?"<small>الصفحة الحالية</small>":""}</span></button>`).join("");
+}
+function toggleOpenPages(){
+  const sheet=document.getElementById("openPagesSheet"),scrim=document.getElementById("openPagesScrim");
+  if(!sheet)return;
+  const open=!sheet.classList.contains("open");
+  if(open)renderOpenPages();
+  sheet.classList.toggle("open",open);if(scrim)scrim.classList.toggle("open",open);
+}
+function closeOpenPages(){
+  document.getElementById("openPagesSheet")?.classList.remove("open");
+  document.getElementById("openPagesScrim")?.classList.remove("open");
+}
 /* 10.3: خدمات إدارة الموظفين والحسابات من بطاقتي الرئيسية في النص بس، مش مكررة في العمود الجانبي */
 function showTab(t){
   if(!ALL_TABS.includes(t))return;
   if(!canSee(t)){alert("القسم ده مش ضمن صلاحياتك");return}
   if(!navGoingBack&&currentTab&&currentTab!==t){navHistory.push(currentTab);if(navHistory.length>50)navHistory.shift()}
   currentTab=t;document.body.dataset.page=t;
+  openPages=[t,...openPages.filter(x=>x!==t)];
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
   document.getElementById("pageTitle").textContent=TAB_LABELS[t]||t;
-  const pg=document.getElementById("pageGroup");if(pg)pg.textContent="فارسلي · "+(TAB_GROUPS[t]||"");
   openNavGroup(["settings","users","trials"].includes(t)?"org":"");
   window.scrollTo({top:0});
   renderAll();syncBackBtn();
@@ -2880,7 +3156,8 @@ function renderEmployees(){
       <td>${esc(e.passport||"—")}<div class="muted">إصدار: ${esc(e.passportIssue||"—")}</div><div class="muted">انتهاء: ${esc(e.passportExp||"—")}</div><div>${badgeFor(e.passportExp)}</div></td>
       <td>${esc(e.insuranceCompany||"—")}<div class="muted">الوثيقة: ${esc(e.insurancePolicy||"—")}</div><div class="muted">من: ${esc(e.insuranceStart||"—")}</div><div class="muted">انتهاء: ${esc(e.insuranceExp||"—")}</div><div>${badgeFor(e.insuranceExp)}</div></td>
       <td>${money(e.salary)}</td><td>${st[e.status]||""}</td>
-      <td class="noprint"><button class="btn alt small" onclick="editEmployee('${e.id}')">تعديل</button>
+      <td class="noprint"><button class="btn small" onclick="printEmployee('${e.id}')">🖨️ طباعة / PDF</button>
+      <button class="btn alt small" onclick="editEmployee('${e.id}')">تعديل</button>
       <button class="btn danger small" onclick="deleteEmployee('${e.id}')">حذف</button></td></tr>`).join("")}</table>`
     :`<p class="muted">${empStatusFilter==="leave"?"مفيش عمال في إجازة الآن.":empStatusFilter?"مفيش عمال على رأس العمل.":"مفيش عمال مطابقين."}</p>`;
 }
@@ -2907,6 +3184,58 @@ function editEmployee(id){
   eHire.value=e.hire||"";eContractNo.value=e.contractNo||"";eContractType.value=e.contractType||"محدد المدة";eContractStart.value=e.contractStart||e.hire||"";eContractEnd.value=e.contractEnd||"";
   eSalary.value=e.salary||"";eHousing.value=e.housing||"";eNationality.value=e.nationality||"non-saudi";eIban.value=e.iban||"";eLeaveDays.value=e.leaveDays??21;eStatus.value=e.status;window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function printEmployee(id){
+  const e=db.employees.find(x=>x.id===id);if(!e){alert("العامل مش موجود");return}
+  reportPdfHint();
+  const v=x=>esc(x===undefined||x===null||x===""?"—":x);
+  const d=x=>{if(!x)return"—";try{return new Date(x+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(err){return esc(x)}};
+  const expiry=x=>{const n=daysLeft(x);if(n===null)return'<span class="emp-expiry none">لا يوجد تاريخ انتهاء</span>';if(n<0)return`<span class="emp-expiry expired">منتهية من ${Math.abs(n)} يوم</span>`;if(n<=db.settings.alertDays)return`<span class="emp-expiry soon">تنتهي خلال ${n} يوم</span>`;return`<span class="emp-expiry">سارية — باقي ${n} يوم</span>`};
+  const field=(label,value,cls="")=>`<div class="emp-field-print ${cls}"><span>${label}</span><b>${value}</b></div>`;
+  const status={active:"على رأس العمل",leave:"في إجازة",ended:"منتهي الخدمة"}[e.status]||e.status||"—";
+  const nationality=e.nationality==="saudi"||e.nationality==="citizen"?"مواطن":"غير سعودي / وافد";
+  const totalPay=Number(e.salary||0)+Number(e.housing||0);
+  const docs=(db.docs||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(a.exp||"").localeCompare(String(b.exp||"")));
+  const leaves=(db.leaves||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(b.from||"").localeCompare(String(a.from||"")));
+  const custody=(db.custody||[]).filter(x=>x.empId===e.id);
+  const payroll=(db.payroll||[]).filter(x=>x.empId===e.id).sort((a,b)=>String(b.month||"").localeCompare(String(a.month||""))).slice(0,6);
+  const related=(title,head,rows)=>rows.length?`<div class="emp-print-section emp-related"><h3>${title}</h3><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")}</table></div>`:"";
+  printDocument("ملف بيانات العامل — "+e.name,`
+   <div class="emp-print">
+    <div class="emp-hero"><div class="emp-avatar">${v(String(e.name||"؟").trim().charAt(0))}</div>
+      <div><h2>${v(e.name)}</h2><p>${v(e.job)}${e.dept?" · "+v(e.dept):""}<br>رقم الجوال: ${v(e.phone)} · الجنسية: ${nationality}</p></div>
+      <div class="emp-status ${esc(e.status||"")}">${status}</div></div>
+    <div class="emp-summary">
+      <div><b>${v(e.iqama)}</b><span>رقم الإقامة / الهوية</span></div>
+      <div><b>${d(e.hire)}</b><span>تاريخ التعيين</span></div>
+      <div><b>${money(totalPay)}</b><span>الراتب + بدل السكن</span></div>
+      <div><b>${leaveBalance(e)} يوم</b><span>رصيد الإجازة المتبقي</span></div>
+    </div>
+    <div class="emp-print-section"><h3>👤 1 — البيانات الأساسية والوظيفية</h3><div class="emp-fields">
+      ${field("الاسم الكامل",v(e.name),"wide")}${field("حالة العامل",status)}
+      ${field("المسمى الوظيفي",v(e.job))}${field("القسم / الفرع",v(e.dept))}${field("رقم الجوال",v(e.phone))}
+      ${field("الجنسية",nationality)}${field("تاريخ التعيين",d(e.hire))}${field("رصيد الإجازة السنوية",v(e.leaveDays??21)+" يوم")}
+    </div></div>
+    <div class="emp-print-section"><h3>🪪 2 — الإقامة وجواز السفر</h3><div class="emp-fields">
+      ${field("رقم الإقامة / الهوية",v(e.iqama))}${field("إصدار الإقامة",d(e.iqamaIssue))}${field("انتهاء الإقامة",d(e.iqamaExp)+"<br>"+expiry(e.iqamaExp))}
+      ${field("رقم جواز السفر",v(e.passport))}${field("إصدار الجواز",d(e.passportIssue))}${field("انتهاء الجواز",d(e.passportExp)+"<br>"+expiry(e.passportExp))}
+    </div></div>
+    <div class="emp-print-section"><h3>🏥 3 — التأمين الطبي</h3><div class="emp-fields">
+      ${field("شركة التأمين الطبي",v(e.insuranceCompany))}${field("رقم وثيقة التأمين",v(e.insurancePolicy))}${field("بداية التأمين",d(e.insuranceStart))}
+      ${field("انتهاء التأمين الطبي",d(e.insuranceExp)+"<br>"+expiry(e.insuranceExp),"wide")}${field("حالة التأمين",expiry(e.insuranceExp))}
+    </div></div>
+    <div class="emp-print-section"><h3>📝 4 — العقد والراتب</h3><div class="emp-fields">
+      ${field("رقم عقد العمل",v(e.contractNo))}${field("نوع العقد",v(e.contractType))}${field("بداية العقد",d(e.contractStart||e.hire))}
+      ${field("نهاية العقد",d(e.contractEnd)+"<br>"+expiry(e.contractEnd))}${field("الراتب الأساسي",money(e.salary))}${field("بدل السكن",money(e.housing))}
+      ${field("إجمالي الراتب وبدل السكن",money(totalPay))}${field("الآيبان لتحويل الراتب",`<span class="mono">${v(e.iban)}</span>`,"wide")}
+    </div></div>
+    ${related("📄 الوثائق المسجلة للعامل",["الوثيقة","الرقم","تاريخ الانتهاء","الحالة"],docs.map(x=>`<tr><td><b>${v(x.type)}</b></td><td>${v(x.number)}</td><td>${d(x.exp)}</td><td>${expiry(x.exp)}</td></tr>`))}
+    ${related("🌴 الإجازات المسجلة",["النوع","من","إلى","الحالة"],leaves.map(x=>`<tr><td>${v(x.type)}</td><td>${d(x.from)}</td><td>${d(x.to)}</td><td>${v({approved:"معتمدة",pending:"بانتظار الاعتماد",rejected:"مرفوضة"}[x.status]||x.status)}</td></tr>`))}
+    ${related("🧰 العهد والأصول",["العهدة","التسلسلي","القيمة","الاستلام — الإرجاع","الحالة"],custody.map(x=>`<tr><td><b>${v(x.item)}</b></td><td>${v(x.serial)}</td><td>${money(x.value)}</td><td>${d(x.date)} — ${d(x.due)}</td><td>${x.returned?"رجعت":"مفتوحة"}</td></tr>`))}
+    ${related("💰 آخر الرواتب المسجلة",["الشهر","الأساسي","بدلات","خصومات","الصافي","الحالة"],payroll.map(x=>`<tr><td>${v(x.month)}</td><td>${money(x.basic)}</td><td>${money(x.allow)}</td><td>${money(x.deduct)}</td><td><b>${money(x.net)}</b></td><td>${x.paid?"اتصرف":"لسه"}</td></tr>`))}
+    <div class="emp-sign"><div>توقيع العامل</div><div>الموارد البشرية</div><div>مدير المنشأة / الختم</div></div>
+   </div>`);
+}
 function clearEmployeeForm(){editingEmp=null;["eName","eJob","eDept","ePhone","eIqama","eIqamaIssue","eIqamaExp","ePassport","ePassportIssue","ePassportExp","eInsuranceCompany","eInsurancePolicy","eInsuranceStart","eInsuranceExp","eHire","eContractNo","eContractStart","eContractEnd","eSalary","eHousing","eIban","eLeaveDays"].forEach(i=>document.getElementById(i).value="");eStatus.value="active"}
 function deleteEmployee(id){if(confirm("حذف العامل ووثائقه وإجازاته؟")){db.employees=db.employees.filter(e=>e.id!==id);db.docs=db.docs.filter(d=>d.empId!==id);db.leaves=db.leaves.filter(l=>l.empId!==id);db.payroll=db.payroll.filter(p=>p.empId!==id);db.letterRequests=(db.letterRequests||[]).filter(r=>r.empId!==id);save();renderAll()}}
 
@@ -2920,7 +3249,7 @@ function renderDocs(){
   document.getElementById("docList").innerHTML=docs.length?`<table><tr><th>الوثيقة</th><th>صاحبها</th><th>الرقم</th><th>الانتهاء</th><th>الحالة</th><th class="noprint"></th></tr>
     ${docs.map(d=>`<tr><td><b>${esc(d.type)}</b></td><td>${esc(empName(d.empId))}</td><td>${esc(d.number||"—")}</td>
       <td>${esc(d.exp)}</td><td>${badgeFor(d.exp)}</td>
-      <td class="noprint">${d.auto?'<span class="muted">من ملف العامل</span>':`<button class="btn danger small" onclick="deleteDoc('${d.id}')">حذف</button>`}</td></tr>`).join("")}</table>`
+      <td class="noprint"><button class="btn alt small" onclick="printDoc('${d.id}')">🖨️ طباعة / PDF</button>${d.auto?' <span class="muted">من ملف العامل</span>':` <button class="btn danger small" onclick="deleteDoc('${d.id}')">حذف</button>`}</td></tr>`).join("")}</table>`
     :`<p class="muted">${docStatusFilter==="expired"?"مفيش وثائق منتهية. 🎉":docStatusFilter==="soon"?`مفيش وثائق تنتهي خلال ${db.settings.alertDays} يوم. 🎉`:"مفيش وثائق لسه."}</p>`;
 }
 function saveDoc(){
@@ -2934,13 +3263,14 @@ function renderPayroll(){
   const month=pMonth.value;
   const rows=db.payroll.filter(p=>!month||p.month===month);
   const total=rows.reduce((s,p)=>s+p.net,0);
-  document.getElementById("payList").innerHTML=rows.length?`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>خصومات</th><th>الصافي</th><th>الحالة</th><th class="noprint"></th></tr>
+  document.getElementById("payList").innerHTML=rows.length?`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>إضافي</th><th>خصومات</th><th>خصم غياب</th><th>الصافي</th><th>الحالة</th><th class="noprint"></th></tr>
     ${rows.map(p=>`<tr><td><b>${esc(empName(p.empId))}</b><div class="muted">${esc(p.month)}</div></td>
-      <td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.deduct)}</td><td><b>${money(p.net)}</b></td>
+      <td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.overtimeAllow||0)}</td><td>${money(p.deduct)}</td><td class="att-deduct">${money(p.absenceDeduct||0)}${p.absentDays?`<div class="muted">${p.absentDays} يوم غياب</div>`:""}</td><td><b>${money(p.net)}</b></td>
       <td>${p.paid?'<span class="badge b-green">اتصرف</span>':'<span class="badge b-orange">لسه</span>'}</td>
-      <td class="noprint"><button class="btn alt small" onclick="togglePaid('${p.id}')">${p.paid?"إلغاء الصرف":"تم الصرف"}</button>
+      <td class="noprint"><button class="btn small" onclick="printPayrollSlip('${p.id}')">🖨️ قسيمة راتب / PDF</button>
+      <button class="btn alt small" onclick="togglePaid('${p.id}')">${p.paid?"إلغاء الصرف":"تم الصرف"}</button>
       <button class="btn danger small" onclick="deletePayroll('${p.id}')">حذف</button></td></tr>`).join("")}
-    <tr><td colspan="4"><b>الإجمالي</b></td><td><b>${money(total)}</b></td><td colspan="2"></td></tr></table>`
+    <tr><td colspan="6"><b>الإجمالي</b></td><td><b>${money(total)}</b></td><td colspan="2"></td></tr></table>`
     :`<p class="muted">مفيش رواتب مسجلة للشهر ده لسه.</p>`;
 }
 function savePayroll(){
@@ -2949,15 +3279,16 @@ function savePayroll(){
   if(!pMonth.value){alert("اختار الشهر");return}
   const basic=Number(emp.salary||0),allow=Number(pAllow.value||0),deduct=Number(pDeduct.value||0);
   const existing=db.payroll.find(p=>p.empId===emp.id&&p.month===pMonth.value);
-  const data={empId:emp.id,month:pMonth.value,basic,allow,deduct,net:basic+allow-deduct};
+  const overtimeAllow=Number(existing?.overtimeAllow||0),absenceDeduct=Number(existing?.absenceDeduct||0);
+  const data={empId:emp.id,month:pMonth.value,basic,allow,deduct,overtimeAllow,absenceDeduct,absentDays:Number(existing?.absentDays||0),net:basic+allow+overtimeAllow-deduct-absenceDeduct};
   if(existing)Object.assign(existing,data);else db.payroll.push({id:uid(),paid:false,...data});
   pAllow.value="";pDeduct.value="";save();renderAll();
 }
 function togglePaid(id){const p=db.payroll.find(x=>x.id===id);p.paid=!p.paid;save();renderAll()}
 function deletePayroll(id){if(confirm("حذف سطر الراتب؟")){db.payroll=db.payroll.filter(p=>p.id!==id);save();renderAll()}}
 function exportPayrollCSV(){
-  const rows=[["العامل","الشهر","الأساسي","بدلات","خصومات","الصافي","الحالة"],
-    ...db.payroll.map(p=>[empName(p.empId),p.month,p.basic,p.allow,p.deduct,p.net,p.paid?"اتصرف":"لسه"])];
+  const rows=[["العامل","الشهر","الأساسي","بدلات","إضافي","خصومات","أيام الغياب","خصم الغياب","الصافي","الحالة"],
+    ...db.payroll.map(p=>[empName(p.empId),p.month,p.basic,p.allow,p.overtimeAllow||0,p.deduct,p.absentDays||0,p.absenceDeduct||0,p.net,p.paid?"اتصرف":"لسه"])];
   download("مسير-الرواتب.csv","\uFEFF"+rows.map(r=>r.join(",")).join("\n"),"text/csv");
 }
 
@@ -2993,6 +3324,7 @@ function renderLeaveRequests(){
       ${canApproveLeaves()?`<div class="request-actions noprint">
         <button class="btn" onclick="setLeave('${l.id}','approved')">✅ اعتماد</button>
         <button class="btn danger" onclick="setLeave('${l.id}','rejected')">❌ رفض</button>
+        <button class="btn alt" onclick="printLeave('${l.id}')">🖨️ طباعة / PDF</button>
       </div>`:`<p class="muted" style="margin:0">الاعتماد أو الرفض للمالك أو المدير أو موظف الموارد البشرية بس.</p>`}
     </article>`}).join("")}</div>`;
 }
@@ -3007,6 +3339,7 @@ function renderLeaves(){
       <td>${st[l.status]||""}</td>
       <td class="noprint">${l.status==="pending"&&canApproveLeaves()?`<button class="btn alt small" onclick="setLeave('${l.id}','approved')">اعتماد</button>
         <button class="btn danger small" onclick="setLeave('${l.id}','rejected')">رفض</button>`:""}
+        <button class="btn small" onclick="printLeave('${l.id}')">🖨️ طباعة / PDF</button>
         <button class="btn danger small" onclick="deleteLeave('${l.id}')">حذف</button></td></tr>`}).join("")}</table>`
     :`<p class="muted">مفيش إجازات لسه.</p>`;
 }
@@ -3905,33 +4238,241 @@ function renderInsights(){
    <p class="muted">نهاية الخدمة والتأمينات تقديرات إدارية للمتابعة، وتتراجع مع نظام الدولة والمحاسب قبل الاعتماد أو الصرف.</p>`;
 }
 const _renderHome=renderHome;renderHome=function(){_renderHome();renderInsights()};
+
+/* ===== 11.8 سجل حضور وانصراف وغياب يخصم من الراتب + طباعة كل خدمة عامل ===== */
+const ATT_LABEL={present:"حاضر",late:"متأخر",absent:"غائب",leave:"إجازة"};
+function absenceDayPay(e){return Math.round(Number(e?.salary||0)/30*100)/100}
+function absenceDeductFor(a){if(!a||a.status!=="absent")return 0;const e=db.employees.find(x=>x.id===a.empId);return e?absenceDayPay(e):0}
+function attendanceSummary(empId,m){
+  const rows=db.attendance.filter(a=>a.empId===empId&&inMonth(a.date,m));
+  const e=db.employees.find(x=>x.id===empId)||{};
+  const absent=rows.filter(a=>a.status==="absent").length;
+  return {rows,present:rows.filter(a=>a.status==="present").length,late:rows.filter(a=>a.status==="late").length,
+    absent,leave:rows.filter(a=>a.status==="leave").length,
+    overtime:rows.reduce((s,a)=>s+Number(a.overtime||0),0),
+    overtimePay:Math.round(rows.reduce((s,a)=>s+overtimePay(a),0)*100)/100,
+    absenceDeduct:Math.round(absent*absenceDayPay(e)*100)/100};
+}
+function syncAttendancePayroll(m){
+  let changed=0,skippedPaid=0;
+  db.employees.filter(e=>e.status!=="ended").forEach(e=>{
+    const sum=attendanceSummary(e.id,m);
+    let row=db.payroll.find(p=>p.empId===e.id&&p.month===m);
+    if(!row&&(sum.absenceDeduct>0||sum.overtimePay>0)){
+      row={id:uid(),empId:e.id,month:m,basic:Number(e.salary||0),allow:0,deduct:0,overtimeAllow:0,absenceDeduct:0,absentDays:0,net:Number(e.salary||0),paid:false};
+      db.payroll.push(row);
+    }
+    if(!row)return;
+    if(row.paid){if(Number(row.overtimeAllow||0)!==sum.overtimePay||Number(row.absenceDeduct||0)!==sum.absenceDeduct)skippedPaid++;return}
+    row.basic=Number(e.salary||0);row.overtimeAllow=sum.overtimePay;row.absenceDeduct=sum.absenceDeduct;row.absentDays=sum.absent;
+    row.net=Number(row.basic||0)+Number(row.allow||0)+row.overtimeAllow-Number(row.deduct||0)-row.absenceDeduct;
+    changed++;
+  });
+  return {changed,skippedPaid};
+}
+function renderDailyAttendance(){
+  const box=document.getElementById("dailyAttList");if(!box)return;
+  const date=(document.getElementById("aDate")?.value)||iso(today());
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  if(!emps.length){box.innerHTML=`<p class="muted">ضيف عمال الأول عشان يظهر سجل الحضور والانصراف اليومي.</p>`;return}
+  box.innerHTML=`<table class="daily-att-table"><tr><th>العامل</th><th>الحالة في ${esc(date)}</th><th>الدخول</th><th>الانصراف</th><th>ساعات إضافي</th><th>خصم الغياب</th></tr>
+   ${emps.map(e=>{const a=db.attendance.find(x=>x.empId===e.id&&x.date===date)||{};
+     const st=a.status||(e.status==="leave"?"leave":"present");
+     return `<tr data-daily-emp="${e.id}"><td><b>${esc(e.name)}</b><div class="muted">${esc([e.job,e.dept].filter(Boolean).join(" · "))}</div></td>
+      <td><select class="daily-status">${Object.entries(ATT_LABEL).map(([k,v])=>`<option value="${k}" ${st===k?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><input type="time" class="daily-in" value="${esc(a.in||"")}"></td>
+      <td><input type="time" class="daily-out" value="${esc(a.out||"")}"></td>
+      <td><input type="number" class="daily-overtime" min="0" step="0.25" value="${Number(a.overtime||0)||""}" placeholder="0"></td>
+      <td class="att-deduct">${st==="absent"?money(absenceDayPay(e)):"—"}<div class="muted">اليوم = الأساسي ÷ 30</div></td></tr>`}).join("")}</table>`;
+}
+function prepareDailyAttendance(){
+  const date=aDate.value||iso(today());let n=0;
+  db.employees.filter(e=>e.status!=="ended").forEach(e=>{
+    if(db.attendance.some(a=>a.empId===e.id&&a.date===date))return;
+    db.attendance.push({id:uid(),empId:e.id,date,status:e.status==="leave"?"leave":"present",in:"",out:"",overtime:0,location:""});n++;
+  });
+  syncAttendancePayroll(date.slice(0,7));save();renderAll();
+  alert(n?`اتحضّر ${n} عامل في سجل ${date}، علّم الغائب واحفظ سجل اليوم`:"كل العمال موجودين أصلًا في سجل اليوم ده");
+}
+function saveDailyAttendance(){
+  const date=aDate.value||iso(today());let n=0;
+  document.querySelectorAll("[data-daily-emp]").forEach(tr=>{
+    const empId=tr.dataset.dailyEmp,status=tr.querySelector(".daily-status").value;
+    const data={empId,date,status,
+      in:status==="absent"||status==="leave"?"":tr.querySelector(".daily-in").value,
+      out:status==="absent"||status==="leave"?"":tr.querySelector(".daily-out").value,
+      overtime:status==="absent"||status==="leave"?0:Number(tr.querySelector(".daily-overtime").value||0)};
+    const ex=db.attendance.find(a=>a.empId===empId&&a.date===date);
+    if(ex)Object.assign(ex,data);else db.attendance.push({id:uid(),location:"",...data});
+    n++;
+  });
+  const r=syncAttendancePayroll(date.slice(0,7));save();renderAll();
+  alert(`اتحفظ سجل الحضور والانصراف ليوم ${date} (${n} عامل)، وخصم الغياب والإضافي اترحّلوا لمسير الشهر${r.skippedPaid?" — ما عدا راتب اتصرف أصلًا، راجعه يدويًا":""}`);
+}
 function renderAttendance(){
   const m=aMonth.value||iso(today()).slice(0,7);
   const rows=db.attendance.filter(a=>inMonth(a.date,m)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const ot=rows.reduce((s,a)=>s+Number(a.overtime||0),0),otPay=rows.reduce((s,a)=>s+overtimePay(a),0);
+  const absentDeduct=rows.reduce((s,a)=>s+absenceDeductFor(a),0);
   attStats.innerHTML=`<div class="card"><div class="stat">${rows.filter(a=>a.status==="present").length}</div><div class="label">حضور ${m}</div></div>
-   <div class="card"><div class="stat red">${rows.filter(a=>a.status==="absent").length}</div><div class="label">غياب</div></div>
+   <div class="card"><div class="stat red">${rows.filter(a=>a.status==="absent").length}</div><div class="label">غياب — خصمه ${money(absentDeduct)}</div></div>
    <div class="card"><div class="stat orange">${rows.filter(a=>a.status==="late").length}</div><div class="label">تأخير</div></div>
    <div class="card"><div class="stat">${ot}</div><div class="label">ساعات إضافي • ${money(otPay)}</div></div>`;
+  renderDailyAttendance();
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  const sumBox=document.getElementById("attSummaryList");
+  if(sumBox)sumBox.innerHTML=emps.length?`<table><tr><th>العامل</th><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>إضافي</th><th>خصم الغياب من الراتب</th><th class="noprint"></th></tr>
+   ${emps.map(e=>{const x=attendanceSummary(e.id,m);return `<tr><td><b>${esc(e.name)}</b><div class="muted">أجر اليوم ${money(absenceDayPay(e))}</div></td>
+    <td class="att-present">${x.present}</td><td>${x.late}</td><td class="att-deduct">${x.absent}</td><td>${x.leave}</td>
+    <td>${x.overtime} ساعة<div class="muted">${money(x.overtimePay)}</div></td><td class="att-deduct">${money(x.absenceDeduct)}</td>
+    <td class="noprint"><button class="btn alt small" onclick="printAttendanceEmployee('${e.id}')">🖨️ طباعة / PDF</button></td></tr>`}).join("")}</table>`
+   :`<p class="muted">مفيش عمال لسه.</p>`;
   const st={present:'<span class="badge b-green">حاضر</span>',late:'<span class="badge b-orange">متأخر</span>',absent:'<span class="badge b-red">غائب</span>',leave:'<span class="badge b-gray">إجازة</span>'};
-  attList.innerHTML=rows.length?`<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>دخول — خروج</th><th>الموقع</th><th>إضافي</th><th>قيمته</th><th class="noprint"></th></tr>
-   ${rows.map(a=>`<tr><td><b>${esc(empName(a.empId))}</b></td><td>${esc(a.date)}</td><td>${st[a.status]||""}</td><td>${esc(a.in||"—")} — ${esc(a.out||"—")}</td><td>${a.location?`<a href="https://maps.google.com/?q=${encodeURIComponent(a.location)}" target="_blank" rel="noopener">📍 ${esc(a.location)}</a>`:"—"}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td>
-   <td class="noprint"><button class="btn danger small" onclick="deleteAttendance('${a.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش حضور مسجل في الشهر ده.</p>`;
+  attList.innerHTML=rows.length?`<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>دخول — انصراف</th><th>الموقع</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th><th class="noprint"></th></tr>
+   ${rows.map(a=>`<tr><td><b>${esc(empName(a.empId))}</b></td><td>${esc(a.date)}</td><td>${st[a.status]||""}</td><td>${esc(a.in||"—")} — ${esc(a.out||"—")}</td><td>${a.location?`<a href="https://maps.google.com/?q=${encodeURIComponent(a.location)}" target="_blank" rel="noopener">📍 ${esc(a.location)}</a>`:"—"}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td><td class="att-deduct">${a.status==="absent"?money(absenceDeductFor(a)):"—"}</td>
+   <td class="noprint"><button class="btn alt small" onclick="printAttendanceEmployee('${a.empId}')">🖨️ طباعة / PDF</button>
+   <button class="btn danger small" onclick="deleteAttendance('${a.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش حضور مسجل في الشهر ده.</p>`;
 }
 function saveAttendance(){if(!aEmp.value||!aDate.value){alert("اختر العامل والتاريخ");return}
   const ex=db.attendance.find(a=>a.empId===aEmp.value&&a.date===aDate.value);
-  const data={empId:aEmp.value,date:aDate.value,status:aStatus.value,in:aIn.value,out:aOut.value,overtime:Number(aOvertime.value||0),location:(document.getElementById("aLocation")?.value||"")};
+  const status=aStatus.value;
+  const data={empId:aEmp.value,date:aDate.value,status,
+    in:status==="absent"||status==="leave"?"":aIn.value,
+    out:status==="absent"||status==="leave"?"":aOut.value,
+    overtime:status==="absent"||status==="leave"?0:Number(aOvertime.value||0),
+    location:(document.getElementById("aLocation")?.value||"")};
   if(ex)Object.assign(ex,data);else db.attendance.push({id:uid(),...data});
+  syncAttendancePayroll(aDate.value.slice(0,7));
   aOvertime.value="";if(document.getElementById("aLocation"))aLocation.value="";save();renderAll()}
-function deleteAttendance(id){if(confirm("حذف سجل الحضور؟")){db.attendance=db.attendance.filter(a=>a.id!==id);save();renderAll()}}
-function postOvertimeToPayroll(){const m=aMonth.value||iso(today()).slice(0,7);let n=0;
-  db.employees.forEach(e=>{const pay=db.attendance.filter(a=>a.empId===e.id&&inMonth(a.date,m)).reduce((s,a)=>s+overtimePay(a),0);if(pay<=0)return;
-    let row=db.payroll.find(p=>p.empId===e.id&&p.month===m);
-    if(!row){row={id:uid(),empId:e.id,month:m,basic:Number(e.salary||0),allow:0,deduct:0,net:Number(e.salary||0),paid:false};db.payroll.push(row)}
-    row.allow=Number(row.allow||0)+Math.round(pay*100)/100;row.net=row.basic+row.allow-row.deduct;n++});
-  save();renderAll();alert(n?`اترحل الإضافي لـ ${n} عامل في مسير ${m}`:"مفيش إضافي في الشهر ده")}
-function exportAttendanceCSV(){const rows=[["العامل","التاريخ","الحالة","دخول","خروج","ساعات إضافي","قيمة الإضافي"],...db.attendance.map(a=>[empName(a.empId),a.date,a.status,a.in,a.out,a.overtime,overtimePay(a).toFixed(2)])];
-  download("الحضور-والإضافي.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv")}
+function deleteAttendance(id){const a=db.attendance.find(x=>x.id===id);if(confirm("حذف سجل الحضور؟")){db.attendance=db.attendance.filter(x=>x.id!==id);if(a)syncAttendancePayroll(String(a.date).slice(0,7));save();renderAll()}}
+function postAttendanceToPayroll(){const m=aMonth.value||iso(today()).slice(0,7);
+  const r=syncAttendancePayroll(m);save();renderAll();
+  alert(`اترحّل الإضافي وخصم الغياب لمسير ${m} لـ ${r.changed} عامل${r.skippedPaid?`، و${r.skippedPaid} راتب اتصرف أصلًا فما اتغيّرش — راجعه يدويًا`:""}`)}
+function postOvertimeToPayroll(){postAttendanceToPayroll()}
+function exportAttendanceCSV(){const rows=[["العامل","التاريخ","الحالة","دخول","انصراف","ساعات إضافي","قيمة الإضافي","خصم الغياب"],...db.attendance.map(a=>[empName(a.empId),a.date,ATT_LABEL[a.status]||a.status,a.in,a.out,a.overtime,overtimePay(a).toFixed(2),absenceDeductFor(a).toFixed(2)])];
+  download("سجل-الحضور-والانصراف.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv")}
+
+/* طباعة كل خدمة عامل: كشف وقسيمة/سجل لكل عامل */
+const hrSign=()=>`<div class="print-sign3"><div>توقيع العامل</div><div>الموارد البشرية</div><div>مدير المنشأة / الختم</div></div>`;
+const hrVal=x=>esc(x===undefined||x===null||x===""?"—":x);
+function printEmployeesList(){
+  const rows=db.employees.filter(e=>e.status!=="ended");
+  printDocument("كشف العمال",`<table><tr><th>العامل</th><th>المسمى / القسم</th><th>الجوال</th><th>الإقامة</th><th>انتهاء الإقامة</th><th>الراتب الأساسي</th><th>الحالة</th></tr>
+   ${rows.map(e=>`<tr><td><b>${hrVal(e.name)}</b></td><td>${hrVal(e.job)}<div class="muted">${hrVal(e.dept)}</div></td><td>${hrVal(e.phone)}</td><td>${hrVal(e.iqama)}</td><td>${hrVal(e.iqamaExp)}</td><td>${money(e.salary)}</td><td>${{active:"على رأس العمل",leave:"في إجازة",ended:"منتهي"}[e.status]||hrVal(e.status)}</td></tr>`).join("")}</table>
+   <p class="muted">إجمالي العمال: ${rows.length}. ملف كل عامل لوحده من زر «طباعة / PDF» جنب اسمه في قائمة العمال.</p>${hrSign()}`);
+}
+function printDocs(){
+  const rows=allDocs();
+  printDocument("كشف وثائق العمال والمنشأة",`<table><tr><th>الوثيقة</th><th>صاحبها</th><th>الرقم</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr>
+   ${rows.map(d=>{const n=daysLeft(d.exp);return `<tr><td><b>${hrVal(d.type)}</b></td><td>${hrVal(empName(d.empId))}</td><td>${hrVal(d.number)}</td><td>${hrVal(d.exp)}</td><td>${n===null?"—":n<0?"منتهية من "+Math.abs(n)+" يوم":"باقي "+n+" يوم"}</td></tr>`}).join("")}</table>${hrSign()}`);
+}
+function printDoc(id){
+  const d=allDocs().find(x=>x.id===id);if(!d){alert("الوثيقة مش موجودة");return}
+  const n=daysLeft(d.exp);
+  printDocument("بيانات وثيقة — "+d.type,`<table>
+   <tr><th style="width:30%">الوثيقة</th><td><b>${hrVal(d.type)}</b></td></tr>
+   <tr><th>صاحبها</th><td>${hrVal(empName(d.empId))}</td></tr>
+   <tr><th>رقم الوثيقة</th><td>${hrVal(d.number)}</td></tr>
+   <tr><th>تاريخ الانتهاء</th><td>${hrVal(d.exp)}</td></tr>
+   <tr><th>الحالة</th><td>${n===null?"—":n<0?"منتهية من "+Math.abs(n)+" يوم":"سارية — باقي "+n+" يوم"}</td></tr></table>${hrSign()}`);
+}
+function printPayroll(){
+  const m=pMonth.value||iso(today()).slice(0,7);
+  const rows=db.payroll.filter(p=>p.month===m);
+  const total=rows.reduce((s,p)=>s+Number(p.net||0),0);
+  printDocument("مسير الرواتب — "+monthLabel(m),`<table><tr><th>العامل</th><th>الأساسي</th><th>بدلات</th><th>إضافي</th><th>خصومات</th><th>خصم غياب</th><th>الصافي</th><th>الحالة</th></tr>
+   ${rows.map(p=>`<tr><td><b>${hrVal(empName(p.empId))}</b></td><td>${money(p.basic)}</td><td>${money(p.allow)}</td><td>${money(p.overtimeAllow||0)}</td><td>${money(p.deduct)}</td><td>${money(p.absenceDeduct||0)}${p.absentDays?` (${p.absentDays} يوم)`:""}</td><td><b>${money(p.net)}</b></td><td>${p.paid?"اتصرف":"لسه"}</td></tr>`).join("")}
+   <tr><td colspan="6"><b>إجمالي الصافي</b></td><td><b>${money(total)}</b></td><td></td></tr></table>
+   <p class="muted">خصم يوم الغياب = الراتب الأساسي ÷ 30، من سجل الحضور والانصراف. قسيمة كل عامل لوحده من زر «قسيمة راتب / PDF» جنب اسمه.</p>${hrSign()}`);
+}
+function printPayrollSlip(id){
+  const p=db.payroll.find(x=>x.id===id);if(!p){alert("سطر الراتب مش موجود");return}
+  const e=db.employees.find(x=>x.id===p.empId)||{};
+  const att=attendanceSummary(p.empId,p.month);
+  printDocument("قسيمة راتب — "+empName(p.empId)+" — "+monthLabel(p.month),`
+   <table><tr><th style="width:30%">العامل</th><td><b>${hrVal(e.name||empName(p.empId))}</b></td><th>المسمى / القسم</th><td>${hrVal(e.job)} ${e.dept?"· "+hrVal(e.dept):""}</td></tr>
+   <tr><th>رقم الإقامة</th><td>${hrVal(e.iqama)}</td><th>الشهر</th><td>${hrVal(p.month)}</td></tr>
+   <tr><th>الآيبان</th><td colspan="3"><span class="mono">${hrVal(e.iban)}</span></td></tr></table>
+   <h3>تفاصيل الراتب</h3><table>
+   <tr><td>الراتب الأساسي</td><td>${money(p.basic)}</td></tr>
+   <tr><td>بدلات</td><td>${money(p.allow)}</td></tr>
+   <tr><td>ساعات إضافي (${att.overtime} ساعة)</td><td>${money(p.overtimeAllow||0)}</td></tr>
+   <tr><td>خصومات</td><td>− ${money(p.deduct)}</td></tr>
+   <tr><td>خصم الغياب (${p.absentDays||att.absent} يوم × ${money(absenceDayPay(e))})</td><td>− ${money(p.absenceDeduct||0)}</td></tr>
+   <tr><td><b>صافي الراتب</b></td><td><b>${money(p.net)}</b></td></tr>
+   <tr><td>حالة الصرف</td><td>${p.paid?"اتصرف":"لسه ما اتصرفش"}</td></tr></table>
+   <h3>الحضور والانصراف في الشهر</h3>
+   <table><tr><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>ساعات إضافي</th></tr>
+   <tr><td>${att.present}</td><td>${att.late}</td><td>${att.absent}</td><td>${att.leave}</td><td>${att.overtime}</td></tr></table>${hrSign()}`);
+}
+function printLeaves(){
+  const rows=[...db.leaves].sort((a,b)=>String(b.from).localeCompare(String(a.from)));
+  printDocument("سجل الإجازات",`<table><tr><th>العامل</th><th>النوع</th><th>من</th><th>إلى</th><th>الأيام</th><th>الحالة</th><th>القرار</th></tr>
+   ${rows.map(l=>`<tr><td><b>${hrVal(empName(l.empId))}</b></td><td>${hrVal(l.type)}</td><td>${hrVal(l.from)}</td><td>${hrVal(l.to)}</td><td>${leaveDaysCount(l)}</td><td>${{pending:"بانتظار الاعتماد",approved:"معتمدة",rejected:"مرفوضة"}[l.status]||hrVal(l.status)}</td><td>${hrVal(l.decidedBy)}</td></tr>`).join("")}</table>${hrSign()}`);
+}
+function printLeave(id){
+  const l=db.leaves.find(x=>x.id===id);if(!l){alert("الإجازة مش موجودة");return}
+  const e=db.employees.find(x=>x.id===l.empId)||{};
+  printDocument("طلب إجازة — "+empName(l.empId),`<table>
+   <tr><th style="width:30%">العامل</th><td><b>${hrVal(empName(l.empId))}</b></td><th>المسمى / القسم</th><td>${hrVal(e.job)} ${e.dept?"· "+hrVal(e.dept):""}</td></tr>
+   <tr><th>نوع الإجازة</th><td>${hrVal(l.type)}</td><th>عدد الأيام</th><td>${leaveDaysCount(l)} يوم</td></tr>
+   <tr><th>من</th><td>${hrVal(l.from)}</td><th>إلى</th><td>${hrVal(l.to)}</td></tr>
+   <tr><th>رصيد السنوية المتبقي</th><td>${e.id?leaveBalance(e):"—"} يوم</td><th>الحالة</th><td>${{pending:"بانتظار الاعتماد",approved:"معتمدة",rejected:"مرفوضة"}[l.status]||hrVal(l.status)}</td></tr>
+   ${l.notes?`<tr><th>ملاحظة</th><td colspan="3">${hrVal(l.notes)}</td></tr>`:""}
+   ${l.decidedBy?`<tr><th>القرار</th><td colspan="3">${hrVal(l.decidedBy)}${l.decidedAt?" · "+hrVal(l.decidedAt):""}</td></tr>`:""}</table>${hrSign()}`);
+}
+function attendancePrintTable(rows){
+  return `<table><tr><th>العامل</th><th>التاريخ</th><th>الحالة</th><th>الدخول</th><th>الانصراف</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th></tr>
+   ${rows.map(a=>`<tr><td><b>${hrVal(empName(a.empId))}</b></td><td>${hrVal(a.date)}</td><td>${ATT_LABEL[a.status]||hrVal(a.status)}</td><td>${hrVal(a.in)}</td><td>${hrVal(a.out)}</td><td>${Number(a.overtime||0)} ساعة</td><td>${money(overtimePay(a))}</td><td>${a.status==="absent"?money(absenceDeductFor(a)):"—"}</td></tr>`).join("")}</table>`;
+}
+function printAttendanceMonth(){
+  const m=aMonth.value||iso(today()).slice(0,7);
+  const rows=db.attendance.filter(a=>inMonth(a.date,m)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||empName(a.empId).localeCompare(empName(b.empId)));
+  const emps=db.employees.filter(e=>e.status!=="ended");
+  printDocument("سجل الحضور والانصراف — "+monthLabel(m),`
+   <h3>ملخص كل عامل وخصم الغياب من الراتب</h3>
+   <table><tr><th>العامل</th><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب</th></tr>
+   ${emps.map(e=>{const x=attendanceSummary(e.id,m);return `<tr><td><b>${hrVal(e.name)}</b></td><td>${x.present}</td><td>${x.late}</td><td>${x.absent}</td><td>${x.leave}</td><td>${x.overtime} ساعة</td><td>${money(x.overtimePay)}</td><td><b>${money(x.absenceDeduct)}</b></td></tr>`}).join("")}</table>
+   <p class="muted">خصم يوم الغياب = الراتب الأساسي ÷ 30 لكل عامل، وبيترحّل تلقائيًا لمسير رواتب الشهر.</p>
+   <h3>تفاصيل السجل</h3>${attendancePrintTable(rows)}${hrSign()}`);
+}
+function printAttendanceDay(){
+  const date=aDate.value||iso(today());
+  const rows=db.attendance.filter(a=>a.date===date).sort((a,b)=>empName(a.empId).localeCompare(empName(b.empId)));
+  printDocument("سجل الحضور والانصراف اليومي — "+date,`
+   ${rows.length?attendancePrintTable(rows):`<p class="muted">مفيش سجل حضور محفوظ لليوم ده لسه. اضغط «تحضير كل العمال لليوم» وبعدين «حفظ سجل اليوم».</p>`}
+   <p class="muted">الغائب في اليوم ده بيتحسب خصمه (الأساسي ÷ 30) من راتب الشهر.</p>${hrSign()}`);
+}
+function printAttendanceEmployee(empId){
+  const m=aMonth.value||iso(today()).slice(0,7);
+  const e=db.employees.find(x=>x.id===empId)||{};
+  const x=attendanceSummary(empId,m);
+  const rows=[...x.rows].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  printDocument("سجل حضور وانصراف — "+empName(empId)+" — "+monthLabel(m),`
+   <table><tr><th>حاضر</th><th>متأخر</th><th>غائب</th><th>إجازة</th><th>ساعات إضافي</th><th>قيمة الإضافي</th><th>خصم الغياب من الراتب</th></tr>
+   <tr><td>${x.present}</td><td>${x.late}</td><td>${x.absent}</td><td>${x.leave}</td><td>${x.overtime}</td><td>${money(x.overtimePay)}</td><td><b>${money(x.absenceDeduct)}</b></td></tr></table>
+   <p class="muted">أجر يوم الغياب للعامل: ${money(absenceDayPay(e))} (الراتب الأساسي ÷ 30).</p>
+   ${attendancePrintTable(rows)}${hrSign()}`);
+}
+function printCustody(){
+  const rows=db.custody;
+  printDocument("كشف العهد والأصول",`<table><tr><th>العهدة</th><th>مع مين</th><th>التسلسلي</th><th>القيمة</th><th>الاستلام</th><th>موعد الإرجاع</th><th>الحالة</th></tr>
+   ${rows.map(c=>`<tr><td><b>${hrVal(c.item)}</b></td><td>${hrVal(empName(c.empId))}</td><td>${hrVal(c.serial)}</td><td>${money(c.value)}</td><td>${hrVal(c.date)}</td><td>${hrVal(c.due)}</td><td>${c.returned?"رجعت":"مفتوحة"}</td></tr>`).join("")}</table>
+   <p class="muted">قيمة العهد المفتوحة: ${money(rows.filter(c=>!c.returned).reduce((s,c)=>s+Number(c.value||0),0))}</p>${hrSign()}`);
+}
+function printCustodyItem(id){
+  const c=db.custody.find(x=>x.id===id);if(!c){alert("العهدة مش موجودة");return}
+  printDocument("إقرار استلام عهدة — "+c.item,`
+   <p>أقر أنا <b>${hrVal(empName(c.empId))}</b> باستلام العهدة الموضحة تحت من المنشأة، وأتعهد بالمحافظة عليها وإرجاعها في الموعد المحدد أو عند طلب المنشأة.</p>
+   <table><tr><th style="width:30%">العهدة</th><td><b>${hrVal(c.item)}</b></td></tr>
+   <tr><th>المستلم</th><td>${hrVal(empName(c.empId))}</td></tr>
+   <tr><th>الرقم التسلسلي / اللوحة</th><td>${hrVal(c.serial)}</td></tr>
+   <tr><th>القيمة</th><td>${money(c.value)}</td></tr>
+   <tr><th>تاريخ الاستلام</th><td>${hrVal(c.date)}</td></tr>
+   <tr><th>موعد الإرجاع / الصيانة</th><td>${hrVal(c.due)}</td></tr>
+   <tr><th>الحالة</th><td>${c.returned?"رجعت":"مفتوحة مع المستلم"}</td></tr></table>${hrSign()}`);
+}
+
 function exportWPSCSV(){const m=pMonth.value;const rows=[["اسم العامل","رقم الإقامة/الهوية","الآيبان","الشهر","الصافي","جاهزية التحويل"],
   ...db.payroll.filter(p=>!m||p.month===m).map(p=>{const e=db.employees.find(x=>x.id===p.empId)||{};return [e.name||"",e.iqama||"",e.iban||"",p.month,p.net,e.iban?"جاهز":"ناقص آيبان"]})];
   download("رواتب-جاهزة-للبنك-WPS.csv","\uFEFF"+rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n"),"text/csv");
@@ -3945,7 +4486,8 @@ function renderCustody(){
    ${db.custody.map(c=>`<tr><td><b>${esc(c.item)}</b></td><td>${esc(empName(c.empId))}</td><td>${esc(c.serial||"—")}</td><td>${money(c.value)}</td>
    <td>${esc(c.date||"—")} — ${esc(c.due||"—")}<div>${c.due?badgeFor(c.due):""}</div></td>
    <td>${c.returned?'<span class="badge b-green">رجعت</span>':'<span class="badge b-orange">مفتوحة</span>'}</td>
-   <td class="noprint"><button class="btn alt small" onclick="toggleCustody('${c.id}')">${c.returned?"إعادة فتح":"تم الإرجاع"}</button>
+   <td class="noprint"><button class="btn small" onclick="printCustodyItem('${c.id}')">🖨️ طباعة / PDF</button>
+   <button class="btn alt small" onclick="toggleCustody('${c.id}')">${c.returned?"إعادة فتح":"تم الإرجاع"}</button>
    <button class="btn danger small" onclick="deleteCustody('${c.id}')">حذف</button></td></tr>`).join("")}</table>`:`<p class="muted">مفيش عهد لسه.</p>`;
 }
 function saveCustody(){if(!cItem.value.trim()){alert("اكتب اسم العهدة");return}
@@ -3973,6 +4515,7 @@ function printDocument(title,bodyHtml){
     [st.mobile||st.phone,st.email,st.website].filter(Boolean).join(" · ")].filter(Boolean);
   const mainBank=(db.banks||[]).find(b=>b.main)||(db.banks||[])[0];
   const bankLine=mainBank&&mainBank.iban?`للتحويل البنكي: ${esc(mainBank.bank)} — ${esc(mainBank.accountName||co)} — آيبان <span class="mono">${esc(mainBank.iban)}</span><br>`:"";
+  const horseLogo=document.querySelector(".masthead .horse-logo")?.src||"";
   const printedAt=new Date().toLocaleString("ar-EG",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
   document.getElementById("printArea").innerHTML=`
    <div class="print-doc">
@@ -3980,7 +4523,7 @@ function printDocument(title,bodyHtml){
       <div class="brand">${st.logo?`<img src="${st.logo}" alt="شعار المنشأة">`:""}
         <div><div class="co">${esc(co)}</div><div class="meta">${meta.map(esc).join("<br>")}</div></div></div>
       <div><div class="doc-title">${esc(title)}</div><div class="meta">تاريخ الطباعة: ${esc(printedAt)}</div></div>
-      <div class="app-brand"><svg role="img" aria-label="شعار فارسلي"><use href="#fareslylogo"/></svg><span>فارسلي · Faresly</span></div>
+      <div class="app-brand">${horseLogo?`<img src="${horseLogo}" alt="شعار فارسلي الحصان فوق الكتاب">`:""}<span>فارسلي · Faresly</span></div>
     </div>
     ${bodyHtml}
     <div class="print-foot">${bankLine}طُبع من تطبيق «فارسلي». الأرقام من البيانات المسجلة في التطبيق وتتراجع مع المحاسب قبل الاعتماد الرسمي أو تقديم أي إقرار.</div>
@@ -4030,6 +4573,7 @@ function printInvoice(id){
     <tr><th>تاريخ الفاتورة</th><td>${esc(i.date||"—")}</td></tr>
     <tr><th>تاريخ الاستحقاق</th><td>${esc(i.due||"—")}</td></tr>
     <tr><th>البند / الوصف</th><td>${esc(i.category||"—")}</td></tr>
+    ${i.project?`<tr><th>المشروع</th><td>${esc(i.project)}</td></tr>`:""}
     <tr><th>حالة الدفع</th><td>${i.paid?"مدفوعة / محصلة":"غير مدفوعة"}</td></tr>
    </table>
    <h3>المبالغ</h3>
@@ -4098,7 +4642,7 @@ function renderSuppliers(){
     <td>${esc(sup.taxNumber||"—")}<div class="muted">${esc(sup.cr||"")}</div><div class="muted">${esc(sup.iban||"")}</div></td>
     <td>${money(b.purchases)}</td><td>${money(b.paid)}</td>
     <td><b class="${b.balance>0?"red":"green"}">${money(b.balance)}</b></td>
-    <td class="noprint"><button class="btn alt small" onclick="printSupplierStatement('${sup.id}')">🖨️ كشف حساب</button>
+    <td class="noprint"><button class="btn alt small" onclick="printSupplierStatement('${sup.id}')">🖨️ كشف حساب / PDF</button>
     <button class="btn alt small" onclick="editSupplier('${sup.id}')">تعديل</button>
     <button class="btn danger small" onclick="deleteSupplier('${sup.id}')">حذف</button></td></tr>`}).join("")}</table>`
    :`<p class="muted">مفيش موردين مطابقين. ضيف أول مورد من فوق.</p>`;
@@ -4109,7 +4653,7 @@ function renderSuppliers(){
     <td><b>${esc(v.party)}</b><div class="muted">${v.partyType==="supplier"?"مورد":v.partyType==="customer"?"عميل":"جهة أخرى"}</div></td>
     <td><b>${money(v.amount)}</b></td><td>${esc(v.method||"")}<div class="muted">${esc(v.ref||"")}</div></td>
     <td>${esc(v.notes||"—")}${v.invoiceId?'<div class="muted">مربوط بفاتورة</div>':""}${v.posted?'<div class="muted">مرحّل للحسابات</div>':""}</td>
-    <td class="noprint"><button class="btn alt small" onclick="printVoucher('${v.id}')">🖨️ طباعة</button>
+    <td class="noprint"><button class="btn alt small" onclick="printVoucher('${v.id}')">🖨️ طباعة / PDF</button>
     <button class="btn danger small" onclick="deleteVoucher('${v.id}')">حذف</button></td></tr>`).join("")}
    <tr><td colspan="3"><b>إجمالي المعروض</b></td><td><b>${money(rows.reduce((s,v)=>s+Number(v.amount||0),0))}</b></td><td colspan="3"></td></tr></table>`
    :`<p class="muted">مفيش سندات في الشهر ده.</p>`;
@@ -4203,6 +4747,8 @@ function printVoucher(id){
     <tr><th>المبلغ</th><td colspan="3"><b style="font-size:19px">${money(v.amount)}</b><div class="muted">${esc(amountInWords(v.amount))}</div></td></tr>
     <tr><th>طريقة الدفع</th><td>${esc(v.method||"—")}</td><th>المرجع</th><td>${esc(v.ref||"—")}</td></tr>
     ${inv?`<tr><th>مقابل فاتورة</th><td colspan="3">${esc(inv.number||"—")} بتاريخ ${esc(inv.date)} — إجماليها ${money(invTotal(inv))}</td></tr>`:""}
+    ${v.project?`<tr><th>المشروع</th><td colspan="3">${esc(v.project)}</td></tr>`:""}
+    ${v.category?`<tr><th>البند</th><td colspan="3">${esc(v.category)}${v.taxable?" — خاضع للضريبة "+(v.vatRate||0)+"%":""}</td></tr>`:""}
     <tr><th>وذلك عن</th><td colspan="3">${esc(v.notes||"—")}</td></tr>
    </table>
    <div class="sign-row"><div>${isReceipt?"توقيع المستلم":"توقيع المستفيد"}</div><div>المحاسب</div><div>اعتماد الإدارة</div></div>`);
@@ -4475,7 +5021,7 @@ function renderJournal(){
     return `<div class="card" style="margin-bottom:10px">
      <div class="row"><b style="flex:1">${esc(j.number)} — ${esc(j.description)}</b><span class="muted">${esc(j.date)}</span>
       ${Math.abs(debit-credit)<0.005?'<span class="badge b-green">متوازن ✓</span>':'<span class="badge b-red">غير متوازن</span>'}
-      <button class="btn alt small noprint" onclick="printJournalEntry('${j.id}')">🖨️ طباعة</button>
+      <button class="btn alt small noprint" onclick="printJournalEntry('${j.id}')">🖨️ طباعة / PDF</button>
       <button class="btn alt small noprint" onclick="editJournalEntry('${j.id}')">تعديل</button>
       <button class="btn danger small noprint" onclick="deleteJournalEntry('${j.id}')">حذف</button></div>
      <div class="muted">${j.ref?"المرجع: "+esc(j.ref)+" • ":""}${j.party?"الجهة: "+esc(j.party)+" • ":""}${j.costCenter?"مركز التكلفة: "+esc(j.costCenter):""}</div>
@@ -4640,12 +5186,12 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 10.9":"Version 10.9",
+"الدولة":"Country","الإصدار 11.9":"Version 11.9",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
 
-"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
+"اكتب اسم المنشأة ورقم الجوال الأول":"Enter the company name and mobile number first","اكتب اسم المنشأة وإيميل صحيح ورقم الجوال ورقم سري 6 حروف أو أرقام على الأقل":"Enter the company name, a valid email, your mobile number, and a password of at least 6 characters","الإيميل ده مسجل قبل كده، سجّل دخولك بيه":"This email is already registered — sign in with it","حصلت مشكلة أثناء إنشاء الحساب، جرّب تاني":"Something went wrong while creating the account — please try again","اكتب الإيميل وكلمة السر الأول":"Enter your email and password first","حصلت مشكلة أثناء الدخول، جرّب تاني":"Something went wrong while signing in — please try again","ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني":"We could not reach the database — check your connection and try again","ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس":"Note: saving on this device is unavailable here — sign-in works, data lasts for this session only","الإيميل أو كلمة السر غلط، أو الحساب موقوف":"Wrong email or password, or the account is suspended","الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد":"Sign in with your email and password only, or create a new account",
 "اكتب الاسم ورقم الجوال الأول":"Enter your name and mobile number first",
 "اكتب إيميل حسابك وهنبعت لك رابط استعادة على الإيميل، افتحه وحط كلمة سر جديدة.":"Enter your account email and we will send you a recovery link — open it and set a new password.","ابعت رابط الاستعادة":"Send recovery link","اكتب إيميل صحيح الأول":"Enter a valid email first","جاري إرسال رابط الاستعادة…":"Sending the recovery link…","لو الإيميل مسجل عندنا، رابط الاستعادة في الطريق إليه، شيك على بريدك (والمجلد غير المرغوب)":"If this email is registered with us, a recovery link is on its way — check your inbox (and spam folder)","ما قدرناش نبعت رابط الاستعادة، جرّب تاني بعد شوية":"We could not send the recovery link — please try again shortly","استعادة كلمة السر شغالة في النسخة الأونلاين بس":"Password recovery works in the online version only","حط كلمة سر جديدة":"Set a new password","وصلت من رابط الاستعادة، اكتب كلمة سر جديدة لحسابك.":"You arrived from the recovery link — enter a new password for your account.","كلمة السر الجديدة *":"New password *","حفظ كلمة السر الجديدة":"Save new password","كلمة السر 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters","جاري حفظ كلمة السر…":"Saving your password…","اتحفظت كلمة السر الجديدة، سجّل دخولك بيها دلوقتي":"Your new password is saved — sign in with it now","رابط الاستعادة انتهى أو مش صالح، اطلب رابط جديد":"The recovery link expired or is invalid — request a new one","إظهار":"Show","إخفاء":"Hide","صفحات فارسلي":"Faresly pages","إظهار أو إخفاء كلمة السر":"Show or hide password","كل شغل منشأتك في مكان واحد":"All your business work in one place","موارد بشرية وحسابات وفواتير — جرّب مجانًا 14 يوم، والدفع بعد التجربة":"HR, accounting and invoices — free 14-day trial, pay after the trial","إدارة الموظفين":"Employee management","عمال ووثائق وتنبيهات انتهاء ورواتب وإجازات وحضور":"Employees, documents, expiry alerts, payroll, leave and attendance","وثائق وتنبيهات":"Documents & alerts","إقامة وجواز وتأمين طبي وتنبيه قبل الانتهاء":"Iqama, passport, medical insurance and expiry alerts","تقارير وطباعة":"Reports and printing","تقارير وكشوف وفواتير PDF وExcel ونسخة احتياطية":"Reports, statements, PDF and Excel invoices and backup","فواتير مبيعات ومشتريات وموردين وعملاء ومخزون وقيود":"Sales and purchase invoices, suppliers, customers, inventory and journals","عن فارسلي":"About Faresly","موارد بشرية وحسابات":"HR & Accounting","شعار فارسلي":"Faresly logo","العدد الأول":"Issue No. 1","الخليج ومصر":"Gulf & Egypt","كل شغل منشأتك… في مكان واحد":"All your business work… in one place","🎁 تجربة مجانية 14 يوم · الدفع بعد التجربة":"🎁 Free 14-day trial · Pay after the trial","موارد بشرية وحسابات — عمال ورواتب وفواتير وتقارير في نظام واحد":"Employees, payroll, invoices and accounting — your daily business magazine, cover to cover",
 "رواتب":"Payroll","فواتير":"Invoices","وثائق":"Documents","تقارير":"Reports","دعم واتساب":"WhatsApp support",
@@ -5030,36 +5576,41 @@ async function submitNewPassword(){
 }
 function loginFeedback(msg){try{loginError.textContent=msg;loginError.scrollIntoView?.({behavior:"smooth",block:"center"});const sh=document.getElementById("loginShell");sh.classList.remove("shake");void sh.offsetWidth;sh.classList.add("shake")}catch(e){}}
 function signupFeedback(msg,ok){try{signupDone.style.color=ok?"var(--green)":"var(--red)";signupDone.style.background=ok?"#e5f0e9":"";signupDone.textContent=msg;signupDone.scrollIntoView?.({behavior:"smooth",block:"center"})}catch(e){}}
+let loginInFlight=false;
+function enterLocalUser(u,username){
+  if(loginRemember.checked&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username))safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
+  currentUser=u;sessSet("mawaridi_session",u.id);loginPin.value="";loginError.textContent="";
+  document.getElementById("loginOverlay").classList.add("hidden");
+  try{renderAll()}catch(e){}
+  const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
+  try{restoreAutoDraft(true)}catch(e){}
+}
 function doLogin(){
+  if(loginInFlight)return;
   try{loginBtn.disabled=false;loginBtn.textContent=tLogin("جاري الدخول…");loginError.textContent=""}catch(e){}
   try{
-    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value).trim();
+    const username=normDigits(loginUser.value).trim().toLowerCase().replace(/\s+/g,""),pin=normDigits(loginPin.value);
     if(!username||!pin){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("اكتب الإيميل وكلمة السر الأول"));return}
     const localUser=(db.users||[]).find(x=>x&&x.active!==false&&(String(x.username||"").toLowerCase()===username||String(x.email||"").toLowerCase()===username));
-    if(localUser&&localUser.pinHash===hashPin(pin)){
-      loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
-      setTimeout(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-        if(loginRemember.checked&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username))safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
-        currentUser=localUser;sessSet("mawaridi_session",localUser.id);loginPin.value="";loginError.textContent="";
-        document.getElementById("loginOverlay").classList.add("hidden");
-        try{renderAll()}catch(e){}
-        const first=userPerms(localUser)[0];if(first)try{goTab(first)}catch(e){}
-        try{restoreAutoDraft(true)}catch(e){}
-      },250);
+    const localMatches=!!(localUser&&localUser.pinHash===hashPin(pin));
+    if(localMatches&&(!onlineEnabled()||localUser.role!=="owner")){
+      loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+      setTimeout(()=>{loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");enterLocalUser(localUser,username)},250);
       return;
     }
-    if(localUser&&localUser.role!=="owner"){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));loginPin.select();return}
     if(onlineEnabled()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الدخول بالإيميل وكلمة السر بس، ولو جديد اعمل حساب جديد"));loginUser.focus();return}
     if(onlineEnabled()){
-      loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+      loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
       onlineAuth(username,pin,false).then(()=>onlineLoad()).then(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
+        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");loginPin.value="";loginError.textContent="";
         if(loginRemember.checked)safeSet("mawaridi_remember_user",username);else safeRemove("mawaridi_remember_user");
         onlineEnter(username);
-      }).catch(()=>{
-        loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-        loginError.textContent=tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف");
+      }).catch(err=>{
+        loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
+        const invalid=err&&(err.status===400||err.status===401||/invalid|credentials|password/i.test(String(err.message||"")));
+        if(!invalid&&localMatches&&localUser.role==="owner"){enterLocalUser(localUser,username);return}
+        loginFeedback(invalid?tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"):tLogin("ما قدرناش نوصل لقاعدة البيانات، شيك على النت وجرّب تاني"));
+        if(invalid)loginPin.select();
       });
       return;
     }
@@ -5069,27 +5620,18 @@ function doLogin(){
       loginBtn.textContent=tLogin("دخول");loginFeedback(tLogin("الإيميل أو كلمة السر غلط، أو الحساب موقوف"));
       loginPin.select();return;
     }
-    loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
+    loginInFlight=true;loginBtn.disabled=true;loginBtn.textContent=tLogin("جاري الدخول…");
     setTimeout(()=>{
-      loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
-      try{
-        if(loginRemember.checked)safeSet("mawaridi_remember_user",username);
-        else safeRemove("mawaridi_remember_user");
-        currentUser=u;sessSet("mawaridi_session",u.id);loginPin.value="";loginError.textContent="";
-        document.getElementById("loginOverlay").classList.add("hidden");
-        try{renderAll()}catch(e){}
-        const first=userPerms(u)[0];if(first)try{goTab(first)}catch(e){}
-        try{restoreAutoDraft(true)}catch(e){}
-      }catch(e){
-        loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
-      }
+      loginInFlight=false;loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول");
+      try{enterLocalUser(u,username)}catch(e){loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني")}
     },350);
   }catch(e){
+    loginInFlight=false;
     try{loginBtn.disabled=false;loginBtn.textContent=tLogin("دخول")}catch(_){}
     loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
   }
 }
-function logout(){navHistory=[];syncBackBtn();currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
+function logout(){navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;clearOnlineSession();sessRemove("mawaridi_session");checkSession()}
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
@@ -5161,7 +5703,7 @@ function renderLetterRequests(){
     ${done.map(r=>`<tr><td><b>${esc(empName(r.empId))}</b>${r.decidedBy?`<div class="muted">القرار: ${esc(r.decidedBy)}${r.decidedAt?" · "+esc(r.decidedAt):""}</div>`:""}</td>
     <td>${LETTER_LABEL[r.type]||esc(r.type)}</td><td>${esc(r.purpose||"—")}</td>
     <td>${r.status==="approved"?'<span class="badge b-green">معتمد</span>':'<span class="badge b-red">مرفوض</span>'}</td>
-    <td class="noprint">${r.status==="approved"?`<button class="btn alt small" onclick="printLetter('${r.id}')">🖨️ طباعة</button>`:""}</td></tr>`).join("")}</table>`:"";
+    <td class="noprint">${r.status==="approved"?`<button class="btn alt small" onclick="printLetter('${r.id}')">🖨️ طباعة / PDF</button>`:""}</td></tr>`).join("")}</table>`:"";
 }
 function setLetterRequest(id,status){
   if(!canApproveLeaves()){alert("اعتماد الطلبات للمالك أو المدير أو الموارد البشرية بس");return}
@@ -5213,7 +5755,9 @@ function printPayslip(empId){
    <tr><td>الموظف</td><td><b>${esc(e.name)}</b> — ${esc(e.job||"")} · ${esc(e.dept||"")}</td></tr>
    <tr><td>الراتب الأساسي</td><td>${money(p.basic)}</td></tr>
    <tr><td>بدلات</td><td>${money(p.allow)}</td></tr>
+   <tr><td>ساعات إضافي</td><td>${money(p.overtimeAllow||0)}</td></tr>
    <tr><td>خصومات</td><td>${money(p.deduct)}</td></tr>
+   <tr><td>خصم الغياب (${p.absentDays||0} يوم)</td><td>${money(p.absenceDeduct||0)}</td></tr>
    <tr><td><b>الصافي</b></td><td><b>${money(p.net)}</b></td></tr></table>
    <div class="sign-row"><div>توقيع المنشأة</div><div>توقيع الموظف بالاستلام</div></div>`);
 }
@@ -5405,7 +5949,7 @@ function reportTitleOf(card){
   return (card.querySelector("h2")?.textContent||"تقرير فارسلي").replace(/\s+/g," ").trim();
 }
 function exportReportCardExcel(btn){
-  try{renderReports()}catch(e){}
+  if(btn.closest('#tab-reports'))try{renderReports()}catch(e){}
   const card=btn.closest(".card");if(!card)return;
   const title=reportTitleOf(card);
   const rows=[[title],[db.settings.company||""],["تاريخ التصدير",iso(today())],[],...reportRowsFrom(card)];
@@ -5413,7 +5957,7 @@ function exportReportCardExcel(btn){
 }
 function printReportCard(btn,mode){
   if(mode==="pdf")reportPdfHint();
-  try{renderReports()}catch(e){}
+  if(btn.closest('#tab-reports'))try{renderReports()}catch(e){}
   const card=btn.closest(".card");if(!card)return;
   const title=reportTitleOf(card);
   const clone=card.cloneNode(true);
@@ -5446,6 +5990,7 @@ function exportReportExcel(){
 }
 const _renderReportsExport=renderReports;
 renderReports=function(){_renderReportsExport();ensureReportExportButtons()};
+ensureReportExportButtons();
 try{
   const _repObs=new MutationObserver(()=>ensureReportExportButtons());
   const _repTab=document.getElementById("tab-reports");
@@ -5468,12 +6013,9 @@ try{checkSession()}catch(e){document.getElementById("loginOverlay").classList.re
 try{initAutoSave()}catch(e){}
 try{applyLoginLang()}catch(e){}
 try{
-  document.getElementById("loginBtn")?.addEventListener("click",()=>doLogin());
-  document.getElementById("signupBtn")?.addEventListener("click",()=>sendSignup());
   document.getElementById("signupOpenBtn")?.addEventListener("click",()=>openLoginPage("signup"));
-  document.getElementById("forgotBtn")?.addEventListener("click",()=>sendPasswordReset());
-  document.getElementById("resetBtn")?.addEventListener("click",()=>submitNewPassword());
   handleRecoveryLink();
+  restoreOnlineSession();
 }catch(e){}
 if(!storageOK&&!currentUser){const le=document.getElementById("loginError");if(le&&!le.textContent)le.textContent=tLogin("ملحوظة: حفظ البيانات على الجهاز مش متاح هنا، الدخول شغال والبيانات للجلسة دي بس")}
 </script>
