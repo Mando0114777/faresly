@@ -1187,13 +1187,39 @@ main tbody tr:hover{background:#f7ecd2}
  nav#tabs .nav-submenu.open{display:flex!important;gap:8px;flex-wrap:wrap}
  nav#tabs .nav-submenu button{flex:1 1 30%;width:auto!important;margin:0!important;text-align:center}
  .side-stats-wrap{margin-top:10px;padding-top:10px}
- #stats.side-stats{grid-template-columns:repeat(4,1fr)}
+ #stats.side-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+ #stats.side-stats .card{min-height:64px;padding:8px 3px;border-radius:14px}
+ #stats.side-stats .stat{font-size:17px}
+ #stats.side-stats .label{font-size:10.5px;line-height:1.35}
+ #stats.side-stats .open-hint{display:none}
  .content{width:auto!important;min-width:0}
  .topbar{padding:12px 14px 10px!important}
  main{padding:16px 12px 34px!important;max-width:none!important}
  footer{margin:0 12px!important}
 }
-@media(max-width:560px){#stats.side-stats{grid-template-columns:1fr 1fr}}
+/* 11.3: شريط تنقل سفلي زي التلفون — رجوع يمين، الرئيسية في النص، الصفحات المفتوحة شمال؛ وزر الرجوع العلوي اتشال */
+.phone-nav{position:fixed;inset-inline:0;bottom:0;z-index:55;display:flex;direction:rtl;background:linear-gradient(180deg,#4c1d95,#2e1065);border-top:3px solid #d9a441;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(46,16,101,.35);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.phone-nav button{flex:1;background:none;border:0;border-radius:16px;padding:6px 2px 4px;font-family:var(--sans);font-size:12.5px;font-weight:800;color:#ede9fe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;position:relative}
+.phone-nav button .ic{font-size:25px;line-height:1.15}
+.phone-nav button.active{color:#3b0764;background:linear-gradient(180deg,#f3d98b,#d9b45b)}
+.phone-nav button:disabled{opacity:.38;cursor:default}
+.phone-nav .open-count{position:absolute;top:2px;inset-inline-start:calc(50% - 30px);background:#d9a441;color:#2e1065;border-radius:999px;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900}
+body:has(>#loginOverlay:not(.hidden)) .phone-nav,body:has(>#loginOverlay:not(.hidden)) .open-pages-sheet,body:has(>#loginOverlay:not(.hidden)) .open-pages-scrim{display:none!important}
+body:not(:has(>#loginOverlay:not(.hidden))) .wa-float{bottom:92px}
+.content{padding-bottom:96px}
+.open-pages-scrim{position:fixed;inset:0;z-index:56;background:rgba(20,8,45,.5);display:none}
+.open-pages-scrim.open{display:block}
+.open-pages-sheet{position:fixed;inset-inline:0;bottom:0;z-index:57;background:linear-gradient(180deg,#fffdf4,#fdf3d8);border-top:3px solid #d9a441;border-radius:24px 24px 0 0;padding:12px 18px calc(96px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;max-height:76vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(46,16,101,.35)}
+.open-pages-sheet.open{transform:none}
+.open-pages-sheet .grab{width:46px;height:5px;border-radius:99px;background:#d9c48a;margin:2px auto 12px}
+.open-pages-sheet h3{margin:0 0 4px;font-family:var(--serif);font-size:23px;color:#3b0764}
+.open-pages-sheet p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.open-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.open-pages-grid button{display:flex;align-items:center;gap:9px;text-align:right;background:#fff;border:1.5px solid #ecd9b8;border-radius:16px;padding:14px;font-family:var(--sans);font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;min-height:60px}
+.open-pages-grid button.current{border-color:#d9a441;background:linear-gradient(180deg,#fff6dc,#fbeec4)}
+.open-pages-grid .ic{font-size:21px}
+.open-pages-grid small{display:block;color:var(--muted);font-weight:700;font-size:11.5px}
+@media print{.phone-nav,.open-pages-sheet,.open-pages-scrim{display:none!important}.content{padding-bottom:0}}
 
 /* ===== 4.6 نسخة الكمبيوتر/الموقع: شاشة واسعة وعمود يمين ===== */
 html[data-mode="desktop"] .shell{grid-template-columns:320px minmax(0,1fr)}
@@ -1253,7 +1279,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   </aside>
   <div class="content">
     <div class="topbar">
-      <div class="topbar-title"><button type="button" class="back-btn noprint" id="backBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="back-arrow" aria-hidden="true">→</span>رجوع</button><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
+      <div class="topbar-title"><div><div class="issue" id="pageGroup">فارسلي · الرئيسية</div><h2 id="pageTitle">الرئيسية</h2></div></div>
       <div class="topbar-actions"><span class="autosave-status noprint" id="autoSaveStatus" role="status" aria-live="polite">✓ الحفظ التلقائي شغال</span><div class="date" id="todayLine"></div><button type="button" class="logout-btn noprint" onclick="logout()">خروج</button></div>
     </div>
 <main>
@@ -2097,7 +2123,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.2 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 11.3 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2372,7 +2398,19 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 11.2</div>
+      <div class="login-foot" style="width:100%">الإصدار 11.3</div>
+</div>
+
+<nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
+  <button type="button" id="phoneBackBtn" onclick="goBack()" disabled title="رجوع للصفحة اللي قبلها" aria-label="رجوع للصفحة اللي قبلها"><span class="ic" aria-hidden="true">↩️</span>رجوع</button>
+  <button type="button" id="phoneHomeBtn" onclick="goTab('home')" title="القائمة الرئيسية" aria-label="القائمة الرئيسية"><span class="ic" aria-hidden="true">🏠</span>الرئيسية</button>
+  <button type="button" id="phoneOpenBtn" onclick="toggleOpenPages()" title="الصفحات المفتوحة" aria-label="الصفحات المفتوحة"><span class="open-count" id="openPagesCount">1</span><span class="ic" aria-hidden="true">🗂️</span>الصفحات المفتوحة</button>
+</nav>
+<div class="open-pages-scrim noprint" id="openPagesScrim" onclick="closeOpenPages()"></div>
+<div class="open-pages-sheet noprint" id="openPagesSheet" role="dialog" aria-modal="true" aria-label="الصفحات المفتوحة">
+  <div class="grab"></div><h3>🗂️ الصفحات المفتوحة</h3>
+  <p>الصفحات اللي فتحتها في فارسلي، زي التلفون بالظبط — اضغط أي صفحة ترجع لها على طول.</p>
+  <div class="open-pages-grid" id="openPagesGrid"></div>
 </div>
 <a class="wa-float noprint" href="https://wa.me/966591164545?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="تواصل واتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path fill="#fff" d="M16 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.7 4.9 2 7L2.4 29.6l6.8-2.1c2 1.2 4.4 1.8 6.8 1.8 7.4 0 13.4-6 13.4-13.3S23.4 2.6 16 2.6z"/><path fill="#0f8a44" transform="translate(8.1 8.1) scale(.66)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="wa-txt">واتساب</span></a>
 <div id="printArea" aria-hidden="true"></div>
@@ -2790,15 +2828,38 @@ db.users.forEach(u=>{if(!u.pinHash&&u.pin)u.pinHash=hashPin(u.pin);if(u.active==
 save();
 let editingEmp=null;
 
-let navHistory=[],navGoingBack=false,currentTab="home";
-function syncBackBtn(){const btn=document.getElementById("backBtn");if(btn)btn.disabled=!navHistory.length}
-function goBack(){const prev=navHistory.pop();syncBackBtn();if(!prev)return;navGoingBack=true;try{goTab(prev)}finally{navGoingBack=false;syncBackBtn()}}
+let navHistory=[],navGoingBack=false,currentTab="home",openPages=["home"];
+const TAB_ICONS={home:"🏠",employees:"👥",docs:"📄",payroll:"💰",leaves:"🌴",attendance:"🕘",custody:"🧰",sales:"🧾",purchases:"🛒",expenses:"💸",suppliers:"🏭",customers:"🤝",inventory:"📦",journal:"📒",statement:"🧾",reports:"📊",vat:"🧾",settings:"🏢",users:"🔐",trials:"🎁"};
+function syncBackBtn(){
+  const btn=document.getElementById("phoneBackBtn");if(btn)btn.disabled=!navHistory.length;
+  const home=document.getElementById("phoneHomeBtn");if(home)home.classList.toggle("active",currentTab==="home");
+  const cnt=document.getElementById("openPagesCount");if(cnt)cnt.textContent=openPages.length;
+  const sheet=document.getElementById("openPagesSheet");
+  if(sheet&&sheet.classList.contains("open"))renderOpenPages();
+}
+function goBack(){closeOpenPages();const prev=navHistory.pop();syncBackBtn();if(!prev)return;navGoingBack=true;try{goTab(prev)}finally{navGoingBack=false;syncBackBtn()}}
+function renderOpenPages(){
+  const grid=document.getElementById("openPagesGrid");if(!grid)return;
+  grid.innerHTML=openPages.filter(t=>canSee(t)).map(t=>`<button type="button" class="${t===currentTab?"current":""}" onclick="closeOpenPages();goTab('${t}')"><span class="ic">${TAB_ICONS[t]||"📄"}</span><span>${TAB_LABELS[t]||t}${t===currentTab?"<small>الصفحة الحالية</small>":""}</span></button>`).join("");
+}
+function toggleOpenPages(){
+  const sheet=document.getElementById("openPagesSheet"),scrim=document.getElementById("openPagesScrim");
+  if(!sheet)return;
+  const open=!sheet.classList.contains("open");
+  if(open)renderOpenPages();
+  sheet.classList.toggle("open",open);if(scrim)scrim.classList.toggle("open",open);
+}
+function closeOpenPages(){
+  document.getElementById("openPagesSheet")?.classList.remove("open");
+  document.getElementById("openPagesScrim")?.classList.remove("open");
+}
 /* 10.3: خدمات إدارة الموظفين والحسابات من بطاقتي الرئيسية في النص بس، مش مكررة في العمود الجانبي */
 function showTab(t){
   if(!ALL_TABS.includes(t))return;
   if(!canSee(t)){alert("القسم ده مش ضمن صلاحياتك");return}
   if(!navGoingBack&&currentTab&&currentTab!==t){navHistory.push(currentTab);if(navHistory.length>50)navHistory.shift()}
   currentTab=t;document.body.dataset.page=t;
+  openPages=[t,...openPages.filter(x=>x!==t)];
   document.querySelectorAll("#tabs button[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
   ALL_TABS.forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
   document.getElementById("pageTitle").textContent=TAB_LABELS[t]||t;
@@ -4717,7 +4778,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 11.2":"Version 11.2",
+"الدولة":"Country","الإصدار 11.3":"Version 11.3",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -5166,7 +5227,7 @@ function doLogin(){
     loginError.textContent=tLogin("حصلت مشكلة أثناء الدخول، جرّب تاني");
   }
 }
-function logout(){navHistory=[];syncBackBtn();currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
+function logout(){navHistory=[];openPages=["home"];closeOpenPages();syncBackBtn();currentUser=null;onlineSession=null;onlineOrgId=null;sessRemove("mawaridi_session");checkSession()}
 function checkSession(){
   const id=sessGet("mawaridi_session");
   currentUser=(db.users||[]).find(u=>u.id===id&&u.active!==false)||null;
