@@ -2642,7 +2642,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.14 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.15 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2926,7 +2926,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.14</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.15</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -5910,7 +5910,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.14":"Version 12.14",
+"الدولة":"Country","الإصدار 12.15":"Version 12.15",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -7175,7 +7175,34 @@ function catMeterSection(cat,type,d){
 }
 function renderCategoryPage(cat){
   const el=document.getElementById("catPage-"+cat);if(!el)return;
-  const C=PROP_CATS[cat],d=catLinked(cat),todayIso=iso(today());
+  const C=PROP_CATS[cat];
+  /* 12.15: صفحة العقارات السكنية إضافة عقار وأيقونات بس — عقد الإيجار والفواتير
+     والكهربا والمية والدفعات كلها جوه الصفحة الخاصة بكل عقار. */
+  if(cat==="residential"){
+    const props=catProps(cat);
+    el.innerHTML=`
+    <div class="card"><h2>🏠 إضافة عقار سكني</h2>
+     <div class="form noprint">
+       <input id="cp_residential_name" placeholder="اسم العقار السكني *">
+       <label class="muted">النوع<select id="cp_residential_kind">${C.kinds.map(k=>`<option>${esc(k)}</option>`).join("")}</select></label>
+       <input id="cp_residential_city" placeholder="المدينة / المحافظة">
+       <input id="cp_residential_district" placeholder="الحي / المنطقة">
+       <input id="cp_residential_address" placeholder="العنوان / الموقع">
+       <input id="cp_residential_owner" placeholder="المالك">
+       <input id="cp_residential_deed" placeholder="رقم الصك / العقد">
+       <input id="cp_residential_area" type="number" min="0" step="0.01" placeholder="المساحة (م²)">
+       <input id="cp_residential_units" type="number" min="0" step="1" placeholder="عدد الوحدات">
+       <label class="muted">الحالة<select id="cp_residential_status"><option value="active">شغال</option><option value="vacant">شاغر</option><option value="maintenance">صيانة</option><option value="stopped">متوقف</option></select></label>
+       <input id="cp_residential_notes" placeholder="ملاحظات">
+     </div>
+     <div class="row noprint" style="margin:10px 0"><button class="btn" onclick="saveCatProperty('residential')">➕ إضافة عقار سكني</button></div>
+    </div>
+    <div class="card"><h2>🏠 العقارات السكنية</h2>
+     ${props.length?propIconGrid(props):`<p class="muted">مفيش عقارات سكنية مسجلة لسه. ضيف أول عقار من فوق، وهيظهر هنا أيقونة باسمه.</p>`}
+    </div>`;
+    return;
+  }
+  const d=catLinked(cat),todayIso=iso(today());
   const overdue=d.leases.reduce((s,l)=>s+leaseCalc(l).overdue,0);
   const collected=d.leases.reduce((s,l)=>s+leaseCalc(l).paid,0);
   const expTotal=d.expenses.reduce((s,t)=>s+txTotal(t),0);
