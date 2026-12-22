@@ -2042,13 +2042,14 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
   <section id="tab-vat" class="hidden">
     <div class="card noprint"><div class="row"><h2 style="flex:1">🧾 إقرار ضريبة القيمة المضافة — السعودية (أربعة أرباع)</h2>
       <label class="muted">السنة<input type="number" id="vatYear" min="2020" max="2100" onchange="renderVatReturn()"></label>
-      <button class="btn alt small" onclick="printVatReturn('print')">🖨️ طباعة الإقرار</button>
-      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF الإقرار</button>
-      <button class="btn alt small" onclick="exportVatExcel()">📊 Excel الإقرار</button></div>
-      <p class="muted">المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة، مقسمة على أربعة أرباع: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
+      <button class="btn alt small" onclick="printVatReturn('print')">🖨️ طباعة السنة كلها</button>
+      <button class="btn alt small" onclick="printVatReturn('pdf')">📄 PDF السنة كلها</button>
+      <button class="btn alt small" onclick="exportVatExcel()">📊 Excel السنة كلها</button></div>
+      <p class="muted">كل ربع ضريبي لوحده تحت: افتحه واطبعه أو طلّعه PDF أو Excel لوحده. المبالغ بتطلع تلقائيًا من فواتير الإيرادات والمشتريات والمصروفات المسجلة في شهور الربع بس: إيرادات خاضعة وغير خاضعة، مشتريات ومصروفات خاضعة وغير خاضعة، ضريبة المخرجات والمدخلات، والصافي المستحق أو الرصيد لصالح المنشأة. ده ملخص مبسط للمراجعة مع المحاسب قبل تقديم الإقرار الرسمي في منصة زاتكا.</p>
     </div>
     <div class="grid" id="vatStats"></div>
-    <div class="card" data-report-card><h2>تفاصيل الإقرار الضريبي</h2><div id="vatReturnList" style="overflow-x:auto"></div></div>
+    <div class="grid" id="vatQuarterCards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+    <div class="card" data-report-card><h2>تفاصيل السنة كلها — الأربعة أرباع جنب بعض</h2><div id="vatReturnList" style="overflow-x:auto"></div></div>
   </section>
 
   <!-- بيانات المنشأة -->
@@ -2268,7 +2269,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.3 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.4 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2543,7 +2544,7 @@ html[data-mode="desktop"] .app-bottomnav,html[data-mode="desktop"] .app-sheet,ht
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.3</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.4</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3884,6 +3885,22 @@ function vatQuarterData(year,q){
   d.netVat=d.salesVat-d.inputVat;
   return d;
 }
+const VAT_Q_NAMES=["الربع الأول","الربع الثاني","الربع الثالث","الربع الرابع"];
+const VAT_Q_PERIODS=["يناير – مارس","أبريل – يونيو","يوليو – سبتمبر","أكتوبر – ديسمبر"];
+function vatQuarterRows(d){
+  return [
+   ["الإيرادات الخاضعة للنسبة الأساسية (قبل الضريبة)",d.salesTaxable],
+   ["ضريبة المخرجات على الإيرادات",d.salesVat],
+   ["الإيرادات غير الخاضعة / صفرية النسبة",d.salesNonTaxable],
+   ["المشتريات الخاضعة — فواتير المشتريات (قبل الضريبة)",d.purchasesTaxable],
+   ["ضريبة مدخلات المشتريات",d.purchasesVat],
+   ["المشتريات غير الخاضعة",d.purchasesNonTaxable],
+   ["المصروفات الخاضعة (قبل الضريبة)",d.expensesTaxable],
+   ["ضريبة مدخلات المصروفات",d.expensesVat],
+   ["المصروفات غير الخاضعة",d.expensesNonTaxable],
+   ["إجمالي ضريبة المدخلات (مشتريات + مصروفات)",d.inputVat]
+  ];
+}
 function renderVatReturn(){
   const yEl=document.getElementById("vatYear");if(!yEl)return;
   if(!yEl.value)yEl.value=today().getFullYear();
@@ -3895,6 +3912,24 @@ function renderVatReturn(){
    <div class="card"><div class="stat">${money(tot("inputVat"))}</div><div class="label">ضريبة مدخلات ${year} (مشتريات + مصروفات)</div></div>
    <div class="card"><div class="stat ${tot("netVat")>=0?"red":"green"}">${money(Math.abs(tot("netVat")))}</div><div class="label">${tot("netVat")>=0?"صافي ضريبة مستحقة":"رصيد ضريبة لصالح المنشأة"} — ${year}</div></div>
    <div class="card"><div class="stat">${money(tot("salesTaxable")+tot("salesNonTaxable"))}</div><div class="label">إجمالي إيرادات ${year} قبل الضريبة</div></div>`;
+  const qc=document.getElementById("vatQuarterCards");
+  if(qc)qc.innerHTML=qs.map((d,q)=>`
+   <div class="card" data-vat-quarter="${q}">
+     <h2>🧾 ${VAT_Q_NAMES[q]} — ${year}</h2>
+     <p class="muted">${VAT_Q_PERIODS[q]} ${year} · ربع لوحده ببيانات شهوره بس</p>
+     <div class="stat ${d.netVat>=0?"red":"green"}">${money(Math.abs(d.netVat))}</div>
+     <div class="label">${d.netVat>=0?"صافي ضريبة مستحقة في الربع ده":"رصيد ضريبة لصالح المنشأة في الربع ده"}</div>
+     <table>
+       <tr><td>ضريبة المخرجات</td><td>${money(d.salesVat)}</td></tr>
+       <tr><td>ضريبة المدخلات</td><td>${money(d.inputVat)}</td></tr>
+       <tr><td>إيرادات الربع قبل الضريبة</td><td>${money(d.salesTaxable+d.salesNonTaxable)}</td></tr>
+     </table>
+     <div class="row noprint" style="margin-top:10px">
+       <button class="btn alt small" onclick="printVatQuarter(${q},'print')">🖨️ طباعة الربع ده</button>
+       <button class="btn alt small" onclick="printVatQuarter(${q},'pdf')">📄 PDF الربع ده</button>
+       <button class="btn alt small" onclick="exportVatQuarterExcel(${q})">📊 Excel الربع ده</button>
+     </div>
+   </div>`).join("");
   const row=(label,k,bold)=>`<tr><td>${bold?`<b>${label}</b>`:label}</td>${qs.map(d=>`<td>${bold?`<b>${money(d[k])}</b>`:money(d[k])}</td>`).join("")}<td><b>${money(tot(k))}</b></td></tr>`;
   vatReturnList.innerHTML=`<table><tr><th>البند — ${year}</th><th>الربع الأول<br><span class="muted">يناير–مارس</span></th><th>الربع الثاني<br><span class="muted">أبريل–يونيو</span></th><th>الربع الثالث<br><span class="muted">يوليو–سبتمبر</span></th><th>الربع الرابع<br><span class="muted">أكتوبر–ديسمبر</span></th><th>إجمالي السنة</th></tr>
    ${row("الإيرادات الخاضعة للنسبة الأساسية (قبل الضريبة)","salesTaxable")}
@@ -3926,6 +3961,52 @@ function printVatReturn(mode){
   printDocument("إقرار ضريبة القيمة المضافة — "+year,
    `<div class="grid">${vatStats.innerHTML}</div>${vatReturnList.innerHTML}
     <p>ملخص مبسط مربوط تلقائيًا بفواتير الإيرادات والمشتريات والمصروفات المسجلة في فارسلي، ويتراجع مع المحاسب قبل تقديم الإقرار الرسمي.</p>`);
+}
+function exportVatQuarterExcel(q){
+  const year=Number(document.getElementById("vatYear").value)||today().getFullYear();
+  const d=vatQuarterData(year,q);
+  const rows=[["إقرار ضريبة القيمة المضافة — "+VAT_Q_NAMES[q],db.settings.company||"",year],
+   ["الفترة",VAT_Q_PERIODS[q]+" "+year],
+   ["البند","المبلغ"],
+   ...vatQuarterRows(d).map(([l,v])=>[l,v.toFixed(2)]),
+   ["الصافي: ضريبة مستحقة / (رصيد لصالح المنشأة)",d.netVat.toFixed(2)]];
+  downloadExcelSheets("الإقرار-الضريبي-"+VAT_Q_NAMES[q].replaceAll(" ","-")+"-"+year+".xls",
+    [[VAT_Q_NAMES[q]+" "+year,rows]]);
+}
+function printVatQuarter(q,mode){
+  if(mode==="pdf")reportPdfHint();
+  renderVatReturn();
+  const year=Number(document.getElementById("vatYear").value)||today().getFullYear();
+  const d=vatQuarterData(year,q);
+  const months=[1,2,3].map(k=>`${year}-${String(q*3+k).padStart(2,"0")}`);
+  const inQ=x=>months.some(m=>inMonth(x,m));
+  const invTable=(type,title)=>{
+    const rows=db.invoices.filter(i=>i.type===type&&inQ(i.date)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    if(!rows.length)return `<h3>${title}</h3><p>مفيش فواتير مسجلة في الربع ده.</p>`;
+    return `<h3>${title} (${rows.length})</h3><table><tr><th>التاريخ</th><th>الرقم</th><th>الجهة</th><th>البند</th><th>قبل الضريبة</th><th>خاضعة؟</th><th>الضريبة</th><th>الإجمالي</th></tr>
+     ${rows.map(i=>`<tr><td>${esc(i.date)}</td><td>${esc(i.number||"")}</td><td>${esc(i.party||"")}</td><td>${esc(i.category||"")}</td><td>${money(i.amount)}</td><td>${i.taxable?"نعم":"لا"}</td><td>${money(invVat(i))}</td><td>${money(invTotal(i))}</td></tr>`).join("")}</table>`;
+  };
+  const exps=db.transactions.filter(t=>t.type==="expense"&&inQ(t.date)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const expTable=exps.length?`<h3>المصروفات المسجلة في الربع (${exps.length})</h3><table><tr><th>التاريخ</th><th>البند</th><th>الجهة</th><th>قبل الضريبة</th><th>خاضع؟</th><th>ضريبة المدخلات</th></tr>
+   ${exps.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.category||"")}</td><td>${esc(t.party||"")}</td><td>${money(t.amount)}</td><td>${t.taxable?"نعم":"لا"}</td><td>${money(txVat(t))}</td></tr>`).join("")}</table>`
+   :`<h3>المصروفات المسجلة في الربع</h3><p>مفيش مصروفات مسجلة في الربع ده.</p>`;
+  printDocument("إقرار ضريبة القيمة المضافة — "+VAT_Q_NAMES[q]+" "+year,
+   `<p><b>الفترة:</b> ${VAT_Q_PERIODS[q]} ${year} · الربع ده لوحده، ببيانات شهوره بس.</p>
+    <div class="grid">
+      <div class="card"><div class="stat green">${money(d.salesVat)}</div><div class="label">ضريبة مخرجات الربع</div></div>
+      <div class="card"><div class="stat">${money(d.inputVat)}</div><div class="label">ضريبة مدخلات الربع (مشتريات + مصروفات)</div></div>
+      <div class="card"><div class="stat ${d.netVat>=0?"red":"green"}">${money(Math.abs(d.netVat))}</div><div class="label">${d.netVat>=0?"صافي ضريبة مستحقة في الربع":"رصيد ضريبة لصالح المنشأة في الربع"}</div></div>
+    </div>
+    <h3>ملخص ${VAT_Q_NAMES[q]} ${year}</h3>
+    <table><tr><th>البند</th><th>المبلغ</th></tr>
+     ${vatQuarterRows(d).map(([l,v])=>`<tr><td>${l}</td><td>${money(v)}</td></tr>`).join("")}
+     <tr><td><b>الصافي: ضريبة مستحقة / (رصيد لصالح المنشأة)</b></td><td><b class="${d.netVat>=0?"red":"green"}">${money(d.netVat)}</b></td></tr>
+    </table>
+    <p>الصافي الموجب ضريبة مستحقة للهيئة، والسالب رصيد لصالح المنشأة. المبالغ قبل الضريبة إلا خانات الضريبة نفسها.</p>
+    ${invTable("sale","فواتير الإيرادات في الربع")}
+    ${invTable("purchase","فواتير المشتريات في الربع")}
+    ${expTable}
+    <p>ملخص مبسط للربع ده مربوط تلقائيًا بفواتير الإيرادات والمشتريات والمصروفات المسجلة في شهوره، ويتراجع مع المحاسب قبل تقديم الإقرار الرسمي.</p>`);
 }
 function renderReports(){
   renderReportCenter();
@@ -5417,7 +5498,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.3":"Version 12.3",
+"الدولة":"Country","الإصدار 12.4":"Version 12.4",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
