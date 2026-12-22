@@ -1896,7 +1896,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <div class="muted" id="expPreview" style="align-self:center"></div>
         <select id="expMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="expNotes" placeholder="ملاحظات">
-        <input id="expProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
+        <input id="expProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('expense')">حفظ المصروف</button></div>
       <p class="muted">خانة المصروفات غير المشتريات: سجّل هنا كل مصروف مالوش فاتورة مشتريات (إيجار، بنزين، رسوم، صيانة...) واختار خاضع للضريبة أو لا. فواتير المشتريات للفواتير الضريبية من الموردين، والمصروفات لباقي المصاريف، والاتنين مع الرواتب المدفوعة بيتحصروا في إجمالي مصروفات الشهر والتقرير من غير تكرار.</p>
@@ -1923,7 +1923,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="siAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('sales')">
         <select id="siTaxable" onchange="updateInvoicePreview('sales')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="siPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">محصلة / مدفوعة</option></select>
-        <input id="siProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
+        <input id="siProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('sales')">حفظ الفاتورة</button><span class="muted" id="siVatHint"></span><b id="siPreview"></b></div>
     </div>
@@ -1944,7 +1944,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="incAmount" type="number" min="0" step="0.01" placeholder="المبلغ *">
         <select id="incMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شبكة / مدى</option><option>آجل</option></select>
         <input id="incNotes" placeholder="ملاحظات">
-        <input id="incProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
+        <input id="incProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTx('income')">حفظ الإيراد الآخر</button></div>
       <p class="muted">الإيرادات اللي ليها فاتورة تتسجل فوق في «فواتير الإيرادات» بس، عشان ما تتكررش. هنا بس الإيراد اللي مالوش فاتورة، زي إيجار أو عمولة، وبيظهر مع فواتير الإيرادات في إجمالي إيرادات الشهر والتقرير.</p>
@@ -1971,7 +1971,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="piAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *" oninput="updateInvoicePreview('purchases')">
         <select id="piTaxable" onchange="updateInvoicePreview('purchases')"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select>
         <select id="piPaid"><option value="unpaid">غير مدفوعة</option><option value="paid">مدفوعة</option></select>
-        <input id="piProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList"><datalist id="projectList"></datalist>
+        <input id="piProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList"><datalist id="projectList"></datalist>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" onclick="saveInvoice('purchases')">حفظ الفاتورة</button><span class="muted" id="piVatHint"></span><b id="piPreview"></b></div>
     </div>
@@ -2028,7 +2028,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <input id="vRef" placeholder="رقم التحويل / الشيك / المرجع">
         <select id="vInvoice"></select>
         <input id="vNotes" placeholder="وذلك عن / البيان">
-        <input id="vProject" placeholder="المشروع (اختياري — لتقرير مشروع محدد)" list="projectList">
+        <input id="vProject" placeholder="المشروع / العقار / المزرعة (اختياري — اختار اسم العقار عشان يتربط بيه)" list="projectList">
         <input id="vCategory" placeholder="بند المصروف / الإيراد عند الترحيل (إيجار، بنزين...)">
         <label class="muted">خاضع للضريبة؟ (لسند الصرف المرحّل كمصروف)<select id="vTaxable"><option value="no">غير خاضع للضريبة</option><option value="yes">خاضع للضريبة</option></select></label>
         <label class="muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vPost" style="width:auto"> ترحيل للحسابات (إيراد/مصروف) لو السند مش مربوط بفاتورة</label>
@@ -2322,7 +2322,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     <div class="grid" id="leaseStats"></div>
     <div class="card noprint"><h2>📜 إضافة عقد إيجار</h2>
       <div class="form">
-        <label class="muted">العقار / المزرعة<select id="lsProperty"></select></label>
+        <label class="muted">العقار / المزرعة<select id="lsProperty" onchange="syncLeaseTaxable()"></select></label>
         <input id="lsUnit" placeholder="الوحدة / الشقة / المحل">
         <input id="lsTenant" placeholder="اسم المستأجر *">
         <input id="lsPhone" placeholder="جوال المستأجر">
@@ -2373,7 +2373,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
     <div class="card noprint"><h2>🧾 تسجيل قراءة / فاتورة عداد</h2>
       <div class="form">
-        <label class="muted">العداد<select id="mrMeter"></select></label>
+        <label class="muted">العداد<select id="mrMeter" onchange="syncMeterTaxable()"></select></label>
         <label class="muted">تاريخ القراءة / الفاتورة<input type="date" id="mrDate"></label>
         <input id="mrReading" type="number" min="0" step="0.01" placeholder="القراءة الحالية">
         <input id="mrAmount" type="number" min="0" step="0.01" placeholder="قيمة الفاتورة شامل الضريبة">
@@ -2642,7 +2642,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
     </div>
   </section>
 </main>
-<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.13 · للمنشآت فقط</span></footer>
+<footer><span>فارسلي — موارد بشرية وحسابات لأي شركة أو مؤسسة</span><span>الإصدار 12.14 · للمنشآت فقط</span></footer>
   </div>
 </div>
 
@@ -2926,7 +2926,7 @@ html[data-mode="app"] #loginOverlay{padding:0 12px calc(20px + env(safe-area-ins
         <p style="margin-top:12px">الاشتراك سنوي بس: تدفع 10 شهور وتاخد 12 شهر — خصم شهرين قيمته 198 أو 358 أو 598 ريال حسب الباقة. الأسعار للسعودية ولكل دولة عملتها وسعرها. أكثر من 100 عامل؟ كلّمنا واتساب ونظبط لك سعرًا مناسبًا.</p>
         <p><button type="button" class="btn login-btn" onclick="closeLoginPage();openLoginPage('signup')">ابدأ التجربة المجانية 14 يوم</button></p>
       </div>
-      <div class="login-foot" style="width:100%">الإصدار 12.13</div>
+      <div class="login-foot" style="width:100%">الإصدار 12.14</div>
 </div>
 
 <nav class="phone-nav noprint" id="phoneNav" aria-label="تنقل فارسلي">
@@ -3373,7 +3373,7 @@ function scheduleAutoDraft(){
 function applyDraftFields(draft,settingsAndSelectsOnly){
   if(!draft||!draft.fields)return;
   Object.entries(draft.fields).forEach(([id,val])=>{
-    if(id==="pd_select"||id==="pd_leaseTaxable")return;
+    if(id==="pd_select"||/^(cp_|pd_).+Taxable$/.test(id))return; /* ضريبة العقار حسب تصنيفه: التجاري خاضع والسكني غير خاضع — المسودة ما ترجّعش قيمة تصنيف تاني */
     const el=document.getElementById(id);if(!el||!el.closest("main"))return;
     if(settingsAndSelectsOnly&&el.tagName!=="SELECT"&&!el.closest("#tab-settings"))return;
     if(val&&"c" in val)el.checked=!!val.c;
@@ -4191,7 +4191,7 @@ function saveTx(type){
   const amount=Number(g("Amount").value||0);
   if(!g("Date").value||amount<=0){alert("اكتب التاريخ والمبلغ");return}
   const taxable=type==="expense"&&g("Taxable")&&g("Taxable").value==="yes";
-  db.transactions.push({id:uid(),type,date:g("Date").value,category:g("Category").value.trim(),party:g("Party").value.trim(),project:(g("Project")?.value||"").trim(),amount,taxable,vatRate:taxable?countryVatRate():0,method:g("Method").value,notes:g("Notes").value.trim()});
+  db.transactions.push({id:uid(),type,date:g("Date").value,category:g("Category").value.trim(),party:g("Party").value.trim(),project:(g("Project")?.value||"").trim(),propertyId:propIdByProject(g("Project")?.value),amount,taxable,vatRate:taxable?countryVatRate():0,method:g("Method").value,notes:g("Notes").value.trim()});
   g("Amount").value="";g("Party").value="";g("Notes").value="";if(type==="expense")updateExpensePreview();save();renderAll();
 }
 function deleteTx(id){if(confirm("حذف العملية؟")){db.transactions=db.transactions.filter(t=>t.id!==id);save();renderAll()}}
@@ -4261,7 +4261,7 @@ function saveInvoice(tab){
   }
   const taxable=g("Taxable").value==="yes";
   const seq=claimInvoiceNumber(type);
-  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,seq,number:String(seq),party,category:g("Category").value.trim(),project:(g("Project")?.value||"").trim(),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
+  db.invoices.push({id:uid(),supplierId,customerId,type,date:g("Date").value,due:g("Due").value,seq,number:String(seq),party,category:g("Category").value.trim(),project:(g("Project")?.value||"").trim(),propertyId:propIdByProject(g("Project")?.value),amount,taxable,vatRate:taxable?countryVatRate():0,paid:g("Paid").value==="paid"});g("Party").value="";g("Category").value="";g("Amount").value="";save();renderAll();
 }
 function toggleInvoicePaid(id){const i=db.invoices.find(x=>x.id===id);i.paid=!i.paid;save();renderAll()}
 function deleteInvoice(id){if(confirm("حذف الفاتورة؟ رقمها لن يُستخدم مرة أخرى.")){db.invoices=db.invoices.filter(i=>i.id!==id);save();renderAll()}}
@@ -4503,8 +4503,10 @@ function fillRepParties(){
   fill("repSupplier",[...supNames.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"ar")),"مفيش موردين لسه");
 }
 /* ===== 10.2 تقرير مشروع محدد ===== */
+function propIdByProject(name){const n=String(name||"").trim();if(!n)return "";const x=(db.properties||[]).find(v=>v.name===n);return x?x.id:""}
 function projectNames(){
   const names=new Set();
+  (db.properties||[]).forEach(x=>{if(x.name)names.add(String(x.name).trim())});
   (db.invoices||[]).forEach(i=>{if(i.project)names.add(String(i.project).trim())});
   (db.transactions||[]).forEach(t=>{if(t.project)names.add(String(t.project).trim())});
   (db.vouchers||[]).forEach(v=>{if(v.project)names.add(String(v.project).trim())});
@@ -5398,7 +5400,7 @@ function saveVoucher(printAfter){
   const invoiceId=vInvoice.value||"";
   const v={id:uid(),type:vType.value,date:vDate.value,number:vNumber.value.trim()||nextVoucherNumber(vType.value),
     partyType:vPartyType.value,supplierId:vPartyType.value==="supplier"?vSupplier.value:"",customerId:vPartyType.value==="customer"?vSupplier.value:"",party:vParty.value.trim(),
-    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),project:(document.getElementById("vProject")?.value||"").trim(),taxable:vType.value==="payment"&&vTaxable.value==="yes",vatRate:vType.value==="payment"&&vTaxable.value==="yes"?countryVatRate():0,posted:false};
+    amount,method:vMethod.value,ref:vRef.value.trim(),invoiceId,notes:vNotes.value.trim(),category:vCategory.value.trim(),project:(document.getElementById("vProject")?.value||"").trim(),propertyId:propIdByProject(document.getElementById("vProject")?.value),taxable:vType.value==="payment"&&vTaxable.value==="yes",vatRate:vType.value==="payment"&&vTaxable.value==="yes"?countryVatRate():0,posted:false};
   db.vouchers.push(v);
   if(invoiceId){
     const inv=db.invoices.find(i=>i.id===invoiceId);
@@ -5408,7 +5410,7 @@ function saveVoucher(printAfter){
     const base=v.taxable?amount/(1+v.vatRate/100):amount;
     db.transactions.push({id:uid(),type:v.type==="receipt"?"income":"expense",date:v.date,
       category:v.category||(v.type==="receipt"?"سند قبض":"سند صرف"),party:v.party,amount:Math.round(base*100)/100,taxable:!!v.taxable,vatRate:v.vatRate||0,method:v.method,
-      notes:(v.notes||"")+" ("+v.number+")",project:v.project||"",voucherId:v.id});
+      notes:(v.notes||"")+" ("+v.number+")",project:v.project||"",propertyId:v.propertyId||propIdByProject(v.project),voucherId:v.id});
     v.posted=true;
   }
   vNumber.value="";vAmount.value="";vRef.value="";vNotes.value="";vCategory.value="";vTaxable.value="no";vPost.checked=false;
@@ -5908,7 +5910,7 @@ const LOGIN_I18N={
 "الأساسية":"Basic","99 ريال":"SAR 99","شهريًا":"per month","موارد بشرية وحسابات":"HR & accounting",
 "المتوسطة":"Medium","179 ريال":"SAR 179","الشاملة":"Complete","299 ريال":"SAR 299","عمال أكثر وحسابات أكبر":"More employees and larger accounts",
 "السعر حسب عدد العمال وحجم الحسابات، وتجربة مجانية 14 يوم قبل الدفع. الأسعار دي للسعودية، ولكل دولة عملتها وسعرها.":"Pricing depends on employee count and account volume, with a free 14-day trial before paying. These prices are for Saudi Arabia; each country has its own currency and price.",
-"الدولة":"Country","الإصدار 12.13":"Version 12.13",
+"الدولة":"Country","الإصدار 12.14":"Version 12.14",
 "اكتب اسم الدخول وكلمة السر الأول":"Enter your username and password first",
 "اسم الدخول أو كلمة السر غلط، أو الحساب موقوف":"Wrong username or password, or the account is suspended",
 "الحساب ده حساب منشأة، اختار «فارسلي أعمال» فوق":"This is a company account — choose “Faresly Business” above",
@@ -6878,6 +6880,8 @@ function deleteProperty(id){
   db.properties=db.properties.filter(x=>x.id!==id);
   save();renderAll();
 }
+function syncLeaseTaxable(){const x=(db.properties||[]).find(v=>v.id===document.getElementById("lsProperty")?.value);const t=document.getElementById("lsTaxable");if(x&&t)t.value=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no"}
+function syncMeterTaxable(){const m=(db.meters||[]).find(v=>v.id===document.getElementById("mrMeter")?.value);const x=m&&(db.properties||[]).find(v=>v.id===m.propertyId);const t=document.getElementById("mrTaxable");if(x&&t)t.value=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no"}
 function renderLeases(){
   fillPropertySelects();
   const calcs=(db.leases||[]).map(l=>leaseCalc(l));
@@ -7155,7 +7159,7 @@ function catMeterSection(cat,type,d){
      <input id="cp_${cat}_${type}Reading" type="number" min="0" step="0.01" placeholder="القراءة الحالية">
      <input id="cp_${cat}_${type}Amount" type="number" min="0" step="0.01" placeholder="قيمة الفاتورة شامل الضريبة">
      <label class="muted">تاريخ الاستحقاق<input type="date" id="cp_${cat}_${type}Due"></label>
-     <label class="muted">خاضعة للضريبة؟<select id="cp_${cat}_${type}Taxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">خاضعة للضريبة؟<select id="cp_${cat}_${type}Taxable"><option value="yes" ${PROP_CATS[cat].taxableDefault?"selected":""}>خاضعة للضريبة</option><option value="no" ${PROP_CATS[cat].taxableDefault?"":"selected"}>غير خاضعة للضريبة</option></select></label>
      <label class="muted">اتدفعت؟<select id="cp_${cat}_${type}Paid"><option value="no">لسه ما اتدفعتش</option><option value="yes">اتدفعت</option></select></label>
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="saveCatReading('${cat}','${type}')">حفظ قراءة / فاتورة ${label}</button></div>
@@ -7270,7 +7274,7 @@ function renderCategoryPage(cat){
      <input id="cp_${cat}_expCategory" placeholder="بند المصروف (صيانة، نظافة، حراسة...) *">
      <input id="cp_${cat}_expParty" placeholder="الجهة / المستفيد">
      <input id="cp_${cat}_expAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
-     <label class="muted">خاضع للضريبة؟<select id="cp_${cat}_expTaxable"><option value="yes">خاضع للضريبة</option><option value="no">غير خاضع للضريبة</option></select></label>
+     <label class="muted">خاضع للضريبة؟<select id="cp_${cat}_expTaxable"><option value="yes" ${C.taxableDefault?"selected":""}>خاضع للضريبة</option><option value="no" ${C.taxableDefault?"":"selected"}>غير خاضع للضريبة</option></select></label>
      <label class="muted">طريقة الدفع<select id="cp_${cat}_expMethod"><option>تحويل بنكي</option><option>نقدي</option><option>شبكة / مدى</option><option>شيك</option></select></label>
      <input id="cp_${cat}_expNotes" placeholder="ملاحظات">
    </div>
@@ -7289,7 +7293,7 @@ function renderCategoryPage(cat){
      <input id="cp_${cat}_purParty" placeholder="المورد *">
      <input id="cp_${cat}_purCategory" placeholder="البند / الصنف المشترى">
      <input id="cp_${cat}_purAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
-     <label class="muted">خاضعة للضريبة؟<select id="cp_${cat}_purTaxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">خاضعة للضريبة؟<select id="cp_${cat}_purTaxable"><option value="yes" ${C.taxableDefault?"selected":""}>خاضعة للضريبة</option><option value="no" ${C.taxableDefault?"":"selected"}>غير خاضعة للضريبة</option></select></label>
      <label class="muted">تاريخ الاستحقاق<input type="date" id="cp_${cat}_purDue"></label>
      <label class="muted">الحالة<select id="cp_${cat}_purPaid"><option value="paid">مدفوعة</option><option value="unpaid">غير مدفوعة</option></select></label>
    </div>
@@ -7585,7 +7589,8 @@ function openPropertyDetail(id){propDetailId=id||"";goTab("propDetail");
   /* المسودة التلقائية ممكن ترجّع اختيار عقار سابق وخانة ضريبة تصنيف تاني — نثبّتهم على العقار المفتوح */
   const x=pdProperty();if(!x)return;
   const sel=document.getElementById("pd_select");if(sel)sel.value=x.id;
-  const tax=document.getElementById("pd_leaseTaxable");if(tax)tax.value=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no";
+  const taxDef=PROP_CATS[propCategory(x)].taxableDefault?"yes":"no";
+  ["pd_leaseTaxable","pd_purTaxable","pd_expTaxable","pd_electricTaxable","pd_waterTaxable"].forEach(id=>{const t=document.getElementById(id);if(t)t.value=taxDef});
 }
 const pdv=suffix=>document.getElementById("pd_"+suffix)?.value??"";
 function propIconGrid(props){
@@ -7619,7 +7624,7 @@ function pdMeterSection(x,type,meters,readings){
      <input id="pd_${type}Reading" type="number" min="0" step="0.01" placeholder="القراءة الحالية">
      <input id="pd_${type}Amount" type="number" min="0" step="0.01" placeholder="قيمة الفاتورة شامل الضريبة">
      <label class="muted">تاريخ الاستحقاق<input type="date" id="pd_${type}Due"></label>
-     <label class="muted">خاضعة للضريبة؟<select id="pd_${type}Taxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">خاضعة للضريبة؟<select id="pd_${type}Taxable"><option value="yes" ${PROP_CATS[propCategory(x)].taxableDefault?"selected":""}>خاضعة للضريبة</option><option value="no" ${PROP_CATS[propCategory(x)].taxableDefault?"":"selected"}>غير خاضعة للضريبة</option></select></label>
      <label class="muted">اتدفعت؟<select id="pd_${type}Paid"><option value="no">لسه ما اتدفعتش</option><option value="yes">اتدفعت</option></select></label>
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveReading('${type}')">حفظ قراءة / فاتورة ${label}</button></div>
@@ -7686,7 +7691,7 @@ function renderPropertyDetail(){
     <div class="card"><div class="stat">${workers.length}</div><div class="label">🧑‍🌾 عامل — تكلفة شهرية ${money(laborCost)}</div></div>
   </div>
 
-  <div class="card"><h2>📜 خانة العقد والإيجار — ${esc(x.name)}</h2>
+  <div class="card"><h2>📜 خانة العقد — ${esc(x.name)}</h2>
    <div class="form noprint">
      <input id="pd_unit" placeholder="الوحدة / الشقة / المحل">
      <input id="pd_tenant" placeholder="اسم المستأجر *">
@@ -7700,6 +7705,25 @@ function renderPropertyDetail(){
      <input id="pd_leaseNotes" placeholder="ملاحظات العقد">
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveLease()">حفظ عقد الإيجار</button></div>
+   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة</th><th>المستأجر</th><th>مدة العقد</th><th>التأمين / العربون</th><th>حالة العقد</th><th class="noprint"></th></tr>
+    ${leases.map(l=>{const c=leaseCalc(l);return `<tr><td><b>${esc(l.unit||"—")}</b></td><td><b>${esc(l.tenant)}</b><div class="muted">${esc(l.phone||"")}</div></td>
+    <td>${esc(l.start||"—")} — ${esc(l.end||"—")}<div>${l.end?badgeFor(l.end):""}</div></td>
+    <td>${l.deposit?money(l.deposit):"—"}</td>
+    <td>${c.ended?'<span class="badge b-red">العقد انتهى</span>':'<span class="badge b-green">العقد شغال</span>'}</td>
+    <td class="noprint"><button class="btn small" onclick="printLease('${l.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteLease('${l.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
+    :`<p class="muted">مفيش عقود إيجار على ${esc(x.name)} لسه. سجّل أول عقد من النموذج اللي فوق.</p>`}
+  </div>
+
+  <div class="card"><h2>💰 خانة قيمة الإيجار — ${esc(x.name)}</h2>
+   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة / المستأجر</th><th>قيمة الإيجار قبل الضريبة</th><th>الضريبة</th><th>الدفعة شامل الضريبة</th><th>الدفع كل</th><th>إجمالي قيمة العقد</th></tr>
+    ${leases.map(l=>{const c=leaseCalc(l),vat=l.taxable?Number(l.rent)*countryVatRate()/100:0;return `<tr><td><b>${esc(l.unit||"—")} — ${esc(l.tenant)}</b></td>
+    <td>${money(l.rent)}</td><td>${l.taxable?money(vat):"غير خاضع"}</td>
+    <td><b>${money(Number(l.rent)+vat)}</b></td><td>${FREQ_LABEL[l.freq]||""}</td><td><b>${money(c.contract)}</b></td></tr>`}).join("")}
+    <tr><td><b>إجمالي قيمة إيجار ${esc(x.name)}</b></td><td></td><td></td><td><b>${money(rentValue)}</b></td><td></td><td><b>${money(contractTotal)}</b></td></tr></table></div>`
+    :`<p class="muted">قيمة الإيجار هتظهر هنا أول ما تسجّل عقد إيجار في خانة العقد اللي فوق.</p>`}
+  </div>
+
+  <div class="card"><h2>✅ خانة المدفوع — ${esc(x.name)}</h2>
    <div class="form noprint">
      <label class="muted">عقد الإيجار<select id="pd_payLease">${leases.map(l=>`<option value="${l.id}">${esc(leaseName(l.id))}</option>`).join("")||'<option value="">— ضيف عقد إيجار الأول —</option>'}</select></label>
      <label class="muted">تاريخ الدفع<input type="date" id="pd_payDate" value="${todayIso}"></label>
@@ -7708,19 +7732,22 @@ function renderPropertyDetail(){
      <input id="pd_payRef" placeholder="رقم المرجع / الحوالة">
    </div>
    <div class="row noprint" style="margin:10px 0"><button class="btn small" onclick="pdSaveRentPayment()">حفظ المدفوع</button></div>
-   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة</th><th>المستأجر</th><th>مدة العقد</th><th>قيمة الإيجار</th><th>المدفوع</th><th>المتأخر</th><th>المتبقي</th><th>الدفعة الجاية</th><th class="noprint"></th></tr>
-    ${leases.map(l=>{const c=leaseCalc(l);return `<tr><td><b>${esc(l.unit||"—")}</b></td><td><b>${esc(l.tenant)}</b><div class="muted">${esc(l.phone||"")}</div></td>
-    <td>${esc(l.start||"—")} — ${esc(l.end||"—")}<div>${l.end?badgeFor(l.end):""}</div></td>
-    <td><b>${money(Number(l.rent)*(l.taxable?1+countryVatRate()/100:1))}</b><div class="muted">كل ${FREQ_LABEL[l.freq]||""} • ${l.taxable?"خاضع للضريبة":"غير خاضع"}${l.deposit?" • تأمين "+money(l.deposit):""}</div></td>
-    <td><b class="green">${money(c.paid)}</b></td>
+   ${payments.length?`<div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>العقد</th><th>المدفوع</th><th>طريقة الدفع / المرجع</th><th class="noprint"></th></tr>
+    ${payments.slice(0,30).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(leaseName(p.leaseId))}</td><td><b class="green">${money(p.amount)}</b></td><td>${esc(p.method||"")}<div class="muted">${esc(p.ref||"")}</div></td>
+    <td class="noprint"><button class="btn danger small" onclick="deleteRentPayment('${p.id}')">حذف</button></td></tr>`).join("")}
+    <tr><td colspan="2"><b>إجمالي المدفوع من إيجار ${esc(x.name)}</b></td><td><b class="green">${money(paidTotal)}</b></td><td></td><td class="noprint"></td></tr></table></div>`
+    :`<p class="muted">مفيش دفعات مدفوعة على ${esc(x.name)} لسه. المدفوع اللي تسجّله هنا بيترحّل لإيرادات الحسابات والإقرار الضريبي لوحده.</p>`}
+  </div>
+
+  <div class="card"><h2>⏰ خانة المتأخر — ${esc(x.name)}</h2>
+   ${leases.length?`<div style="overflow-x:auto"><table><tr><th>الوحدة / المستأجر</th><th>المستحق لحد النهاردة</th><th>المدفوع</th><th>المتأخر</th><th>المتبقي من العقد</th><th>الدفعة الجاية</th></tr>
+    ${leases.map(l=>{const c=leaseCalc(l);return `<tr><td><b>${esc(l.unit||"—")} — ${esc(l.tenant)}</b></td>
+    <td>${money(c.dueToDate)}</td><td><b class="green">${money(c.paid)}</b></td>
     <td>${c.overdue>0?`<b class="red">${money(c.overdue)}</b>`:"مفيش متأخر"}</td>
     <td>${money(c.remaining)}<div class="muted">من ${money(c.contract)}</div></td>
-    <td>${c.nextDue?esc(c.nextDue):'<span class="badge b-green">خلصت الدفعات</span>'}</td>
-    <td class="noprint"><button class="btn small" onclick="printLease('${l.id}')">🖨️ طباعة / PDF</button> <button class="btn danger small" onclick="deleteLease('${l.id}')">حذف</button></td></tr>`}).join("")}</table></div>`
-    :`<p class="muted">مفيش عقود إيجار على ${esc(x.name)} لسه.</p>`}
-   ${payments.length?`<h3>دفعات الإيجار المدفوعة</h3><div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>العقد</th><th>المدفوع</th><th>طريقة الدفع / المرجع</th><th class="noprint"></th></tr>
-    ${payments.slice(0,30).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(leaseName(p.leaseId))}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.method||"")}<div class="muted">${esc(p.ref||"")}</div></td>
-    <td class="noprint"><button class="btn danger small" onclick="deleteRentPayment('${p.id}')">حذف</button></td></tr>`).join("")}</table></div>`:""}
+    <td>${c.nextDue?esc(c.nextDue):'<span class="badge b-green">خلصت الدفعات</span>'}</td></tr>`}).join("")}
+    <tr><td><b>إجمالي متأخر ${esc(x.name)}</b></td><td></td><td><b class="green">${money(paidTotal)}</b></td><td><b class="${overdue>0?"red":"green"}">${money(overdue)}</b></td><td><b>${money(remaining)}</b></td><td></td></tr></table></div>`
+    :`<p class="muted">المتأخر هيظهر هنا أول ما تسجّل عقد إيجار، وبيتحسب لوحده من الدفعات المستحقة ناقص المدفوع.</p>`}
   </div>
 
   ${pdMeterSection(x,"electric",elec,elecReadings)}
@@ -7732,7 +7759,7 @@ function renderPropertyDetail(){
      <input id="pd_purParty" placeholder="المورد *">
      <input id="pd_purCategory" placeholder="البند / الصنف المشترى">
      <input id="pd_purAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
-     <label class="muted">خاضعة للضريبة؟<select id="pd_purTaxable"><option value="yes">خاضعة للضريبة</option><option value="no">غير خاضعة للضريبة</option></select></label>
+     <label class="muted">خاضعة للضريبة؟<select id="pd_purTaxable"><option value="yes" ${C.taxableDefault?"selected":""}>خاضعة للضريبة</option><option value="no" ${C.taxableDefault?"":"selected"}>غير خاضعة للضريبة</option></select></label>
      <label class="muted">تاريخ الاستحقاق<input type="date" id="pd_purDue"></label>
      <label class="muted">الحالة<select id="pd_purPaid"><option value="paid">مدفوعة</option><option value="unpaid">غير مدفوعة</option></select></label>
    </div>
@@ -7751,7 +7778,7 @@ function renderPropertyDetail(){
      <input id="pd_expCategory" placeholder="بند المصروف (صيانة، نظافة، حراسة...) *">
      <input id="pd_expParty" placeholder="الجهة / المستفيد">
      <input id="pd_expAmount" type="number" min="0" step="0.01" placeholder="المبلغ قبل الضريبة *">
-     <label class="muted">خاضع للضريبة؟<select id="pd_expTaxable"><option value="yes">خاضع للضريبة</option><option value="no">غير خاضع للضريبة</option></select></label>
+     <label class="muted">خاضع للضريبة؟<select id="pd_expTaxable"><option value="yes" ${C.taxableDefault?"selected":""}>خاضع للضريبة</option><option value="no" ${C.taxableDefault?"":"selected"}>غير خاضع للضريبة</option></select></label>
      <label class="muted">طريقة الدفع<select id="pd_expMethod"><option>تحويل بنكي</option><option>نقدي</option><option>شبكة / مدى</option><option>شيك</option></select></label>
      <input id="pd_expNotes" placeholder="ملاحظات">
    </div>
@@ -7763,6 +7790,18 @@ function renderPropertyDetail(){
     :`<p class="muted">مفيش فواتير مصاريف على ${esc(x.name)} لسه. اللي تسجله هنا بيظهر في مصروفات الحسابات والإقرار الضريبي مربوطًا بالمكان، وفواتير العدادات المدفوعة مش بتتكرر هنا.</p>`}
   </div>
 
+  ${cat==="farms"?(()=>{const heads=(db.camels||[]).filter(c=>c.propertyId===x.id||(!c.propertyId&&(c.place||"").trim()===x.name));
+    const alive=heads.filter(c=>c.status==="حي");
+    const cmoney=(db.camelMoney||[]).filter(m=>m.propertyId===x.id||heads.some(c=>c.id===m.camelId));
+    const cin=cmoney.filter(m=>m.type==="income").reduce((a,m)=>a+Number(m.amount||0),0);
+    const cout=cmoney.filter(m=>m.type==="expense").reduce((a,m)=>a+Number(m.amount||0),0);
+    return `<div class="card"><div class="row"><h2 style="flex:1">🐪 خانة الإبل والحلال — ${esc(x.name)}</h2>
+    <button class="btn small noprint" onclick="goTab('camels')">🐪 صفحة الإبل والحلال</button></div>
+    <p class="muted">رؤوس حية في المزرعة: <b>${alive.length}</b> (إبل ${alive.filter(c=>camelSpeciesOf(c)==="إبل").length} • أغنام ${alive.filter(c=>camelSpeciesOf(c)==="أغنام").length} • ماعز ${alive.filter(c=>camelSpeciesOf(c)==="ماعز").length}) • إيرادات حلال: <b class="green">${money(cin)}</b> • مصروفات حلال: <b class="red">${money(cout)}</b></p>
+    ${heads.length?`<div style="overflow-x:auto"><table><tr><th>الرأس</th><th>النوع / السلالة</th><th>الجنس / العمر</th><th>الشريحة / الوسم</th><th>الحالة</th><th>ولادة متوقعة</th></tr>
+    ${heads.map(c=>{const exp=camelExpectedBirth(c);return `<tr><td><b>${CAMEL_SPECIES[camelSpeciesOf(c)].icon} ${esc(c.name||"بدون اسم")}</b></td><td>${esc(camelSpeciesOf(c))}<div class="muted">${esc(c.breed||"")}</div></td><td>${esc(c.gender||"")}<div class="muted">${camelAge(c.birth)}</div></td><td>${esc(c.chip||"—")}<div class="muted">${esc(c.tag||"")}</div></td><td>${esc(c.status||"")}</td><td>${exp?esc(exp):"—"}</td></tr>`}).join("")}</table></div>`
+    :`<p class="muted">مفيش إبل أو حلال مربوطين بـ${esc(x.name)} لسه. من صفحة «الإبل والحلال» اختار المزرعة دي في خانة المزرعة / المكان وهيظهروا هنا.</p>`}
+    </div>`})():""}
   <div class="card"><h2>🧑‍🌾 عمالة ${esc(x.name)}</h2>
    <div class="form noprint">
      <label class="muted">العامل<select id="pd_workerEmp">${empOpts}</select></label>
@@ -7992,7 +8031,7 @@ function saveCamel(){
   db.camels=db.camels||[];
   const chip=cmv("cm_chip").trim();
   if(chip&&db.camels.some(c=>c.id!==camelEditId&&String(c.chip||"").trim()===chip)){alert("رقم الشريحة ده مسجل لرأس تانية");return}
-  const data={name:cmv("cm_name").trim(),species:cmv("cm_species"),breed:cmv("cm_breed"),gender:cmv("cm_gender"),birth:cmv("cm_birth"),chip,tag:cmv("cm_tag").trim(),status:cmv("cm_status"),place:cmv("cm_place").trim(),mother:cmv("cm_mother").trim(),father:cmv("cm_father").trim(),notes:cmv("cm_notes").trim()};
+  const place=cmv("cm_place").trim();const data={name:cmv("cm_name").trim(),species:cmv("cm_species"),breed:cmv("cm_breed"),gender:cmv("cm_gender"),birth:cmv("cm_birth"),chip,tag:cmv("cm_tag").trim(),status:cmv("cm_status"),place,propertyId:propIdByProject(place),mother:cmv("cm_mother").trim(),father:cmv("cm_father").trim(),notes:cmv("cm_notes").trim()};
   if(camelEditId){const c=db.camels.find(v=>v.id===camelEditId);if(c)Object.assign(c,data);camelEditId=""}
   else db.camels.push({id:uid(),...data});
   save();renderAll();
@@ -8017,10 +8056,11 @@ function saveCamelMoney(){
   const type=cmv("cmo_type"),date=cmv("cmo_date"),category=cmv("cmo_category").trim(),amount=Number(cmv("cmo_amount")||0);
   if(!date||!category||amount<=0){alert("اكتب التاريخ والبند والمبلغ قبل الضريبة");return}
   const taxable=cmv("cmo_taxable")==="yes";
-  const tx={id:uid(),type,date,category:(type==="income"?"إيرادات حلال — ":"مصروفات حلال — ")+category,party:"",project:"الإبل والحلال",amount,taxable,vatRate:taxable?countryVatRate():0,method:"تحويل بنكي",notes:cmv("cmo_notes").trim()};
+  const head=(db.camels||[]).find(c=>c.id===cmv("cmo_camel"));
+  const tx={id:uid(),type,date,category:(type==="income"?"إيرادات حلال — ":"مصروفات حلال — ")+category,party:"",project:head&&head.place?head.place:"الإبل والحلال",propertyId:head?(head.propertyId||propIdByProject(head.place)):"",amount,taxable,vatRate:taxable?countryVatRate():0,method:"تحويل بنكي",notes:cmv("cmo_notes").trim()};
   db.transactions.push(tx);
   db.camelMoney=db.camelMoney||[];
-  db.camelMoney.push({id:uid(),type,date,category,amount,taxable,camelId:cmv("cmo_camel"),notes:cmv("cmo_notes").trim(),txId:tx.id});
+  db.camelMoney.push({id:uid(),type,date,category,amount,taxable,camelId:cmv("cmo_camel"),propertyId:tx.propertyId,notes:cmv("cmo_notes").trim(),txId:tx.id});
   save();renderAll();
 }
 function deleteCamelMoney(id){
